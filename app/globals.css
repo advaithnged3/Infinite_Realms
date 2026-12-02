@@ -715,3 +715,10 @@
 .realm-moon .moon-world .moon-horizon{position:absolute;z-index:4;bottom:0;left:0;right:0;height:26%;background:linear-gradient(180deg,rgba(50,59,72,.1),rgba(15,21,30,.85))!important}
 .realm-moon .moon-world .moon-crater,.realm-moon .moon-world .moon-ridge,.realm-moon .moon-world .moon-earthrise{z-index:5}
 @media(max-width:760px){.realm-moon .moon-world:after{width:clamp(160px,48vw,280px);top:34%}}
+
+
+/* Final correction: lunar stage is a NASA Apollo lunar-surface photograph.
+   No rocket, launch vehicle, or oversized floating Moon cutout. */
+.realm-moon .moon-world{background-image:linear-gradient(180deg,rgba(3,8,16,.03),rgba(3,8,16,.12) 48%,rgba(2,6,12,.32)),url("https://images-assets.nasa.gov/image/AS17-140-21493/AS17-140-21493~large.jpg")!important;background-size:cover!important;background-position:center 52%!important;filter:grayscale(.12) saturate(.82) brightness(1.12) contrast(1.08)!important}
+.realm-moon .moon-world:after{display:none!important;content:none!important}
+.realm-moon .moon-world:before{background:linear-gradient(180deg,rgba(2,7,14,.03),transparent 45%,rgba(2,6,12,.2))!important}
