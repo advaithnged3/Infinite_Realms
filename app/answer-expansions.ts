@@ -221,10 +221,10 @@ Object.assign(identityAliases,{
 "Weather Wizard":["Mark Mardon"],"Trickster":["James Jesse","Axel Walker"],"Golden Glider":["Lisa Snart"],"Ganthet":["Ganthet"],"Sayd":["Sayd"]
 });
 const multiHolderMantles=new Set(["Ant-Man","The Wasp","Robin","Batgirl","Psylocke","Venom","Ghost Rider","Captain Marvel","Green Lantern","Kid Flash"]);
-const clean=(s:string)=>Array.from(s.toLowerCase().normalize("NFKD")).filter(c=>{const n=c.charCodeAt(0);return n<768||n>879;}).join("").replace(/[^a-z0-9]/g,"");
+const clean=(s:string)=>Array.from(s.toLowerCase().normalize("NFKD")).filter(c=>{const n=c.charCodeAt(0);return n<768||n>879;}).join("").replace(/&/g,"and").replace(/[^a-z0-9]/g,"").replace(/^(the|a|an)(?=[a-z])/,"");
 function spellings(o:AnswerOption){return Array.from(new Set([o.value,...o.aliases,...(identityAliases[o.value]||[])]));}
 export function answerIdentityKeys(o:AnswerOption){const names=multiHolderMantles.has(o.value)?[o.value,...o.aliases]:spellings(o);return Array.from(new Set(names.map(clean).filter(Boolean)));}
-export function resolveAnswer(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(!k)return null;const exact=q.answers.filter(o=>clean(o.value)===k);if(exact.length===1)return exact[0];if(exact.length>1)return null;const hits=q.answers.filter(o=>spellings(o).some(s=>clean(s)===k));return hits.length===1?hits[0]:null;}
+export function resolveAnswer(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(!k)return null;const exact=q.answers.filter(o=>[o.value,...spellings(o)].some(s=>clean(s)===k));if(exact.length===1)return exact[0];if(exact.length>1)return null;const compact=(s:string)=>clean(s).replace(/^(the|a|an)/,"");const relaxed=q.answers.filter(o=>spellings(o).some(s=>compact(s)===compact(raw)));return relaxed.length===1?relaxed[0]:null;}
 function distance(a:string,b:string){
  if(Math.abs(a.length-b.length)>3)return 99;
  const dp:number[][]=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
@@ -237,5 +237,5 @@ function distance(a:string,b:string){
  }
  return dp[a.length][b.length];
 }
-export function findAnswerSuggestion(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(k.length<4)return null;const max=k.length<=5?1:k.length<=9?2:3;let best:AnswerOption|null=null,dist=99,tie=false;for(const o of q.answers)for(const s of spellings(o)){const v=clean(s),d=distance(k,v);if(!v||v===k||d>max)continue;if(d<dist){best=o;dist=d;tie=false;}else if(d===dist&&best?.value!==o.value)tie=true;}return best&&!tie?best:null;}
+export function findAnswerSuggestion(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(k.length<4)return null;const max=k.length<=5?1:k.length<=9?2:3;let best:AnswerOption|null=null,dist=99,tie=false;for(const o of q.answers)for(const s of spellings(o)){const v=clean(s),d=distance(k,v);if(!v||v===k||d>max)continue;if(d<dist){best=o;dist=d;tie=false;}else if(d===dist&&best?.value!==o.value)tie=true;}if(best&&!tie)return best;const tokens=k.match(/[a-z0-9]+/g)||[];if(tokens.length>1){const sorted=tokens.slice().sort().join("");const reordered=q.answers.filter(o=>spellings(o).some(s=>(clean(s).match(/[a-z0-9]+/g)||[]).sort().join("")===sorted));if(reordered.length===1)return reordered[0];}return null;}
 for(const [id,rows] of Object.entries(banks)){const q=Object.values(questionSets).flat().find(x=>x.id===id);if(!q)continue;const seen=new Set(q.answers.flatMap(o=>[o.value,...o.aliases]).map(clean));for(const [value,points,aliases=[]] of rows){const keys=[value,...aliases].map(clean);if(keys.some(k=>seen.has(k)))continue;keys.forEach(k=>seen.add(k));q.answers.push({value,aliases,points,explanation:value+" is included in the curated answer atlas for this question."});}}
