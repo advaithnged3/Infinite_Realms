@@ -625,3 +625,14 @@
 .realm-asgard .asgard-world{filter:saturate(1.28) brightness(1.12) contrast(1.08)!important}
 .realm-oa .oa-world{filter:saturate(1.4) brightness(1.13) contrast(1.08)!important}
 @media(prefers-reduced-motion:reduce){.traveller-flight,.scene-world,.scene-starfield,.scene-galaxy-plane,.scene-nebula,.altitude-streaks i{animation:none!important;transition:none!important}}
+
+
+/* The Moon must lead directly into one celestial realm, never an in-between
+   placeholder scene. Asgard and Oa alternate by the India-local daily date. */
+.realm-asgard .oa-world,.realm-oa .asgard-world,.realm-asgard .mixed-world,.realm-oa .mixed-world{display:none!important;visibility:hidden!important;opacity:0!important;clip-path:none!important}
+.realm-asgard .asgard-world,.realm-oa .oa-world{display:block!important;visibility:visible!important;opacity:1!important;clip-path:none!important}
+.realm-asgard .asgard-world{clip-path:none!important}
+.realm-oa .oa-world{clip-path:none!important}
+.realm-asgard .scene-world:after,.realm-oa .scene-world:after{pointer-events:none}
+.realm-asgard .scene-starfield,.realm-oa .scene-starfield{opacity:.88!important}
+.mixed-world,.mixed-skyline,.mixed-green-arc,.mixed-gold-spire{display:none!important}
