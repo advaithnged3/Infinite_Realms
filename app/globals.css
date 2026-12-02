@@ -535,3 +535,62 @@
 .answer-result.missed{display:flex!important}
 @media(max-width:760px){.orbital-moon{width:54px!important;height:54px!important;right:8%!important}.orbital-earth{width:92px!important;height:92px!important;right:7%!important}.traveller-flight{width:64px!important;height:64px!important}.traveller-flight .hero-emblem-wrap,.traveller-flight .hero-emblem{width:58px!important;height:58px!important}}
 @media(prefers-reduced-motion:reduce){.scene-world,.traveller-flight,.orbital-body,.scene-starfield{transition:none!important;animation:none!important}}
+
+
+/* ASCENSION camera pass: the emblem is the traveller; no rocket/vehicle art.
+   Keep the Earth departure view, remove the detached Moon/Earth side-orbs,
+   and move the camera through each destination environment. */
+.orbital-body{display:none!important}
+.multiverse-scene{border-radius:18px!important;background:#07111f!important;perspective:1100px!important;transform-style:preserve-3d!important}
+.scene-world{transform-origin:50% 58%!important;will-change:transform,background-position!important}
+.realm-earth .earth-world{background-position:center 54%!important;transform:scale(1.015)!important;filter:saturate(1.38) brightness(1.12) contrast(1.08)!important}
+.realm-earth .scene-starfield{transform:translateY(-2%) scale(1.05)!important}
+.realm-moon .moon-world{transform:scale(1.13) translateY(-2.5%)!important;filter:saturate(.92) brightness(1.18) contrast(1.12)!important}
+.realm-moon .scene-starfield{transform:translate3d(0,-9%,0) scale(1.22)!important}
+.realm-moon .scene-nebula{transform:translate3d(0,-8%,0) scale(1.2)!important}
+.realm-asgard .asgard-world{background:
+ radial-gradient(ellipse at 50% 78%,rgba(255,205,111,.5),transparent 33%),
+ linear-gradient(180deg,#111a38 0%,#39476b 40%,#c28a53 73%,#372d37 100%)!important;
+ filter:saturate(1.22) brightness(1.08)!important;transform:scale(1.08) translateY(-2%)!important}
+.realm-asgard .realm-mountain{opacity:.95!important;background:linear-gradient(145deg,#b5a28d,#39445b 62%,#171f30)!important;filter:drop-shadow(0 -4px 16px rgba(255,195,112,.18))!important}
+.realm-asgard .realm-city-platform{opacity:1!important;background:linear-gradient(180deg,#f4d49b,#7e604b 40%,#252d40)!important;box-shadow:0 0 40px rgba(255,196,103,.4)!important}
+.realm-asgard .realm-spires{opacity:1!important;filter:drop-shadow(0 0 12px rgba(255,208,132,.6))!important}
+.realm-asgard .realm-spires i{background:linear-gradient(90deg,#70513b,#f6d59a 45%,#72543c)!important;box-shadow:0 0 9px rgba(255,211,140,.5)!important}
+.realm-asgard .realm-bridge{opacity:1!important;background:linear-gradient(90deg,transparent,#f5d58c 25%,#fff1bd 50%,#d49c57 75%,transparent)!important;box-shadow:0 0 28px rgba(255,210,124,.65)!important}
+.realm-oa .oa-world{background:
+ radial-gradient(ellipse at 50% 74%,rgba(52,226,128,.42),transparent 37%),
+ radial-gradient(ellipse at 50% 20%,#1c4352 0%,#0d2938 52%,#07131f 100%)!important;
+ filter:saturate(1.3) brightness(1.08)!important;transform:scale(1.1) translateY(-2%)!important}
+.realm-oa .oa-horizon{opacity:1!important;background:linear-gradient(180deg,transparent,#0a6c48 65%,#052c28)!important;box-shadow:0 -10px 50px rgba(47,224,130,.4)!important}
+.realm-oa .oa-citadel{opacity:1!important;filter:drop-shadow(0 0 16px rgba(75,255,157,.6))!important}
+.realm-oa .oa-citadel i{background:linear-gradient(90deg,#073d36,#49d88c 45%,#b2ffd0)!important;box-shadow:0 0 15px rgba(73,255,158,.65)!important}
+.realm-oa .oa-construct{opacity:1!important;border-color:rgba(91,255,169,.72)!important;box-shadow:0 0 22px rgba(49,255,145,.3),inset 0 0 18px rgba(49,255,145,.18)!important}
+.realm-mixed .mixed-world{display:none!important;opacity:0!important}
+.realm-mixed .asgard-world,.realm-mixed .oa-world{display:block!important;visibility:visible!important;opacity:1!important;transform:scale(1.04)!important}
+.realm-mixed .asgard-world{clip-path:inset(0 50% 0 0)!important}
+.realm-mixed .oa-world{clip-path:inset(0 0 0 50%)!important}
+.realm-mixed .scene-world:after{pointer-events:none}
+.realm-mixed .scene-starfield{opacity:.8!important;transform:translateY(-7%) scale(1.16)!important}
+.realm-alternate .alternate-world,.realm-forge .forge-world,.realm-beyond .beyond-world{transform:scale(1.12) translateY(-3%)!important}
+.realm-alternate .scene-starfield,.realm-forge .scene-starfield,.realm-beyond .scene-starfield{transform:translateY(-12%) scale(1.25)!important}
+.scene-starfield{transition:transform 2.2s cubic-bezier(.18,.7,.2,1),background-position 2.2s ease!important}
+.scene-nebula{transition:transform 2.4s cubic-bezier(.18,.7,.2,1),opacity 1.5s ease!important}
+.traveller-flight{top:var(--travel-y,82%)!important;left:50%!important;z-index:40!important;will-change:top,transform,filter!important}
+.traveller-flight.answer-accepted{animation:emblem-liftoff 1.35s cubic-bezier(.16,.78,.15,1)!important}
+@keyframes emblem-liftoff{
+ 0%{filter:drop-shadow(0 6px 12px rgba(0,0,0,.75));transform:translate(-50%,-50%) scale(1)}
+ 24%{filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 42px #69cfff);transform:translate(-50%,-58%) scale(1.2)}
+ 62%{filter:drop-shadow(0 0 30px #fff) drop-shadow(0 0 58px #72cfff);transform:translate(-50%,-44%) scale(1.12)}
+ 100%{filter:drop-shadow(0 6px 12px rgba(0,0,0,.75));transform:translate(-50%,-50%) scale(1)}
+}
+.travel-trail{transform-origin:50% 100%;animation:trail-burn 1.5s ease-out infinite!important}
+@keyframes trail-burn{0%,100%{opacity:.28;transform:scaleY(.82)}50%{opacity:.8;transform:scaleY(1.22)}}
+.scene-depth-grid{opacity:.25!important;transform:perspective(600px) rotateX(67deg) scale(1.8)!important}
+.scene-location{z-index:45!important}
+@media(max-width:760px){
+ .realm-mixed .asgard-world{clip-path:inset(0 50% 0 0)!important}
+ .realm-mixed .oa-world{clip-path:inset(0 0 0 50%)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-world,.scene-starfield,.scene-nebula,.traveller-flight,.travel-trail{transition:none!important;animation:none!important}
+}
