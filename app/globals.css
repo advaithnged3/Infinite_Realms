@@ -195,3 +195,60 @@
  .multiverse-scene{min-height:250px}
  .answer-dock{padding-top:5px;padding-bottom:6px}
 }
+
+/* Earth-to-cosmos vertical ascent: open world rather than a boxed scene */
+.full-dive{min-height:calc(100svh - 76px);height:calc(100svh - 76px);max-height:none;overflow:hidden;padding:10px clamp(16px,4vw,64px) 12px;isolation:isolate}
+.dive-topline{z-index:12;flex:0 0 54px}
+.question-header{z-index:12;position:relative;pointer-events:none;text-shadow:0 3px 22px #020817}
+.multiverse-scene{position:absolute!important;z-index:1;inset:74px 0 98px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#253e78 0%,#111d43 37%,#080f28 70%,#030713 100%)!important;box-shadow:none!important;perspective:1100px}
+.answer-dock{z-index:14;position:relative}
+.scene-galaxy-plane{position:absolute;inset:-20%;opacity:.75;background:radial-gradient(ellipse at 53% 43%,rgba(104,86,213,.22),transparent 36%),radial-gradient(ellipse at 18% 62%,rgba(37,123,205,.24),transparent 31%),radial-gradient(ellipse at 78% 22%,rgba(195,96,190,.18),transparent 29%),linear-gradient(180deg,rgba(2,8,25,.12),rgba(2,8,25,.06) 55%,rgba(4,10,27,.45));animation:cosmos-pan 42s ease-in-out infinite alternate}
+.scene-depth-grid{opacity:.15;transform:perspective(500px) rotateX(68deg) scale(1.8);transform-origin:bottom center}
+.scene-starfield{inset:-40%;background-size:220px 210px,310px 270px,390px 330px,270px 250px,410px 310px,260px 230px,360px 330px,280px 250px,340px 290px;animation:star-drift 18s linear infinite}
+.scene-nebula{filter:blur(72px);opacity:.56;transform:scale(1.35)}
+.scene-cosmic-vortex{width:min(72vw,1000px);height:min(72vw,1000px);opacity:.65;left:52%;top:43%}
+.universe-rift{width:min(100vw,1500px);height:40%;border-radius:50%;filter:blur(.4px);opacity:.72}
+.scene-planet{filter:saturate(1.18);box-shadow:inset -35px -28px 54px rgba(0,0,0,.7),inset 8px 8px 28px rgba(255,255,255,.32),0 0 70px rgba(94,147,255,.28)}
+.planet-one{left:7%;top:26%;width:clamp(130px,17vw,250px);height:clamp(130px,17vw,250px)}
+.planet-two{right:10%;top:15%;width:clamp(80px,11vw,165px);height:clamp(80px,11vw,165px)}
+.planet-three{right:4%;bottom:15%;width:clamp(170px,21vw,320px);height:clamp(170px,21vw,320px)}
+.planet-four{left:23%;bottom:22%}.planet-five{left:70%;top:49%}.planet-six{left:35%;top:17%}
+.earth-horizon{position:absolute;z-index:2;left:-18%;right:-18%;height:43%;bottom:-18%;border-radius:50% 50% 0 0/22% 22% 0 0;background:radial-gradient(ellipse at 50% 0%,#9cecff 0%,#267fc1 2%,#10528d 10%,#092e60 28%,#071b42 59%,#030a1c 78%);box-shadow:0 -12px 50px rgba(90,204,255,.52),0 -2px 9px rgba(219,250,255,.8),inset 0 20px 55px rgba(75,193,255,.28);transition:opacity 1.6s ease,transform 1.8s ease}
+.earth-glow{position:absolute;left:8%;right:8%;top:0;height:18%;border-radius:50%;background:linear-gradient(180deg,rgba(231,253,255,.8),rgba(95,206,255,.15),transparent);filter:blur(12px)}
+.earth-landmass{position:absolute;inset:13% 0 0;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 30% 25%,rgba(99,185,119,.62),transparent 12%),radial-gradient(ellipse at 64% 40%,rgba(161,178,102,.48),transparent 17%),radial-gradient(ellipse at 80% 20%,rgba(52,143,106,.45),transparent 12%),linear-gradient(180deg,rgba(23,105,128,.25),rgba(2,16,43,.9));filter:blur(13px)}
+.earth-cloud{position:absolute;top:12%;height:22%;width:38%;border-radius:50%;background:rgba(226,249,255,.28);filter:blur(19px);animation:cloud-drift 25s ease-in-out infinite alternate}
+.cloud-a{left:4%}.cloud-b{left:38%;top:4%;width:31%;animation-delay:-9s}.cloud-c{right:1%;top:20%;width:27%;animation-delay:-15s}
+.atmosphere-layer{position:absolute;z-index:2;left:-20%;right:-20%;height:22%;border-radius:50%;pointer-events:none;filter:blur(15px)}
+.atmosphere-blue{bottom:16%;border-top:2px solid rgba(105,208,255,.55);box-shadow:0 -8px 40px rgba(53,158,255,.25)}
+.atmosphere-gold{bottom:8%;border-top:1px solid rgba(255,216,150,.3);opacity:.55}
+.sky-cloudbank{position:absolute;z-index:2;left:-20%;right:-20%;height:28%;border-radius:50%;background:radial-gradient(ellipse at 22% 50%,rgba(215,238,255,.19),transparent 33%),radial-gradient(ellipse at 68% 45%,rgba(190,219,255,.16),transparent 35%),radial-gradient(ellipse at 90% 70%,rgba(227,242,255,.12),transparent 26%);filter:blur(27px);animation:cloudbank-drift 30s ease-in-out infinite alternate}
+.cloudbank-low{bottom:8%}.cloudbank-high{top:19%;opacity:.55;transform:scale(.8);animation-delay:-12s}
+.altitude-streaks{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none;opacity:.35}
+.altitude-streaks i{position:absolute;top:-30%;height:65%;width:1px;background:linear-gradient(180deg,transparent,rgba(190,225,255,.8),transparent);left:12%;animation:streak-rise 3.2s linear infinite}
+.altitude-streaks i:nth-child(2){left:23%;animation-delay:-1.4s;height:45%}.altitude-streaks i:nth-child(3){left:37%;animation-delay:-2.3s;height:72%}.altitude-streaks i:nth-child(4){left:59%;animation-delay:-.7s;height:55%}.altitude-streaks i:nth-child(5){left:72%;animation-delay:-2.8s;height:67%}.altitude-streaks i:nth-child(6){left:84%;animation-delay:-1.8s;height:42%}.altitude-streaks i:nth-child(7){left:94%;animation-delay:-.3s;height:58%}.altitude-streaks i:nth-child(8){left:47%;animation-delay:-1.1s;height:48%}
+.traveller-flight{z-index:8;filter:drop-shadow(0 0 38px rgba(125,210,255,.9));transition:top 1.8s cubic-bezier(.16,.78,.16,1),left 1.8s cubic-bezier(.16,.78,.16,1);animation:flight-float 3.2s ease-in-out infinite,hero-ascent-arrive 1.1s cubic-bezier(.16,.8,.2,1) both}
+.traveller-flight .hero-emblem-wrap{filter:drop-shadow(0 18px 26px rgba(0,0,0,.65)) drop-shadow(0 0 28px rgba(117,213,255,.45))}
+.traveller-flight>span{font-size:10px;letter-spacing:.2em;text-shadow:0 3px 18px #000}
+.flight-aura{width:clamp(190px,22vw,310px);height:clamp(190px,22vw,310px);border:1px solid rgba(171,221,255,.5);box-shadow:0 0 80px rgba(74,171,255,.35),inset 0 0 70px rgba(134,99,255,.25)}
+.flight-wake{width:min(70vw,900px);height:110px;transform:translate(-50%,30%) rotate(-90deg);background:linear-gradient(90deg,transparent,rgba(66,158,255,.12),rgba(135,219,255,.55),rgba(233,218,255,.35),transparent);filter:blur(18px)}
+.travel-trail{position:absolute;z-index:6;left:50%;top:50%;width:3px;height:130%;transform:translate(-50%,-50%);background:linear-gradient(0deg,transparent,rgba(92,188,255,.05) 20%,rgba(137,209,255,.34) 48%,rgba(205,230,255,.15) 80%,transparent);filter:blur(5px);opacity:.7}
+.scene-location{z-index:9;left:clamp(16px,4vw,64px);top:18px;padding:12px 17px;border:1px solid rgba(179,218,255,.2);border-radius:15px;background:rgba(2,9,24,.5);backdrop-filter:blur(12px)}
+.scene-location b{font:900 clamp(13px,1.5vw,19px) "Space Grotesk",sans-serif;letter-spacing:.08em;color:#fff}
+.scene-location span{font:700 8px "Space Grotesk",sans-serif;letter-spacing:.16em;color:#9dcaff}
+.scene-depth{z-index:9;right:clamp(16px,4vw,64px);bottom:18px}
+.level-0 .earth-horizon{opacity:1;transform:translateY(0) scale(1)}.level-0 .scene-galaxy-plane{opacity:.25}.level-0 .scene-nebula{opacity:.14}.level-0 .scene-cosmic-vortex{opacity:.08}
+.level-1 .earth-horizon{opacity:.45;transform:translateY(45%) scale(.8)}.level-1 .sky-cloudbank{opacity:.4}
+.level-2 .earth-horizon,.level-3 .earth-horizon{opacity:.14;transform:translateY(75%) scale(.65)}.level-2 .scene-nebula{opacity:.5}
+.level-3 .scene-galaxy-plane{opacity:1}.level-3 .scene-nebula{opacity:.8}.level-3 .scene-cosmic-vortex{opacity:.85}
+.level-4 .scene-galaxy-plane,.level-5 .scene-galaxy-plane{opacity:1}.level-4 .scene-cosmic-vortex,.level-5 .scene-cosmic-vortex{opacity:1;filter:drop-shadow(0 0 65px rgba(155,112,255,.3))}
+.level-5 .earth-horizon{opacity:0;transform:translateY(100%) scale(.5)}
+.multiverse-scene.score-correct .altitude-streaks{opacity:.95}.multiverse-scene.score-correct .scene-starfield{animation:star-drift 1.5s linear 4}.multiverse-scene.score-correct .traveller-flight{filter:drop-shadow(0 0 55px rgba(255,235,157,1))}.multiverse-scene.score-correct .travel-trail{animation:trail-surge .9s ease-out 2}
+.scene-location{transition:all .8s ease}
+@keyframes cosmos-pan{from{transform:translate3d(-2%,1%,0) scale(1.02)}to{transform:translate3d(2%,-2%,0) scale(1.12)}}
+@keyframes cloud-drift{from{transform:translateX(-5%) scale(.9)}to{transform:translateX(9%) scale(1.12)}}
+@keyframes cloudbank-drift{from{translate:-3% 0}to{translate:4% -7%}}
+@keyframes streak-rise{from{transform:translateY(0);opacity:0}15%{opacity:.75}to{transform:translateY(170%);opacity:0}}
+@keyframes hero-ascent-arrive{0%{opacity:.3;filter:blur(9px);scale:.55}65%{opacity:1;filter:blur(0);scale:1.14}100%{scale:1}}
+@keyframes trail-surge{0%{opacity:.2;scale:1 0}50%{opacity:1;scale:1 1.2}100%{opacity:.3;scale:1 1.6}}
+@media(max-width:760px){.full-dive{height:calc(100svh - 76px);min-height:600px;padding:8px 9px 9px}.multiverse-scene{inset:88px 0 102px!important}.question-header{padding:5px 7px 8px}.question-header h2{font-size:clamp(19px,5.2vw,25px)}.traveller-flight .hero-emblem-wrap{transform:scale(.78)}.flight-aura{width:175px;height:175px}.scene-location{left:10px;top:10px;padding:8px 10px}.scene-location b{font-size:12px}.scene-depth{right:10px;bottom:10px}.earth-horizon{height:33%;bottom:-15%}.answer-dock{padding:7px 9px 8px}}
+@media(prefers-reduced-motion:reduce){.earth-cloud,.sky-cloudbank,.altitude-streaks i,.scene-galaxy-plane{animation:none!important}}
