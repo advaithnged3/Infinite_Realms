@@ -422,3 +422,37 @@
  .flight-aura{width:72px!important;height:72px!important}
 }
 @media(prefers-reduced-motion:reduce){.traveller-flight,.scene-starfield,.scene-galaxy-plane,.altitude-streaks i{animation:none!important;transition:none!important}}
+
+/* Start grounded on Earth; climb in-frame toward each destination */
+.multiverse-scene{position:relative!important;overflow:hidden!important}
+.traveller-flight{position:absolute!important;top:74%!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:30!important;width:66px!important;height:66px!important;display:grid!important;place-items:center!important;animation:flight-float 4.8s ease-in-out infinite!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.78))!important}
+.traveller-flight .hero-emblem-wrap{width:66px!important;height:66px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.hero-emblem-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 4px 7px rgba(0,0,0,.75));}
+.hero-portrait-fallback{display:grid;place-items:center;width:100%;height:100%;border:1px solid rgba(220,230,240,.5);border-radius:50%;background:linear-gradient(145deg,#24354a,#08111e);color:#f5f7fb;font:700 18px "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.traveller-flight .flight-aura{width:78px!important;height:78px!important;border:1px solid rgba(225,237,248,.26)!important;box-shadow:0 0 22px rgba(130,175,220,.14)!important}
+.traveller-flight .flight-wake{width:150px!important;height:40px!important;opacity:.38!important}
+.scene-planet,.planet-orbit{display:none!important}
+.earth-world{background:
+ linear-gradient(180deg,rgba(3,8,16,.08),rgba(2,7,14,.12) 42%,rgba(2,7,14,.5)),
+ url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=85") center 48%/cover no-repeat!important}
+.earth-world:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,20,.08),transparent 42%,rgba(3,8,15,.4))!important}
+.earth-disc{display:none!important}.earth-city{display:none!important}.earth-cityglow{display:none!important}
+.earth-atmosphere{position:absolute;left:-10%;right:-10%;bottom:0;height:24%;border-top:1px solid rgba(167,207,235,.5);border-radius:50% 50% 0 0;box-shadow:0 -12px 44px rgba(95,161,212,.2)!important}
+.earth-clouddeck{display:none!important}
+.earth-world:after{content:"EARTH · DEPARTURE";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font:600 8px "Space Grotesk",sans-serif;letter-spacing:.2em;color:rgba(240,245,250,.72);text-shadow:0 2px 8px #000}
+.moon-world{background:linear-gradient(180deg,rgba(4,9,17,.05),rgba(3,7,13,.15) 42%,rgba(2,5,10,.38)),url("https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=2400&q=85") center 58%/cover no-repeat!important}
+.moon-world:before{background:linear-gradient(180deg,rgba(2,7,14,.08),transparent 38%,rgba(2,6,12,.3))!important}
+.moon-horizon{background:linear-gradient(180deg,rgba(170,177,184,.18),rgba(57,63,71,.36))!important;box-shadow:none!important}
+.moon-crater{opacity:.18!important}.moon-ridge{opacity:.22!important}.moon-earthrise{opacity:.9!important}
+.asgard-world{background:linear-gradient(180deg,rgba(4,9,17,.12),rgba(4,9,17,.1) 42%,rgba(3,7,13,.4)),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=85") center/cover no-repeat!important}
+.asgard-world:before{background:linear-gradient(180deg,rgba(7,12,22,.08),rgba(6,10,17,.25))!important}
+.realm-mountain,.realm-city-platform,.realm-spires,.realm-bridge{opacity:.15!important}
+.oa-world{background:linear-gradient(180deg,rgba(2,8,15,.16),rgba(2,8,15,.24)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=85") center/cover no-repeat!important}
+.oa-world:before{background:radial-gradient(ellipse at 50% 60%,rgba(52,183,115,.2),transparent 50%)!important}
+.oa-horizon,.oa-citadel,.oa-construct{opacity:.18!important}
+.mixed-world,.alternate-world,.forge-world,.beyond-world{filter:saturate(.78) contrast(1.05)!important}
+.scene-nebula{opacity:.14!important;filter:blur(120px)!important}
+.scene-starfield{opacity:.3!important}
+.scene-galaxy-plane{opacity:.2!important}
+.flight-path,.travel-trail{opacity:.16!important}
+@media(max-width:760px){.traveller-flight,.traveller-flight .hero-emblem-wrap{width:58px!important;height:58px!important}.traveller-flight .flight-aura{width:68px!important;height:68px!important}}
