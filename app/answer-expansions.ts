@@ -174,7 +174,7 @@ const supplementalBanks:Record<string,Extra[]> = {
 ],
 "dcc-10":[
 ["The Crime Syndicate",30],["Ultraman",30],["Owlman",30],["Superwoman",60],["Johnny Quick (Earth-3)",60],["Power Ring",60],["Grid",60],["The Anti-Monitor",10],["Perpetua",60],["The Batman Who Laughs",30],["The Empty Hand",85],["Starro",30],["Despero",30],["Mordru",60],["Imperiex",60],["Nekron",30],["The Reach",60],["Eclipso",30],["Grail",60],["The Centre",85]
-]
+],
 
 "mcu-13":[["Christine Everhart",60],["Jack Taggart",85],["Raza",60],["Agent Coulson",30,["Phil Coulson"]],["J.A.R.V.I.S.",30,["Jarvis"]],["F.R.I.D.A.Y.",60,["Friday"]],["Ho Yinsen",30,["Yinsen"]],["Aldrich Killian",30],["Ellen Brandt",85],["Eric Savin",60],["Maya Hansen",60],["Harley Keener",30]],
 "mcu-14":[["Batroc",30,["Georges Batroc","Batroc the Leaper"]],["Jack Rollins",60],["Jasper Sitwell",30],["Senator Stern",60],["Miriam Sharpe",85],["Gabe Jones",60],["Jim Morita",60],["Dum Dum Dugan",30],["Jacques Dernier",60],["Peggy Carter",10]],
