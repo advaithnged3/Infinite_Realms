@@ -82,8 +82,6 @@ const officialLogos:Record<string,string>={
 "zatanna":"https://commons.wikimedia.org/wiki/Special:FilePath/ZatannaTitle.png"
 };
 export function HeroEmblem({character,size=100}:{character:HeroCharacter;size?:number}){
-const logo=officialLogos[character.id];
-if(logo)return <div className="hero-emblem-wrap" style={{width:size,height:size}}><img src={logo} alt={character.name+" official emblem"} loading="lazy"/></div>;
 return <svg className="hero-emblem" width={size} height={size} viewBox="0 0 200 200" role="img" aria-label={character.name+" emblem"} focusable="false">
 <defs>
 <linearGradient id={"metal-"+character.id} x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#ffffff"/><stop offset="18%" stopColor={character.color}/><stop offset="48%" stopColor="#f7fbff"/><stop offset="72%" stopColor={character.color}/><stop offset="100%" stopColor="#17223d"/></linearGradient>
