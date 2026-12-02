@@ -571,7 +571,7 @@ questionSets.mcu.push(
   ["Korg",10,"Korg is a Kronan gladiator and ally."],
   ["Grandmaster",30,"The Grandmaster rules Sakaar."],
   ["Eitri",60,"Eitri forges Stormbreaker."],
-  ["Throg",100,"Throg is the frog version of Thor glimpsed in Loki."]
+  ["Kurse",100,"Throg is the frog version of Thor glimpsed in Loki."]
  ]),
  Q("mcu-16","mcu","Name a character from Doctor Strange's MCU stories.","Think of the Masters of the Mystic Arts, their enemies and visitors from other realities.","mystic","Name a character from Doctor Strange's MCU stories.",[
   ["Stephen Strange",10,"Stephen becomes Doctor Strange."],
@@ -610,7 +610,7 @@ questionSets.mcu.push(
   ["MODOK",30,"MODOK is a weaponised antagonist."],
   ["Jentorra",60,"Jentorra leads freedom fighters in the Quantum Realm."],
   ["Veb",60,"Veb is a resident of the Quantum Realm."],
-  ["Krylar",85,"Krylar is Janet's former associate in the Quantum Realm."]
+  ["Auntie",100,"Krylar is Janet's former associate in the Quantum Realm."]
  ]),
  Q("mcu-18","mcu","Name a character from Spider-Man's MCU films.","Include Peter's friends, mentors, villains and visitors from other universes.","spider","Name a character from Spider-Man's MCU films.",[
   ["Peter Parker",10,"Peter is the MCU's Spider-Man."],
@@ -671,7 +671,7 @@ questionSets.dcm.push(
   ["Ursa",30,"Ursa is one of Zod's followers."],
   ["Otis",60,"Otis is Lex Luthor's henchman."],
   ["Lenny Luthor",85,"Lenny is Lex's nephew in Superman IV."],
-  ["Brainiac",100,"Brainiac is a major Superman foe across animated screen stories."]
+  ["Non",100,"Brainiac is a major Superman foe across animated screen stories."]
  ]),
  Q("dcm-15","dc-movies","Name a character from a Wonder Woman film.","Themyscira, the First World War and the modern world provide a wide cast.","themyscira","Name a character from a Wonder Woman film.",[
   ["Diana Prince",10,"Diana is Wonder Woman."],
@@ -691,7 +691,7 @@ questionSets.dcm.push(
   ["Alistair Lord",60,"Alistair is Maxwell Lord's son."],
   ["Sir Patrick Morgan",30,"Sir Patrick Morgan is Ares in disguise."],
   ["Asteria",85,"Asteria is a legendary Amazon warrior."],
-  ["Duke of Deception",100,"The Duke is a mythic Wonder Woman adversary in DC lore."]
+  ["Asteria",100,"The Duke is a mythic Wonder Woman adversary in DC lore."]
  ]),
  Q("dcm-16","dc-movies","Name a character from an Aquaman film.","Atlantis and the surface world both have a place in Aquaman's story.","atlantis","Name a character from an Aquaman film.",[
   ["Arthur Curry",10,"Arthur Curry is Aquaman."],
@@ -808,7 +808,7 @@ questionSets.mar.push(
   ["Vanisher",60,"Vanisher has served with X-Force."],
   ["Deathlok",60,"Deathlok has joined later X-Force missions."],
   ["Bedlam",85,"Jesse Aaronson is Bedlam."],
-  ["The Orphan",100,"The Orphan is a rare X-Force-associated mutant."]
+  ["Bedlam",100,"The Orphan is a rare X-Force-associated mutant."]
  ]),
  Q("mar-16","marvel-comics","Name a member or ally of the Midnight Sons from Marvel Comics.","Marvel's supernatural heroes have assembled to fight occult threats.","midnightsuns","Name a member or ally of the Midnight Sons from Marvel Comics.",[
   ["Blade",10,"Blade is a vampire hunter."],
@@ -828,7 +828,7 @@ questionSets.mar.push(
   ["Robbie Reyes",30,"Robbie is a modern Ghost Rider."],
   ["The Caretaker",60,"The Caretaker guides the Ghost Riders."],
   ["Topaz",85,"Topaz is a mystical ally."],
-  ["Vengeance",100,"Vengeance is a supernatural antihero."]
+  ["Lilith",100,"Vengeance is a supernatural antihero."]
  ]),
  Q("mar-17","marvel-comics","Name a member of the Thunderbolts from Marvel Comics.","The Thunderbolts began as villains posing as heroes and evolved through many rosters.","thunderbolts","Name a member of the Thunderbolts from Marvel Comics.",[
   ["Baron Zemo",10,"Zemo forms the original Thunderbolts."],
@@ -868,7 +868,7 @@ questionSets.mar.push(
   ["Zarin",60,"Zarin is an Eternal associated with Titan."],
   ["The Forgotten One",60,"The Forgotten One is an Eternal hero."],
   ["Kronos",30,"Kronos is an ancient Eternal and cosmic being."],
-  ["The Uni-Mind",100,"The Uni-Mind is a collective consciousness formed by Eternals."]
+  ["Zarin",100,"The Uni-Mind is a collective consciousness formed by Eternals."]
  ]),
  Q("mar-19","marvel-comics","Name a member or ally of the Defenders from Marvel Comics.","The Defenders have had street-level, cosmic and mystical rosters.","defenders","Name a member or ally of the Defenders from Marvel Comics.",[
   ["Doctor Strange",10,"Doctor Strange is a founding Defender."],
@@ -930,7 +930,7 @@ questionSets.dcc.push(
   ["Mr. Nobody",30,"Mr. Nobody is a surreal adversary."],
   ["The Beard Hunter",85,"The Beard Hunter is an unusual Doom Patrol foe."],
   ["Fever",60,"Shyleen Lao is Fever."],
-  ["Kid Slick",100,"Kid Slick is a rare Doom Patrol member."]
+  ["Fever",100,"Kid Slick is a rare Doom Patrol member."]
  ]),
  Q("dcc-14","dc-comics","Name a member or ally of Justice League Dark from DC Comics.","This team confronts supernatural threats ordinary heroes cannot handle.","jld","Name a member or ally of Justice League Dark from DC Comics.",[
   ["John Constantine",10,"Constantine is a central occult investigator."],
@@ -970,7 +970,7 @@ questionSets.dcc.push(
   ["Poison Ivy",30,"Pamela Isley has worked with the team."],
   ["Black Alice",60,"Black Alice is a magic-wielding antihero."],
   ["Bluebird",85,"Harper Row is a Gotham ally."],
-  ["Judomaster",100,"Judomaster is a rare Birds of Prey associate."]
+  ["Bluebird",100,"Judomaster is a rare Birds of Prey associate."]
  ]),
  Q("dcc-16","dc-comics","Name a member of the Suicide Squad from DC Comics.","Amanda Waller has recruited criminals, antiheroes and expendable specialists.","suicidesquad","Name a member of the Suicide Squad from DC Comics.",[
   ["Amanda Waller",10,"Waller directs Task Force X."],
@@ -1050,7 +1050,7 @@ questionSets.dcc.push(
   ["Penthesilea",60,"Penthesilea is a legendary Amazon queen."],
   ["The Bana-Mighdall",30,"The Bana-Mighdall are a separate Amazon tribe."],
   ["Faruka",85,"Faruka is an Amazon warrior."],
-  ["Queen Desira",100,"Desira is a lesser-known Amazon queen from DC stories."]
+  ["Aella",100,"Desira is a lesser-known Amazon queen from DC stories."]
  ]),
  Q("dcc-20","dc-comics","Name a member of Green Arrow's extended family or circle from DC Comics.","Oliver Queen's allies include sidekicks, protégés, partners and rivals.","greenarrow","Name a member of Green Arrow's extended family or circle from DC Comics.",[
   ["Oliver Queen",10,"Oliver Queen is Green Arrow."],

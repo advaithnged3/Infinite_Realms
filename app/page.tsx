@@ -11,11 +11,10 @@ const tiers=[{min:0,max:99,m:"Earth-616",d:"Earth-1",x:"Earth-616 / Earth-1",lin
 function destination(s:number,u:Universe){const t=tiers.find(x=>s>=x.min&&s<=x.max)||tiers[0];return {...t,name:u==="mixed"?t.x:u==="dc-movies"||u==="dc-comics"?t.d:t.m};}
 function today(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()-21600000));}
 function sample<T>(items:T[],count:number,seed:string):T[]{let h=2166136261;for(let i=0;i<seed.length;i++)h=Math.imul(h^seed.charCodeAt(i),16777619);const a=[...items];for(let i=a.length-1;i>0;i--){h+=0x6D2B79F5;let t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);const j=((t^(t>>>14))>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,count);}
-function dailySets(items:Question[],day:string,mode:string,setNo:number){
+function dailySets(items:Question[],day:string,mode:string){
  const ordinal=Math.floor(Date.parse(day+"T00:00:00Z")/86400000)||0;
  const base=sample(items,items.length,mode+"-question-cycle");
- const offset=(ordinal*7)%Math.max(1,items.length);
- const start=(offset-(setNo-1)*7+items.length*2)%Math.max(1,items.length);
+ const start=(ordinal*7)%Math.max(1,base.length);
  const rotated=[...base.slice(start),...base.slice(0,start)];
  return Array.from({length:10},(_,i)=>Array.from({length:7},(_,j)=>rotated[(i*7+j)%rotated.length]));
 }
@@ -25,7 +24,7 @@ useEffect(()=>{const tick=()=>{const now=new Date();setClock(new Intl.DateTimeFo
 useEffect(()=>{setDay(today());const id=window.setInterval(()=>setDay(v=>v===today()?v:today()),1000);return()=>window.clearInterval(id);},[]);
 useEffect(()=>{if(day==="daily")return;let h=2166136261;for(const ch of `${day}-${universe}-daily-random`){h=Math.imul(h^ch.charCodeAt(0),16777619);}setSetNo(((h>>>0)%10)+1);},[day,universe]);
 useEffect(()=>{try{const v=JSON.parse(localStorage.getItem("infinite-realms-stats")||"null");if(v)setStats(v);}catch{}},[]);
-const questions=useMemo(()=>universe==="mixed"?Object.values(questionSets).flat():questionSets[universe],[universe]),sets=useMemo(()=>dailySets(questions,day,universe,setNo),[questions,day,universe,setNo]),run=sets[setNo-1]||sets[0]||[],q=run[index],depth=score*10,dest=destination(score,universe),travelLevel=score<100?0:score<200?1:score<300?2:score<400?3:score<550?4:5;
+const questions=useMemo(()=>universe==="mixed"?Object.values(questionSets).flat():questionSets[universe],[universe]),sets=useMemo(()=>dailySets(questions,day,universe),[questions,day,universe]),run=sets[setNo-1]||sets[0]||[],q=run[index],depth=score*10,dest=destination(score,universe),travelLevel=score<100?0:score<200?1:score<300?2:score<400?3:score<550?4:5;
 const visibleHeroes=heroCharacters.filter(h=>(filter==="All"||h.universe===filter)&&(!search||h.name.toLowerCase().includes(search.toLowerCase())));
 function start(){setIndex(0);setAnswer("");setScore(0);setFeedback(null);setReplies([]);setUsed([]);setSuggestion(null);setHint(false);setTimer(25);setScreen("quiz");}
 function submitAs(raw:string,timeout=false){if(feedback||!q)return;const found=raw.trim()?resolveAnswer(q,raw):null,keys=found?answerIdentityKeys(found):[],repeat=!!found&&keys.some(k=>used.includes(k)),ok=!!found&&!repeat,r:Reply={value:raw.trim(),correct:ok,alreadyUsed:repeat,timedOut:timeout,points:ok?found!.points:0,answer:ok?found!.value:"",prompt:q.prompt,explanation:ok?found!.explanation:repeat?"This character has already scored in this dive.":timeout?"The clock ran out.":"No accepted match this time.",options:q.answers};if(ok)setUsed(a=>Array.from(new Set([...a,...keys])));setScore(s=>s+r.points);setReplies(a=>[...a,r]);setFeedback(r);setSuggestion(null);}
