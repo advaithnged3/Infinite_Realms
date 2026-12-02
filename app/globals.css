@@ -705,3 +705,13 @@
  .multiverse-scene .flight-aura,.multiverse-scene .flight-wake,.multiverse-scene .travel-trail,
  .question-header h2,.answer-dock-inner:before,.round-clock.urgent b,.answer-result{animation:none!important;transition:none!important}
 }
+
+
+/* Explicit lunar arrival artwork: the Earth-to-Moon beat is a Moon,
+   not a launch vehicle or an intermediate rocket card. */
+.rocket,.rocket-image,.rocket-screen,.launch-vehicle,[data-vehicle="rocket"]{display:none!important;visibility:hidden!important}
+.realm-moon .moon-world{background-image:linear-gradient(180deg,rgba(3,9,18,.04),rgba(3,8,16,.18) 52%,rgba(2,6,12,.42)),url("https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=2400&q=90")!important;background-size:cover!important;background-position:center 54%!important}
+.realm-moon .moon-world:after{content:"";position:absolute;z-index:3;left:50%;top:39%;width:clamp(190px,31vw,430px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url("https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg") center/cover no-repeat;box-shadow:inset -26px -20px 42px rgba(0,0,0,.55),0 0 42px rgba(190,211,241,.28),0 0 120px rgba(130,168,218,.13);opacity:.96;pointer-events:none}
+.realm-moon .moon-world .moon-horizon{position:absolute;z-index:4;bottom:0;left:0;right:0;height:26%;background:linear-gradient(180deg,rgba(50,59,72,.1),rgba(15,21,30,.85))!important}
+.realm-moon .moon-world .moon-crater,.realm-moon .moon-world .moon-ridge,.realm-moon .moon-world .moon-earthrise{z-index:5}
+@media(max-width:760px){.realm-moon .moon-world:after{width:clamp(160px,48vw,280px);top:34%}}
