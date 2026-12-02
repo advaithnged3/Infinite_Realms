@@ -594,3 +594,34 @@
 @media(prefers-reduced-motion:reduce){
  .scene-world,.scene-starfield,.scene-nebula,.traveller-flight,.travel-trail{transition:none!important;animation:none!important}
 }
+
+
+/* Continuous camera-led travel: no vehicle art, only the chosen character emblem. */
+.multiverse-scene{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#10283b!important}
+.orbital-body{display:none!important}
+.traveller-flight{top:var(--travel-y,82%)!important;left:50%!important;z-index:60!important;transform:translate(-50%,-50%)!important;animation:idle-emblem-float 3.6s ease-in-out infinite!important;will-change:top,transform,filter!important}
+.traveller-flight .hero-emblem-wrap,.traveller-flight .hero-emblem{width:66px!important;height:66px!important}
+@keyframes idle-emblem-float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-56%)}}
+/* A correct answer launches the emblem while the camera/world scrolls down past it. */
+.multiverse-scene.is-revealing.score-correct .traveller-flight.answer-accepted{animation:emblem-flight-up 1.9s cubic-bezier(.16,.72,.16,1) both!important}
+.multiverse-scene.is-revealing.score-correct .scene-starfield{animation:stars-flow-down 2.15s cubic-bezier(.16,.72,.16,1) both!important}
+.multiverse-scene.is-revealing.score-correct .scene-galaxy-plane{animation:galaxy-parallax-down 2.15s cubic-bezier(.16,.72,.16,1) both!important}
+.multiverse-scene.is-revealing.score-correct .scene-nebula{animation:nebula-parallax-down 2.15s cubic-bezier(.16,.72,.16,1) both!important}
+.multiverse-scene.is-revealing.score-correct .scene-world{animation:world-recede-down 2.15s cubic-bezier(.16,.72,.16,1) both!important}
+.multiverse-scene.is-revealing.score-correct .altitude-streaks i{animation:atmosphere-streaks 1.1s ease-in both!important}
+@keyframes emblem-flight-up{
+ 0%{transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 4px 8px #0008)}
+ 18%{transform:translate(-50%,-75%) scale(1.12);filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 32px #55baff)}
+ 58%{transform:translate(-50%,-135%) scale(1.04);filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 46px #55baff)}
+ 100%{transform:translate(-50%,-190%) scale(.92);filter:drop-shadow(0 0 12px #8ad8ff)}
+}
+@keyframes stars-flow-down{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,42%,0) scale(1.38)}}
+@keyframes galaxy-parallax-down{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,24%,0) scale(1.2)}}
+@keyframes nebula-parallax-down{0%{transform:translate3d(0,0,0) scale(1);opacity:.28}100%{transform:translate3d(0,26%,0) scale(1.25);opacity:.55}}
+@keyframes world-recede-down{0%{transform:translate3d(0,0,0) scale(1);opacity:1}100%{transform:translate3d(0,46%,0) scale(1.3);opacity:.28}}
+@keyframes atmosphere-streaks{0%{transform:translateY(-70vh);opacity:0}20%{opacity:.9}100%{transform:translateY(70vh);opacity:0}}
+.realm-earth .earth-world{filter:saturate(1.48) brightness(1.12) contrast(1.08)!important}
+.realm-moon .moon-world{filter:saturate(.88) brightness(1.16) contrast(1.12)!important}
+.realm-asgard .asgard-world{filter:saturate(1.28) brightness(1.12) contrast(1.08)!important}
+.realm-oa .oa-world{filter:saturate(1.4) brightness(1.13) contrast(1.08)!important}
+@media(prefers-reduced-motion:reduce){.traveller-flight,.scene-world,.scene-starfield,.scene-galaxy-plane,.scene-nebula,.altitude-streaks i{animation:none!important;transition:none!important}}
