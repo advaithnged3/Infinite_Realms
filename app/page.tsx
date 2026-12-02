@@ -51,7 +51,7 @@ return <main className={"dive-app mode-"+universe}><div className="space-backdro
 <div className="scene-world alternate-world"><div className="alternate-world-orb"/><div className="alternate-portal"/><div className="alternate-rings"/></div>
 <div className="scene-world forge-world"><div className="forge-sun"/><div className="forge-structure forge-one"/><div className="forge-structure forge-two"/><div className="forge-structure forge-three"/></div>
 <div className="scene-world beyond-world"><div className="beyond-wall"/><div className="beyond-fractures"><i/><i/><i/><i/><i/></div></div>
-<div className="orbital-body orbital-moon" aria-hidden="true"/><div className="orbital-body orbital-earth" aria-hidden="true"/><div className="scene-depth-grid"/><div className="altitude-streaks"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
+<div className="scene-depth-grid"/><div className="altitude-streaks"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
 
 <div className="flight-path"><i/><i/><i/><i/><i/><i/></div><div className="travel-trail"><i/><i/><i/><i/><i/></div><div className="answer-impact"><i/><i/><i/><i/><i/><i/></div>
 <div key={index} className={"traveller-flight "+(feedback?(feedback.correct?"answer-accepted":"answer-rejected"):"")} style={{"--travel-y":travelY+"%","--travel-scale":String(1+ascentProgress*.0018),"--travel-progress":String(ascentProgress/100)} as React.CSSProperties}><div className="flight-aura"/><div className="flight-wake"/><HeroEmblem character={hero} size={66}/></div>
