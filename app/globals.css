@@ -636,3 +636,72 @@
 .realm-asgard .scene-world:after,.realm-oa .scene-world:after{pointer-events:none}
 .realm-asgard .scene-starfield,.realm-oa .scene-starfield{opacity:.88!important}
 .mixed-world,.mixed-skyline,.mixed-green-arc,.mixed-gold-spire{display:none!important}
+
+
+/* KRILLION-STYLE AMBIENT MOTION PASS
+   Organic drift, layered parallax and soft interaction feedback. No rigid
+   UI sweeps or repetitive mechanical travel loops. */
+.space-backdrop .nebula-one{animation:nebula-bloom-one 24s ease-in-out infinite alternate!important;will-change:transform,opacity}
+.space-backdrop .nebula-two{animation:nebula-bloom-two 31s ease-in-out infinite alternate!important;will-change:transform,opacity}
+.space-backdrop .star-dust{animation:dust-glide 38s ease-in-out infinite alternate!important;will-change:transform,opacity}
+@keyframes nebula-bloom-one{0%{transform:translate3d(-2%,1%,0) scale(.96);opacity:.16}55%{transform:translate3d(3%,-3%,0) scale(1.08);opacity:.25}100%{transform:translate3d(1%,4%,0) scale(1.02);opacity:.19}}
+@keyframes nebula-bloom-two{0%{transform:translate3d(2%,0,0) scale(1);opacity:.09}50%{transform:translate3d(-4%,-3%,0) scale(1.12);opacity:.17}100%{transform:translate3d(2%,3%,0) scale(.98);opacity:.11}}
+@keyframes dust-glide{0%{transform:translate3d(-1%,0,0);opacity:.55}100%{transform:translate3d(1.5%,-1%,0);opacity:.9}}
+/* The portal field breathes at different tempos so it feels like a living
+   space rather than several rings rotating like a machine. */
+.home-dive-art .portal-a{animation:portal-breathe-a 8s ease-in-out infinite!important;transform-origin:center!important}
+.home-dive-art .portal-b{animation:portal-breathe-b 13s ease-in-out infinite!important;transform-origin:center!important}
+.home-dive-art .portal-c{animation:portal-breathe-c 17s ease-in-out infinite!important;transform-origin:center!important}
+@keyframes portal-breathe-a{0%,100%{transform:translate(-50%,-50%) rotate(-18deg) scale(.96);opacity:.62}50%{transform:translate(-50%,-50%) rotate(-14deg) scale(1.04);opacity:1}}
+@keyframes portal-breathe-b{0%,100%{transform:translate(-50%,-50%) rotate(21deg) scale(1);opacity:.48}50%{transform:translate(-50%,-50%) rotate(17deg) scale(1.055);opacity:.82}}
+@keyframes portal-breathe-c{0%,100%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.02);opacity:.32}50%{transform:translate(-50%,-50%) rotate(-13deg) scale(.97);opacity:.62}}
+.home-dive-art .track-line{animation:track-shimmer 7s ease-in-out infinite!important}
+@keyframes track-shimmer{0%,100%{opacity:.35}50%{opacity:.85}}
+.home-traveller{animation:hero-hover-drift 5.8s cubic-bezier(.45,0,.55,1) infinite!important;filter:drop-shadow(0 0 20px rgba(91,199,255,.32))!important}
+@keyframes hero-hover-drift{0%,100%{transform:translate(-50%,-50%) translate3d(0,0,0) rotate(-1deg)}35%{transform:translate(-50%,-50%) translate3d(5px,-10px,0) rotate(1.2deg)}72%{transform:translate(-50%,-50%) translate3d(-4px,-5px,0) rotate(-.4deg)}}
+/* Continuous in-scene ambience: slow drifting stars, soft nebula tides,
+   atmospheric depth and a buoyant emblem between answers. */
+.multiverse-scene:not(.is-revealing) .scene-starfield{animation:deep-star-drift 54s linear infinite!important;will-change:background-position,transform}
+.multiverse-scene:not(.is-revealing) .scene-galaxy-plane{animation:galaxy-tide 29s ease-in-out infinite alternate!important;transform-origin:center!important;will-change:transform,opacity}
+.multiverse-scene:not(.is-revealing) .scene-nebula{animation:nebula-tide 21s ease-in-out infinite alternate!important;will-change:transform,opacity}
+.multiverse-scene:not(.is-revealing) .scene-camera-haze{animation:haze-breathe 12s ease-in-out infinite alternate!important}
+.multiverse-scene:not(.is-revealing) .scene-world{animation:world-parallax-breathe 26s ease-in-out infinite alternate!important;will-change:transform,background-position}
+.multiverse-scene:not(.is-revealing) .traveller-flight{animation:traveller-current 5.4s cubic-bezier(.42,0,.58,1) infinite!important}
+.multiverse-scene:not(.is-revealing) .flight-aura{animation:aura-tide 3.6s ease-in-out infinite!important}
+.multiverse-scene:not(.is-revealing) .flight-wake{animation:wake-breathe 4.8s ease-in-out infinite!important}
+.multiverse-scene:not(.is-revealing) .travel-trail{animation:trail-flow 5.8s ease-in-out infinite!important}
+@keyframes deep-star-drift{0%{background-position:0 0,0 0}50%{background-position:-70px 90px,45px -60px}100%{background-position:-150px 180px,95px -125px}}
+@keyframes galaxy-tide{0%{transform:translate3d(-.5%,.4%,0) scale(1);opacity:.25}100%{transform:translate3d(.8%,-.7%,0) scale(1.07);opacity:.42}}
+@keyframes nebula-tide{0%{transform:translate3d(-1%,.5%,0) scale(.96);opacity:.2}100%{transform:translate3d(1.5%,-1%,0) scale(1.09);opacity:.38}}
+@keyframes haze-breathe{0%{opacity:.45}100%{opacity:.78}}
+@keyframes world-parallax-breathe{0%{background-position:50% 51%;transform:scale(1.015)}100%{background-position:51.5% 48%;transform:scale(1.055)}}
+@keyframes traveller-current{0%,100%{transform:translate(-50%,-50%) translate3d(0,0,0) rotate(-1deg)}28%{transform:translate(-50%,-50%) translate3d(4px,-8px,0) rotate(1.1deg)}63%{transform:translate(-50%,-50%) translate3d(-3px,-4px,0) rotate(-.6deg)}}
+@keyframes aura-tide{0%,100%{transform:scale(.91);opacity:.42}50%{transform:scale(1.12);opacity:.88}}
+@keyframes wake-breathe{0%,100%{opacity:.28;transform:scaleX(.88) scaleY(.94)}50%{opacity:.64;transform:scaleX(1.08) scaleY(1.08)}}
+@keyframes trail-flow{0%,100%{opacity:.32;filter:blur(1.8px)}50%{opacity:.72;filter:blur(.4px)}}
+/* Question changes, answer feedback and controls should feel responsive,
+   not like static panels or hard dashboard widgets. */
+.question-header h2{animation:question-arrive .62s cubic-bezier(.2,.72,.2,1) both!important}
+@keyframes question-arrive{0%{opacity:0;transform:translate3d(0,10px,0);filter:blur(4px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+.answer-dock{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s ease!important}
+.answer-dock-inner{position:relative;isolation:isolate}
+.answer-dock-inner:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(115deg,rgba(90,161,255,.035),transparent 38%,rgba(147,106,255,.045) 72%,transparent);background-size:220% 100%;animation:dock-current 18s ease-in-out infinite alternate}
+@keyframes dock-current{0%{background-position:0% 50%;opacity:.55}100%{background-position:100% 50%;opacity:1}}
+.answer-bar{transition:border-color .25s ease,box-shadow .35s ease,transform .25s ease!important}
+.answer-bar:focus-within{transform:translateY(-2px)!important}
+.answer-bar button,.mode-chip,.begin-dive,.again-button,.hero-choice{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,background-color .25s ease,border-color .25s ease!important}
+.answer-bar button:hover,.begin-dive:hover,.again-button:hover{transform:translateY(-2px)!important}
+.mode-chip:hover,.hero-choice:hover{transform:translateY(-3px)!important}
+.round-clock b{transition:color .3s ease,text-shadow .3s ease!important}
+.round-clock.urgent b{animation:clock-heartbeat .85s ease-in-out infinite!important}
+@keyframes clock-heartbeat{0%,100%{transform:scale(1);text-shadow:0 0 0 transparent}50%{transform:scale(1.07);text-shadow:0 0 16px rgba(255,95,95,.45)}}
+.answer-result{animation:result-drift-in .5s cubic-bezier(.16,.72,.2,1) both!important}
+@keyframes result-drift-in{0%{opacity:0;transform:translate3d(0,14px,0) scale(.985);filter:blur(3px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+ .space-backdrop .nebula-one,.space-backdrop .nebula-two,.space-backdrop .star-dust,
+ .home-dive-art .portal-a,.home-dive-art .portal-b,.home-dive-art .portal-c,.home-dive-art .track-line,.home-traveller,
+ .multiverse-scene .scene-starfield,.multiverse-scene .scene-galaxy-plane,.multiverse-scene .scene-nebula,
+ .multiverse-scene .scene-camera-haze,.multiverse-scene .scene-world,.multiverse-scene .traveller-flight,
+ .multiverse-scene .flight-aura,.multiverse-scene .flight-wake,.multiverse-scene .travel-trail,
+ .question-header h2,.answer-dock-inner:before,.round-clock.urgent b,.answer-result{animation:none!important;transition:none!important}
+}
