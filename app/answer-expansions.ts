@@ -80,6 +80,104 @@ const banks:Record<string,Extra[]>={
 "dcc-19":[["The Circle",60],["Themysciran Amazons",10],["Bana-Mighdall",30],["Queen Clea",60],["Astarte",85],["Alcippe",60],["Euboea",60],["The Esquecida",60]],
 "dcc-20":[["Mia Dearden",30],["Emiko Queen",30],["Connor Hawke",30],["Cissie King-Jones",60],["Shado",30],["Merlyn",10],["Cupid",60],["Onomatopoeia",60]]
 };
+
+const supplementalBanks:Record<string,Extra[]> = {
+"mcu-01":[
+["Yinsen",30,["Ho Yinsen"]],["Harley Keener",30],["Christine Everhart",60],["Maya Hansen",60],["Ellen Brandt",85],["Eric Savin",60],["Jack Taggart",85],["Edwin Jarvis",30],["Daniel Sousa",60],["Dottie Underwood",85],["Whitney Frost",85],["Jack Thompson",60],["Angie Martinelli",85],["Gideon Malick",60],["Jiaying",60],["Gordon",85],["Lash",60],["Lincoln Campbell",60],["Yo-Yo Rodriguez",30,["Elena Rodriguez"]],["Enoch",60],["Ruby Hale",85],["Kasius",60],["Sinara",85],["Jemma's mother",85],["Layla El-Faouly",30,["Scarlet Scarab"]],["Arthur Harrow",30],["Taweret",60],["Ammit",60],["Anton Mogart",85],["Bobbi Kennedy",85],["Bruno Carrelli",30],["Nakia Bahadir",30],["Muneeba Khan",30],["Yusuf Khan",30],["Aisha",60],["Najma",60],["Kareem",60,["Red Dagger"]],["Kamran",30],["Jiang Li",60],["Jiang Nan",30],["Xu Xialing",30,["Xialing"]],["Razor Fist",60],["Death Dealer",60],["Ying Li",60],["Morris",85],["Jack Russell",60,["Werewolf by Night"]],["Elsa Bloodstone",60],["Verussa Bloodstone",85],["Ted",60,["Man-Thing"]],["Billy Maximoff",30,["Wiccan"]],["Tommy Maximoff",60,["Speed"]],["Rio Vidal",60,["Death"]],["Lilia Calderu",60],["Jennifer Kale",60],["Alice Wu-Gulliver",60],["Sharon Davis",60],["Victor Timely",30],["Hunter X-5",60,["Brad Wolfe"]],["Dox",85,["General Dox"]],["Pagon",85],["Soren",60],["Sonya Falsworth",60],["Beto",85],["Ralph Bohner",60],["Herb",85],["Norm",60],["Agent Cleary",60,["P. Cleary"]],["Morris",85],["Kraglin",60],["Ayesha",60]
+],
+"mcu-04":[
+["Hela",10],["Balder",60,["Balder the Brave"]],["Hogun",30],["Fandral",30],["Volstagg",30],["Sif",10],["Frigga",10],["Heimdall",10],["Skurge",30],["Eir",85],["Valkyrie",10,["Brunnhilde"]],["Korg",10],["Miek",30],["Laufey",30],["Algrim",60],["Kurse",60],["Hela's wolf Fenris",85,["Fenris"]]
+],
+"mcu-06":[
+["Kraglin",30],["Stakar Ogord",60],["Aleta Ogord",85],["Charlie-27",85],["Martinex",85],["Mainframe",85],["Mantis",10],["Taserface",60],["Ego",30],["The High Evolutionary",30],["Phyla",60],["Blurp",85],["J'son",85],["Bereet",85],["Korath",30],["Carina",60]
+],
+"mcu-07":[
+["Captain Carter",30],["Infinity Ultron",60],["Supreme Strange",60,["Doctor Strange Supreme"]],["Kahhori",60],["The Watcher",30,["Uatu"]],["Gamora variant",60],["Killmonger variant",60],["T'Challa as Star-Lord",60],["Hydra Stomper",60],["Zombie Wanda",60],["Zombie Thanos",85],["Party Thor",60],["Evil Strange",60],["Loki variant",30],["Sylvie Laufeydottir",30],["Victor Timely",60],["He Who Remains",30],["Alioth",60],["Miss Minutes",30],["Hunter X-5",60]
+],
+"mcu-09":[
+["Daredevil",10,["Matt Murdock"]],["Jessica Jones",30],["Luke Cage",30],["Danny Rand",30,["Iron Fist"]],["Frank Castle",30,["The Punisher"]],["Karen Page",30],["Foggy Nelson",30],["Elektra Natchios",30],["Bullseye",30],["Misty Knight",60],["Colleen Wing",60],["Claire Temple",30],["Trish Walker",60],["Malcolm Ducasse",60],["Jeri Hogarth",60],["Cottonmouth",60,["Cornell Stokes"]],["Bushmaster",60,["John McIver"]],["Diamondback",60,["Willis Stryker"]],["Moriah Dillard",60,["Mariah Stokes"]],["Davos",60],["Ward Meachum",60],["Joy Meachum",60],["Alexandra Reid",85],["Madame Gao",60],["Stick",30],["Typhoid Mary",85,["Mary Walker"]],["Elsa Bloodstone",85],["Werewolf by Night",60,["Jack Russell"]],["Man-Thing",60,["Ted"]],["Echo",30,["Maya Lopez"]],["Agatha Harkness",30],["Wiccan",30,["Billy Maximoff"]]
+],
+"mcu-10":[
+["Abomination",30,["Emil Blonsky"]],["The Leader",60,["Samuel Sterns"]],["Whiplash",30,["Ivan Vanko"]],["Yellowjacket",30,["Darren Cross"]],["Ghost",30,["Ava Starr"]],["Crossbones",30,["Brock Rumlow"]],["The Mandarin",30,["Wenwu"]],["Death Dealer",60],["Razor Fist",60],["Arthur Harrow",60],["Dreykov",60],["Taskmaster",30],["Gorr",30,["Gorr the God Butcher"]],["Gorr's daughter",85,["Love"]],["Dar-Benn",60],["Supreme Intelligence",60],["Gravik",30],["Pagon",85],["Elektra",30],["Kingpin",10,["Wilson Fisk"]],["The Hood",60,["Parker Robbins"]],["Skaar",60],["Kro",60],["Arishem",60],["Kang the Conqueror",30]
+],
+"mcu-13":[
+["Obadiah Stane",10],["Raza",60],["Christine Everhart",60],["Yinsen",30,["Ho Yinsen"]],["Harley Keener",30],["Maya Hansen",30],["Ellen Brandt",85],["Eric Savin",60],["Jack Taggart",85],["Aldrich Killian",30]
+],
+"mcu-14":[
+["Jack Rollins",100],["Jasper Sitwell",30],["Senator Stern",60],["Councilman Singh",85],["Miriam Sharpe",85],["Batroc the Leaper",30],["Gabe Jones",60],["Jim Morita",60]
+],
+"mcu-15":[
+["Laufey",30],["Algrim",60],["Kurse",60],["Eir",85],["Hela",10],["Skurge",30],["Surtur",30],["Fenris",60],["Grandmaster",30],["Topaz",60],["Korg",10],["Miek",30]
+],
+"mcu-16":[
+["The Ancient One",10],["Kaecilius",30],["Lucian Aster",85],["Tina Minoru",60],["Mordo's master",85],["Clea",30],["Rintrah",60],["Sara Wolfe",85],["Hamir",60],["The Living Tribunal",85]
+],
+"mcu-17":[
+["Pym",10,["Hank Pym"]],["Janet van Dyne",30],["Ava Starr",30,["Ghost"]],["Sonny Burch",60],["Jimmy Woo",30],["Bill Foster",30,["Goliath"]],["Krylar",85],["Jentorra",60],["Veb",85],["Quaz",85],["Janos",85],["Xolum",85]
+],
+"mcu-18":[
+["Mr. Delmar",100],["Aaron Davis",30],["J. Jonah Jameson",10],["Roger Harrington",30],["Coach Wilson",60],["Mr. Aziz",60],["Clemens",85],["Dmitri Smerdyakov",60,["Chameleon"]],["The Prowler",30],["The Scorpion",60,["Mac Gargan"]]
+],
+"dcm-06":[
+["Lois Lane",10],["Martha Kent",30],["Perry White",30],["Jimmy Olsen",30],["Faora-Ul",60],["Lara Lor-Van",60],["Jor-El",30],["Mercy Graves",60],["Steve Trevor",10],["Etta Candy",30],["Hippolyta",10],["Antiope",30],["Mera",10],["Nuidis Vulko",30],["King Nereus",60],["Tom Curry",30],["Mary Bromfield",30],["Freddy Freeman",30],["Darla Dudley",60],["Eugene Choi",60],["Pedro Peña",60],["Hespera",60],["Kalypso",60],["Anthea",60],["Cleo Cazo",30],["Savant",60],["Javelin",60],["Blackguard",60],["Ratcatcher 2",30],["Polka-Dot Man",30],["T.D.K.",60],["Rick Flag Sr.",60],["Silas Stone",60],["Elinore Stone",85],["General Swanwick",60]
+],
+"dcm-07":[
+["Etrigan",30],["Madame Xanadu",60],["Zatara",30],["Doctor Occult",85],["Klarion",60],["Felix Faust",60],["Trigon",30],["Circe",30],["The Enchantress",30],["Nabu",60]
+],
+"mar-01":[
+["ForgetMeNot",85],["Glob Herman",60],["Doop",60],["Goldballs",60,["Egg"]],["Proteus",30,["Kevin MacTaggert"]],["Blink",30,["Clarice Ferguson"]],["Lifeguard",60,["Heather Cameron"]],["Slipstream",60,["Davis Cameron"]],["Fantomex",60],["Skin",60,["Angelo Espinosa"]],["Synch",30,["Everett Thomas"]],["Monet St. Croix",30,["M"]],["Chamber",30,["Jono Starsmore"]],["Husk",30,["Paige Guthrie"]],["Bedlam",60,["Jesse Aaronson"]],["Shola Inkosi",85],["Magma",30,["Amara Aquilla"]],["Warlock",30],["Cypher",30,["Doug Ramsey"]],["Cecilia Reyes",30],["Moira MacTaggert",30],["Val Cooper",60],["Stevie Hunter",85],["Sharon Friedlander",85],["Tom Corsi",85],["Candy Southern",85],["Peter Corbeau",85],["Fred Duncan",85],["Lifeguard",60],["Omega Sentinel",30,["Karima Shapandar"]],["Hope Summers",30],["Tempus",60,["Eva Bell"]],["Triage",60,["Christopher Muse"]],["Armor",30,["Hisako Ichiki"]],["Pixie",30,["Megan Gwynn"]],["Anole",30,["Victor Borkowski"]],["Surge",30,["Noriko Ashida"]],["Hellion",30,["Julian Keller"]],["Dust",30,["Sooraya Qadir"]]
+],
+"mar-02":[
+["Morlun",30],["Shathra",60],["The Jackal",30,["Miles Warren"]],["Carrion",60],["Swarm",60,["Fritz von Meyer"]],["Hammerhead",30],["Tombstone",30,["Lonnie Lincoln"]],["Calypso",60],["Shriek",60,["Frances Barrison"]],["Overdrive",60,["James Beverley"]],["Boomerang",30,["Fred Myers"]],["The Beetle",30,["Abner Jenkins"]],["The Spot",30,["Jonathan Ohnn"]],["Sin-Eater",60,["Stan Carter"]],["Kindred",60],["Menace",60,["Lily Hollister"]],["White Rabbit",85,["Dr. Lorina Dodson"]],["Screwball",85],["Vermin",60,["Edward Whelan"]],["Fusion",85]
+],
+"mar-03":[
+["Eternity",30],["Infinity",60],["Death",30],["Oblivion",60],["The Living Tribunal",30],["The One Above All",100],["The One Below All",85],["The Beyonder",30],["Eon",60],["Epoch",85],["Lord Chaos",60],["Master Order",60],["The In-Betweener",60],["Kronos",60],["The First Firmament",85],["The Black Winter",85],["Knull",30],["The Celestials",10],["Uatu",30,["The Watcher"]],["Phoenix Force",10]
+],
+"mar-04":[
+["The One Above All",100],["The One Below All",85],["The Beyonder",30],["Eternity",10],["Infinity",30],["Death",10],["Oblivion",30],["The Living Tribunal",10],["The First Firmament",85],["The Black Winter",60],["Knull",30],["The Celestials",10],["Uatu",30,["The Watcher"]],["Eon",60],["Epoch",85],["Lord Chaos",60],["Master Order",60],["In-Betweener",60],["The Phoenix Force",30],["The Fulcrum",85]
+],
+"mar-05":[
+["Franklin Richards",30],["Valeria Richards",30],["Alicia Masters",30],["Wyatt Wingfoot",60],["H.E.R.B.I.E.",60],["Kristoff Vernard",60],["Lyja",60],["Dragon Man",60],["Impossible Man",60],["Puppet Master",30],["Mad Thinker",30],["The Wizard",30],["Diablo",60],["Blastaar",60],["Psycho-Man",60],["Annihilus",30],["Molecule Man",30],["Super-Skrull",30]
+],
+"mar-06":[
+["Cloak",30],["Dagger",30],["White Tiger",30],["Night Thrasher",60],["Misty Knight",30],["Colleen Wing",30],["Shang-Chi",30],["Echo",30,["Maya Lopez"]],["Hellcat",30,["Patsy Walker"]],["Nighthawk",60],["Paladin",60],["Silver Sable",30],["Black Cat",30,["Felicia Hardy"]],["Prowler",60,["Hobie Brown"]],["Tarantula",60],["Cardiac",60,["Elias Wirtham"]],["The Shroud",60],["White Rabbit",85],["Mosaic",85],["Sleepwalker",60]
+],
+"mar-07":[
+["Muir Island",30],["Utopia",30],["Krakoa",10],["Arakko",30],["Genosha",10],["Avalon",30],["The Xavier Institute",10],["The Jean Grey School",30],["The Massachusetts Academy",30],["Weapon X Facility",30],["The Savage Land",30],["Madripoor",30],["Graymalkin Prison",60],["The Vault",60],["The Peak",85],["The World",85]
+],
+"dcc-01":[
+["Crimson Fox",60],["Maxima",60],["Manitou Raven",85],["Manitou Dawn",85],["Tomorrow Woman",85],["Triumph",60],["Amazing-Man",60],["Congorilla",85],["Gypsy",60],["Aztek",60],["Doctor Light",30,["Kimiyo Hoshi"]],["Fire",30,["Beatriz da Costa"]],["Ice",30,["Tora Olafsdotter"]],["Blue Devil",60],["Elongated Man",30,["Ralph Dibny"]],["Captain Atom",30,["Nathaniel Adam"]],["Mister Miracle",30,["Scott Free"]],["Orion",30],["Lightray",60],["Big Barda",30],["Power Girl",30],["Black Orchid",60],["The Ray",60,["Ray Terrill"]],["Red Tornado",30],["Plastic Man",30],["Vibe",60,["Cisco Ramon"]],["Hawk and Dove",60],["Metamorpho",30],["Atom Smasher",30],["Mister Terrific",30]
+],
+"dcc-02":[
+["Voz",60],["Soranik Natu",30],["Sodam Yat",30],["Isamot Kol",30],["Vath Sarn",30],["Boodikka",30],["Stel",30],["Medphyll",60],["Iolande",60],["Laira",60],["Ke'Haan",60],["Hannu",60],["Jack T. Chance",60],["Chaselon",60],["Salaak",30],["Tomar-Tu",30],["Arisia Rrab",30],["Katma Tui",30],["Mogo",30],["Galius Zed",60],["Zilius Zox",60],["Skallox",60],["Veon",85],["Ratchet",85],["Vice",60],["Fury-6",85],["Nite-Lik",85],["Brother Hymn",60],["Brother Izz",85],["Sister Sercy",85],["Brother Shal",85],["Miri Riam",60],["Dela Pharon",85],["Queen Aga'po",30],["Bedovian",60],["Despotellis",60],["Romat-Ru",85],["Amon Sur",60],["Karu-Sil",60],["Kryb",60]
+],
+"dcc-03":[
+["Bluebird",60,["Harper Row"]],["Signal",30,["Duke Thomas"]],["Batwing",60,["Luke Fox"]],["Azrael",30,["Jean-Paul Valley"]],["Huntress",30,["Helena Bertinelli"]],["Leslie Thompkins",30],["Lucius Fox",30],["Renee Montoya",30],["Ace the Bat-Hound",60],["Bat-Mite",85],["Batwoman",30,["Kate Kane"]],["Flamebird",60,["Bette Kane"]],["The Spoiler",30,["Stephanie Brown"]],["Orphan",30,["Cassandra Cain"]],["Batwing",60]
+],
+"dcc-04":[
+["Johnny Quick",30],["Max Mercury",30],["Jesse Quick",30,["Jesse Chambers"]],["XS",30,["Jenni Ognats"]],["Impulse",30,["Bart Allen"]],["Wallace West",30],["Avery Ho",60],["Savitar",30],["Godspeed",30,["August Heart"]],["Red Death",60],["Inertia",60,["Thaddeus Thawne"]],["The Rival",60],["Black Flash",30],["Fastback",85],["Krakkl",85],["Danica Williams",85],["Wally West II",60],["Jai West",60],["Iris West II",60]
+],
+"dcc-05":[
+["Ultra-Humanite",30],["Toyman",30,["Winslow Schott"]],["The Prankster",60,["Oswald Loomis"]],["Terra-Man",60],["Atomic Skull",60],["Mongul",30],["Manchester Black",30],["The Eradicator",30],["Non",60],["Ursa",30],["Conduit",60,["Kenny Braverman"]],["Livewire",30,["Leslie Willis"]],["Silver Banshee",30],["Metallo",30,["John Corben"]],["Parasite",30,["Rudy Jones"]],["Bizarro",10],["Lobo",30],["Superboy-Prime",30]
+],
+"dcc-06":[
+["The Monitor",30],["Anti-Monitor",10],["Perpetua",60],["The World Forger",60],["Nekron",30],["Krona",60],["Black Racer",60],["Highfather",30],["Orion",30],["Metron",30],["Lightray",60],["Desaad",60],["Granny Goodness",30],["Steppenwolf",30],["Pariah",60],["Harbinger",60],["The Source",30],["The Anti-Life Equation",30],["Parallax",30],["The Great Darkness",85]
+],
+"dcc-07":[
+["Terra",30,["Tara Markov"]],["Jericho",30,["Joseph Wilson"]],["Omen",60,["Lilith Clay"]],["Jinx",30],["Gizmo",30,["Mikron O'Jeneus"]],["Mammoth",60],["Psimon",60],["Brother Blood",30],["Ravager",30,["Rose Wilson"]],["Pantha",60],["Argent",60,["Toni Monetti"]],["Risk",60,["Cody Driscoll"]],["Hot Spot",60,["Isaiah Crockett"]],["Kole",60],["Gnarrk",85],["Herald",60,["Mal Duncan"]],["Red Star",60,["Leonid Kovar"]],["Bumblebee",30,["Karen Beecher"]]
+],
+"dcc-08":[
+["Appa Ali Apsa",30],["Scar",60],["Sayd",30],["Zardor",85],["Waverly Sayre",85],["Quarra",85],["Nemosyni",85],["Lianna",85],["The Controllers",30],["The Zamarons",30],["The Guardians of the Universe",10],["The Manhunters",30],["Krona",60],["Maltus",85],["Ganthet",30]
+],
+"dcc-09":[
+["Hush",30,["Thomas Elliot"]],["Calendar Man",30,["Julian Day"]],["Killer Moth",30,["Drury Walker"]],["Black Mask",30,["Roman Sionis"]],["Hugo Strange",30],["Firefly",30,["Garfield Lynns"]],["Professor Pyg",60,["Lazlo Valentin"]],["Victor Zsasz",30],["Anarky",60,["Lonnie Machin"]],["The Ventriloquist",60,["Arnold Wesker"]],["Great White Shark",85,["Warren White"]],["Cluemaster",60,["Arthur Brown"]],["Maxie Zeus",60],["Killer Moth",30],["Talia al Ghul",30]
+],
+"dcc-10":[
+["The Crime Syndicate",30],["Ultraman",30],["Owlman",30],["Superwoman",60],["Johnny Quick (Earth-3)",60],["Power Ring",60],["Grid",60],["The Anti-Monitor",10],["Perpetua",60],["The Batman Who Laughs",30],["The Empty Hand",85],["Starro",30],["Despero",30],["Mordru",60],["Imperiex",60],["Nekron",30],["The Reach",60],["Eclipso",30],["Grail",60],["The Centre",85]
+]
+};
+for(const [id,rows] of Object.entries(supplementalBanks))banks[id]=[...(banks[id]||[]),...rows];
+
 const identityAliases:Record<string,string[]>={"Iron Man":["Tony Stark"],"Captain America":["Steve Rogers"],"Spider-Man":["Peter Parker"],"Black Panther":["T'Challa"],"Falcon":["Sam Wilson"],"Winter Soldier":["Bucky Barnes","James Buchanan Barnes"],"Doctor Doom":["Victor von Doom","Victor Von Doom","Doom"],"The Flash":["Barry Allen"],"Green Lantern":["Hal Jordan"],"Batman":["Bruce Wayne"],"Superman":["Clark Kent","Kal-El"],"Wonder Woman":["Diana Prince"],"The Joker":["Joker"],"Mister Fantastic":["Reed Richards"],"Invisible Woman":["Sue Storm","Susan Storm"],"Human Torch":["Johnny Storm"],"The Thing":["Ben Grimm"],"Wolverine":["Logan","James Howlett"],"Professor X":["Charles Xavier"],"Phoenix":["Jean Grey"],"Magneto":["Erik Lehnsherr","Max Eisenhardt"],"The Punisher":["Frank Castle"],"Daredevil":["Matt Murdock"],"Star-Lord":["Peter Quill"],"The Wasp":["Hope van Dyne","Janet van Dyne"],"Ant-Man":["Scott Lang","Hank Pym"],"Green Goblin":["Norman Osborn"],"Red Skull":["Johann Schmidt"],"War Machine":["James Rhodes","Rhodey"],"Hulk":["Bruce Banner"],"She-Hulk":["Jennifer Walters"],"Black Widow":["Natasha Romanoff"],"Hawkeye":["Clint Barton"],"Vision":["The Vision"],"Quicksilver":["Pietro Maximoff"],"The Lizard":["Curt Connors"],"Mister Negative":["Martin Li"],"Kingpin":["Wilson Fisk"],"Hobgoblin":["Roderick Kingsley"],"The Penguin":["Oswald Cobblepot"],"Two-Face":["Harvey Dent"],"The Riddler":["Edward Nygma","Edward Nashton"],"Scarecrow":["Jonathan Crane"],"Poison Ivy":["Pamela Isley"],"Batwoman":["Kate Kane"],"Nightwing":["Dick Grayson"],"Red Hood":["Jason Todd"],"Robin":["Dick Grayson","Jason Todd","Tim Drake","Damian Wayne"],"Batgirl":["Barbara Gordon","Cassandra Cain","Stephanie Brown"],"Cyborg Superman":["Hank Henshaw"],"Reverse-Flash":["Eobard Thawne"],"Zoom":["Hunter Zolomon"],"The Spectre":["Jim Corrigan"],"Mister Terrific":["Michael Holt"],"Doctor Fate":["Kent Nelson"],"Black Bolt":["Blackagar Boltagon"],"Cyclops":["Scott Summers"],"Beast":["Hank McCoy"],"Iceman":["Bobby Drake"],"Nightcrawler":["Kurt Wagner"],"Storm":["Ororo Munroe"],"Colossus":["Piotr Rasputin"],"Magik":["Illyana Rasputin"],"Psylocke":["Betsy Braddock","Kwannon"],"The Phoenix":["Jean Grey"]};
 Object.assign(identityAliases,{
 "Iron Man":["Tony Stark","Anthony Edward Stark","Shellhead"],"Captain America":["Steve Rogers","Steven Rogers","Cap","The Star-Spangled Avenger"],
@@ -122,9 +220,10 @@ Object.assign(identityAliases,{
 "Nova":["Frankie Raye"],"Captain Boomerang":["Digger Harkness","George Harkness"],"Mirror Master":["Sam Scudder","Evan McCulloch"],
 "Weather Wizard":["Mark Mardon"],"Trickster":["James Jesse","Axel Walker"],"Golden Glider":["Lisa Snart"],"Ganthet":["Ganthet"],"Sayd":["Sayd"]
 });
+const multiHolderMantles=new Set(["Ant-Man","The Wasp","Robin","Batgirl","Psylocke","Venom","Ghost Rider","Captain Marvel","Green Lantern","Kid Flash"]);
 const clean=(s:string)=>Array.from(s.toLowerCase().normalize("NFKD")).filter(c=>{const n=c.charCodeAt(0);return n<768||n>879;}).join("").replace(/[^a-z0-9]/g,"");
 function spellings(o:AnswerOption){return Array.from(new Set([o.value,...o.aliases,...(identityAliases[o.value]||[])]));}
-export function answerIdentityKeys(o:AnswerOption){return Array.from(new Set(spellings(o).map(clean).filter(Boolean)));}
+export function answerIdentityKeys(o:AnswerOption){const names=multiHolderMantles.has(o.value)?[o.value,...o.aliases]:spellings(o);return Array.from(new Set(names.map(clean).filter(Boolean)));}
 export function resolveAnswer(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(!k)return null;const exact=q.answers.filter(o=>clean(o.value)===k);if(exact.length===1)return exact[0];if(exact.length>1)return null;const hits=q.answers.filter(o=>spellings(o).some(s=>clean(s)===k));return hits.length===1?hits[0]:null;}
 function distance(a:string,b:string){
  if(Math.abs(a.length-b.length)>3)return 99;

@@ -456,3 +456,35 @@
 .scene-galaxy-plane{opacity:.2!important}
 .flight-path,.travel-trail{opacity:.16!important}
 @media(max-width:760px){.traveller-flight,.traveller-flight .hero-emblem-wrap{width:58px!important;height:58px!important}.traveller-flight .flight-aura{width:68px!important;height:68px!important}}
+
+/* Motion correction: drive the actual traveller from the Earth surface upward.
+   CSS variable is inline; do not pin top to a fixed value. */
+.traveller-flight{
+ top:var(--travel-y,82%)!important;left:50%!important;
+ transition:top 1.35s cubic-bezier(.18,.78,.2,1),filter .55s ease!important;
+ will-change:top,transform!important
+}
+.traveller-flight.answer-accepted{animation:traveller-launch 1.15s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes traveller-launch{
+ 0%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.78))}
+ 28%{filter:drop-shadow(0 0 22px rgba(245,248,255,.95)) drop-shadow(0 0 36px rgba(105,183,255,.65));scale:1.18}
+ 100%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.78));scale:1}
+}
+.traveller-flight.answer-rejected{animation:traveller-rejected .45s ease!important}
+@keyframes traveller-rejected{0%,100%{translate:0 0}35%{translate:-5px 0}70%{translate:5px 0}}
+/* Realistic scale references: a small lunar disc from Earth, then Earthrise from the Moon. */
+.orbital-body{position:absolute;z-index:5;border-radius:50%;pointer-events:none;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease,transform 1.8s cubic-bezier(.2,.7,.15,1);box-shadow:inset -24px -18px 34px rgba(0,0,0,.72),inset 5px 5px 18px rgba(255,255,255,.14),0 0 26px rgba(150,180,220,.1)}
+.orbital-moon{width:clamp(52px,6.8vw,92px);height:clamp(52px,6.8vw,92px);right:14%;top:13%;background-image:url("https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg");}
+.orbital-earth{width:clamp(86px,12vw,164px);height:clamp(86px,12vw,164px);right:12%;top:11%;background-image:url("https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74192/world.200412.3x5400x2700.jpg");}
+.realm-earth .orbital-moon{opacity:.92;transform:translate3d(0,0,0)}
+.realm-moon .orbital-earth{opacity:1;transform:translate3d(0,0,0);box-shadow:inset -26px -20px 38px rgba(0,0,0,.66),inset 5px 5px 18px rgba(255,255,255,.16),0 0 34px rgba(86,167,255,.22)}
+.realm-earth .orbital-earth,.realm-moon .orbital-moon{opacity:0}
+.realm-asgard .orbital-body,.realm-oa .orbital-body,.realm-mixed .orbital-body,.realm-alternate .orbital-body,.realm-forge .orbital-body,.realm-beyond .orbital-body,.realm-apex .orbital-body{opacity:0}
+.scene-starfield{animation:star-drift 32s linear infinite!important}
+@keyframes star-drift{from{background-position:0 0,0 0}to{background-position:-140px 180px,90px -120px}}
+.altitude-streaks{transform:translateY(calc(var(--travel-y,82%) * -.12));transition:transform 1.35s ease!important}
+@media(max-width:760px){
+ .orbital-moon{width:clamp(42px,11vw,68px);height:clamp(42px,11vw,68px);right:9%;top:12%}
+ .orbital-earth{width:clamp(70px,17vw,112px);height:clamp(70px,17vw,112px);right:8%;top:10%}
+}
+@media(prefers-reduced-motion:reduce){.traveller-flight,.scene-starfield{animation:none!important;transition:none!important}}
