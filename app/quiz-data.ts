@@ -633,7 +633,7 @@ questionSets.mcu.push(
   ["Aleksei Sytsevich",60,"Aleksei appears as Rhino in the multiverse."]
  ])
 );
-questionSets.dcm.push(
+questionSets["dc-movies"].push(
  Q("dcm-13","dc-movies","Name a character from The Dark Knight trilogy.","Gotham's protectors, police, criminals and masterminds all count.","gotham","Name a character from The Dark Knight trilogy.",[
   ["Bruce Wayne",10,"Bruce Wayne is Batman."],
   ["Alfred Pennyworth",10,"Alfred is Bruce's loyal butler."],
@@ -751,7 +751,7 @@ questionSets.dcm.push(
   ["Alfred Pennyworth",100,"Alfred appears in the Wayne family sequence."]
  ])
 );
-questionSets.mar.push(
+questionSets["marvel-comics"].push(
  Q("mar-13","marvel-comics","Name a member or ally of the Brotherhood of Evil Mutants in Marvel Comics.","Magneto's factions have changed names and rosters across comic eras.","mutants","Name a member or ally of the Brotherhood of Evil Mutants in Marvel Comics.",[
   ["Magneto",10,"Magneto founded the Brotherhood."],
   ["Mystique",10,"Mystique has led multiple Brotherhood teams."],
@@ -911,7 +911,7 @@ questionSets.mar.push(
   ["The Praeter",100,"Praeter is an obscure herald of Galactus."]
  ])
 );
-questionSets.dcc.push(
+questionSets["dc-comics"].push(
  Q("dcc-13","dc-comics","Name a member of the Doom Patrol from DC Comics.","The world's strangest heroes have included misfits, outcasts and living experiments.","doompatrol","Name a member of the Doom Patrol from DC Comics.",[
   ["Robotman",10,"Cliff Steele's brain is housed in a robotic body."],
   ["Negative Man",10,"Larry Trainor is bonded with a negative spirit."],
