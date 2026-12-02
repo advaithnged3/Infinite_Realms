@@ -85,7 +85,16 @@ export function HeroEmblem({character,size=100}:{character:HeroCharacter;size?:n
 const logo=officialLogos[character.id];
 if(logo)return <div className="hero-emblem-wrap" style={{width:size,height:size}}><img src={logo} alt={character.name+" official emblem"} loading="lazy"/></div>;
 return <svg className="hero-emblem" width={size} height={size} viewBox="0 0 200 200" role="img" aria-label={character.name+" emblem"} focusable="false">
-<circle cx="100" cy="100" r="92" className="emblem-ring"/><circle cx="100" cy="100" r="77" className="emblem-inner"/>
-<g transform="translate(0 0)" fill={character.color} stroke="#fff" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" className="emblem-symbol">{shapes[character.mark]||shapes.star}</g>
-<circle cx="100" cy="100" r="91" fill="none" stroke={character.color} strokeWidth="2"/>
+<defs>
+<linearGradient id={"metal-"+character.id} x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#ffffff"/><stop offset="18%" stopColor={character.color}/><stop offset="48%" stopColor="#f7fbff"/><stop offset="72%" stopColor={character.color}/><stop offset="100%" stopColor="#17223d"/></linearGradient>
+<radialGradient id={"disc-"+character.id} cx="28%" cy="18%" r="85%"><stop offset="0%" stopColor="#31496e"/><stop offset="54%" stopColor="#0a1730"/><stop offset="100%" stopColor="#020711"/></radialGradient>
+<filter id={"depth-"+character.id} x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/><feOffset in="blur" dx="0" dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".72"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="100" cy="100" r="92" className="emblem-ring"/>
+<circle cx="100" cy="100" r="77" fill={"url(#disc-"+character.id+")"} className="emblem-inner"/>
+<g transform="translate(0 6)" fill="#020711" stroke="#020711" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" opacity=".9">{shapes[character.mark]||shapes.star}</g>
+<g fill={"url(#metal-"+character.id+")"} stroke="#ffffff" strokeWidth="3.8" strokeLinejoin="round" strokeLinecap="round" className="emblem-symbol" filter={"url(#depth-"+character.id+")"}>{shapes[character.mark]||shapes.star}</g>
+<path d="M35 66 Q100 24 165 66" fill="none" stroke="rgba(255,255,255,.5)" strokeWidth="4" strokeLinecap="round" opacity=".55"/>
+<circle cx="100" cy="100" r="91" fill="none" stroke={character.color} strokeWidth="3"/>
+<circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.24)" strokeWidth="1"/>
 </svg>}

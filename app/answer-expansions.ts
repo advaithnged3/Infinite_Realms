@@ -38,7 +38,7 @@ const banks:Record<string,Extra[]>={
 "mar-08":[["Balder",30],["Sif",10],["Heimdall",10],["Hela",10],["Odin",10],["Frigga",30],["Loki",10],["Thor",10],["Valkyrie",30],["Hogun",60],["Fandral",60],["Volstagg",60],["Skurge",60],["Amora",60],["Lorelei",85],["Beta Ray Bill",30],["Angela",30],["Malekith",30],["Kur­se",60],["Eitri",60],["The Enchantress",60]],
 "mar-09":[["Captain America",10],["Iron Man",10],["Thor",10],["Hulk",10],["Wasp",10],["Ant-Man",10],["Hawkeye",10],["Black Widow",10],["Vision",10],["Scarlet Witch",10],["Quicksilver",30],["Wonder Man",30],["Sentry",30],["Quasar",60],["Moondragon",60],["Jack of Hearts",60],["Machine Man",60],["Mockingbird",30],["Ares",30],["Nova",30],["Blade",30],["Ghost Rider",30],["She-Hulk",30],["Spider-Woman",30],["U.S. Agent",30]],
 "mar-10":[["Doctor Doom",10],["Magneto",10],["Red Skull",10],["Ultron",10],["Loki",10],["Kang",10],["Apocalypse",10],["Kingpin",10],["Green Goblin",10],["Annihilus",30],["Mephisto",30],["Dormammu",30],["Knull",30],["Onslaught",30],["Mister Sinister",30],["The High Evolutionary",30],["Molecule Man",30],["The Beyonder",30],["Klaw",30],["MODOK",30],["Baron Zemo",30],["Taskmaster",30],["The Hood",60],["Graviton",60],["Stryfe",60],["Super-Skrull",30]],
-"dcc-08":[["Saint Walker",10],["Atrocitus",10],["Sinestro",10],["Larfleeze",30],["Indigo-1",30],["Star Sapphire",10],["Carol Ferris",30],["Bleez",30],["Dex-Starr",30],["Arkillo",30],["Munk",60],["Fatality",60],["Lyssa Drak",60],["Glomulus",60],["Black Hand",30],["William Hand",30],["Nekron",60],["Krona",60],["Volthoom",85],["Rage",60],["Zilius Zox",60],["Rankorr",60],["B'dg",30],["Mogo",30],["Ganthet",30],["Sayd",60],["The Controllers",60],["The Guardians of the Universe",10]],
+"dcc-08":[["The Guardians of the Universe",10],["Ganthet",10],["Sayd",30],["Appa Ali Apsa",30],["Scar",30],["Krona",10],["The Zamarons",30],["Queen Aga'po",60],["The Controllers",30],["The Maltusians",30],["Natos",60],["Zardor",60],["The Illustres",85],["The Pale Bishop",100]]
 "dcc-09":[["Black Mask",10],["Hush",30],["Professor Pyg",60],["Firefly",30],["Killer Moth",30],["Calendar Man",30],["Mad Hatter",30],["Victor Zsasz",30],["Hugo Strange",30],["Clayface",10],["Man-Bat",30],["Great White Shark",60],["The Ventriloquist",30],["Scarface",30],["Anarky",30],["Deacon Blackfire",60],["Maxie Zeus",60],["Cluemaster",60],["The Cavalier",85],["Kite Man",30],["Electrocutioner",60],["Lock-Up",60],["Nocturna",60],["Onomatopoeia",85]],
 "dcc-10":[["Brainiac",10],["Anti-Monitor",10],["Starro",10],["Despero",30],["Mongul",30],["Amazo",30],["Prometheus",30],["Perpetua",60],["The Crime Syndicate",30],["Ultraman",30],["Owlman",30],["Superwoman",60],["Johnny Quick",60],["Power Ring",60],["Parallax",30],["Nekron",30],["Krona",60],["Imperiex",60],["Mordru",60],["The Empty Hand",85],["The Batman Who Laughs",30],["Barbatos",60],["The Great Darkness",85],["The Anti-Life Entity",60]],
 "mcu-11":[["Captain Carter",10],["T'Challa Star-Lord",60],["Party Thor",30],["Doctor Strange Supreme",30],["Infinity Ultron",30],["Killmonger as Black Panther",60],["Zombie Wanda",60],["Zombie Thanos",60],["Supreme Strange",30],["Kahhori",30],["Hela",10],["Odin",10],["The Watcher",10],["Arnim Zola",30],["Red Guardian",30],["Gamora",10],["Ego",30],["Howard the Duck",30],["Darcy Lewis",30],["The Collector",30]],
@@ -48,13 +48,95 @@ const banks:Record<string,Extra[]>={
 "mar-11":[["Medusa",10],["Black Bolt",10],["Crystal",10],["Karnak",30],["Gorgon",30],["Triton",30],["Lockjaw",30],["Maximus",30],["Hercules",30],["Daisy Johnson",30,["Quake"]],["Inferno",60],["Iso",60],["Reader",60],["Naja",60],["Flint",60],["Dante",60],["Swain",85],["Lash",60],["Auran",60],["Ahura Boltagon",85]],
 "mar-12":[["Star-Lord",10],["Gamora",10],["Drax",10],["Rocket Raccoon",10],["Groot",10],["Mantis",10],["Phyla-Vell",30],["Moondragon",30],["Bug",60],["Jack Flag",60],["Major Victory",60],["Vance Astro",60],["Charlie-27",60],["Martinex",60],["Yondu",10],["Nikki",60],["Starhawk",30],["Aleta Ogord",60],["Cosmo",30],["Angela",30],["Nova",10],["Richard Rider",10]],
 "dcc-11":[["Alan Scott",10],["Jay Garrick",10],["Wildcat",30],["Hawkman",30],["Hawkgirl",30],["Doctor Fate",30],["Hourman",30],["Sandman",30],["Starman",30],["Atom Smasher",30],["Power Girl",30],["Jade",60],["Obsidian",60],["Cyclone",60],["Damage",60],["Jakeem Thunder",60],["Mister Terrific",30],["Doctor Mid-Nite",30],["Liberty Belle",60],["Johnny Thunder",60],["The Spectre",30],["Huntress",30],["Wildcat II",60]],
-"dcc-12":[["Cosmic Boy",10],["Saturn Girl",10],["Lightning Lad",10],["Brainiac 5",10],["Phantom Girl",30],["Triplicate Girl",30],["Chameleon Boy",30],["Colossal Boy",30],["Shrinking Violet",30],["Bouncing Boy",30],["Sun Boy",30],["Ultra Boy",30],["Mon-El",10],["Dawnstar",30],["Timber Wolf",30],["Wildfire",30],["Dream Girl",30],["Shadow Lass",30],["Star Boy",30],["Karate Kid",30],["Princess Projectra",30],["Matter-Eater Lad",60],["Ferro Lad",60],["Chemical King",60],["Tyroc",60],["Tellus",60],["Quislet",60],["XS",30],["Andromeda",60]]
+"dcc-12":[["Cosmic Boy",10],["Saturn Girl",10],["Lightning Lad",10],["Brainiac 5",10],["Phantom Girl",30],["Triplicate Girl",30],["Chameleon Boy",30],["Colossal Boy",30],["Shrinking Violet",30],["Bouncing Boy",30],["Sun Boy",30],["Ultra Boy",30],["Mon-El",10],["Dawnstar",30],["Timber Wolf",30],["Wildfire",30],["Dream Girl",30],["Shadow Lass",30],["Star Boy",30],["Karate Kid",30],["Princess Projectra",30],["Matter-Eater Lad",60],["Ferro Lad",60],["Chemical King",60],["Tyroc",60],["Tellus",60],["Quislet",60],["XS",30],["Andromeda",60]],
+"mcu-13":[["The Iron Legion",30],["F.R.I.D.A.Y.",30],["The Mandarin",30],["Trevor Slattery",30],["The Ten Rings",30],["A.I.M.",30],["The Iron Monger",30],["The Living Laser",85]],
+"mcu-14":[["Batroc the Leaper",30],["The Howling Commandos",30],["Dum Dum Dugan",30],["Gabe Jones",60],["Jim Morita",60],["The Winter Soldier",10],["The Star-Spangled Man",60],["The Smithsonian exhibit",85]],
+"mcu-15":[["Fandral",30],["Hogun",30],["Volstagg",30],["Laufey",30],["The Destroyer",30],["Beta Ray Bill",60],["Elliot Randolph",60],["The Warriors Three",30]],
+"mcu-16":[["The Zealots",30],["The Mindless Ones",30],["The Vishanti",60],["The Darkhold",10],["The Eye of Agamotto",10],["The Book of Cagliostro",60],["The Hoary Hosts of Hoggoth",85],["The Orb of Agamotto",60]],
+"mcu-17":[["The Wasp",10],["The Quantum Council",60],["Kang variant Victor Timely",30],["Auntie",60],["The Quantum Realm freedom fighters",60],["The Ant Family",30],["MODOK's mask",85],["The Quantum people",30]],
+"mcu-18":[["Aaron Davis",30],["The Prowler",30],["J. Jonah Jameson",10],["Mr. Harrington",30],["Coach Wilson",60],["Betty Brant",30],["The Daily Bugle editor",60],["The Sinister Six",30]],
+"mcu-19":[["Queen Ramonda",10],["The Dora Milaje",10],["The Jabari Tribe",30],["The Border Tribe",30],["The River Tribe",30],["The Mining Tribe",30],["The Merchant Tribe",30],["The War Dogs",30]],
+"mcu-20":[["Raava",60],["Pagon",60],["Beto",60],["The Skrull Council",60],["Kree Starforce",30],["The Supreme Intelligence",30],["Skrull rebel faction",30],["Talos disguised as Keller",60]],
+"dcm-13":[["The League of Shadows",10],["The Narrows",30],["Joe Chill",30],["Victor Zsasz",60],["Flass",60],["Anna Ramirez",60],["The Chechen",60],["The Joker's goons",30]],
+"dcm-14":[["Lara",30],["Zara",60],["Jax-Ur",60],["The Kryptonian Council",60],["The Phantom Zone prisoners",30],["Emil Hamilton",30],["General Lane",30],["The Daily Planet staff",30]],
+"dcm-15":[["Menalippe",60],["Euboea",85],["Veronica Cale",30],["Asteria",30],["The Amazons",10],["Themysciran guard",60],["Sir Patrick Morgan",30],["Doctor Cyber",60]],
+"dcm-16":[["Orm Marius",10],["The Black Trident",60],["The Fishermen",60],["The Brine",60],["The Trench creatures",30],["Atlan's descendants",85],["The Lost Kingdom",30],["King Ricou",60]],
+"dcm-17":[["Wrath",60],["Envy",60],["Greed",60],["Pride",60],["Lust",60],["Gluttony",60],["Sloth",60],["The Crocodile Men",85]],
+"dcm-18":[["The Arkham inmates",30],["The Gotham protesters",30],["The prison chaplain",60],["The asylum doctor",60],["The courtroom audience",85],["The Murray Show bandleader",85],["The talk-show producer",85],["The Wayne family",30]],
+"mar-13":[["The Hellions",30],["The Marauders",30],["The Mutant Liberation Front",30],["Frenzy",30],["Random",60],["Unus",30],["The Acolytes",30],["The Externals",60]],
+"mar-14":[["The Pride",10],["The Gibborim",30],["Doombot",60],["Excelsior",60],["Geoffrey Wilder",30],["Tina Minoru",60],["Topher",30],["Victor Mancha",30]],
+"mar-15":[["Bedlam",60],["Deathlok",30],["Elixir",30],["Hope Summers",30],["E.V.A.",60],["Surge",60],["The Orphan",60],["Boomer",60]],
+"mar-16":[["Manphibian",60],["Vengeance",30],["Blackout",60],["The Caretaker",30],["Bloodstone",30],["Lilith",60],["The Nightstalkers",60],["The Darkhold Defenders",85]],
+"mar-17":[["Centurius",60],["Genis-Vell",60],["MACH-IV",30],["Meteorite",30],["Swordsman",30],["Sepulchre",60],["The Redeemers",60],["Jolt",30]],
+"mar-18":[["Domo",60],["Aurelle",60],["The Deviants",30],["The Celestials",10],["Virako",60],["Kly'bn",60],["The Uni-Mind",60],["The Forgotten One",60]],
+"mar-19":[["The Beast",30],["Hellcat",30],["Nighthawk",30],["Cloud",60],["Gargoyle",60],["Andromeda",60],["Interloper",60],["The Order",85]],
+"mar-20":[["Stellaris",60],["The Praeter",60],["The Red Shift",60],["The Air-Walker",30],["The Destroyer",60],["The Fallen One",60],["The Keeper",85],["Nova (Frankie Raye)",30]],
+"dcc-13":[["Danny the Brick",60],["The Candlemaker",30],["The Scissormen",60],["The Fog",60],["The Quiz",60],["The Animal-Vegetable-Mineral Man",60],["Mento",30],["Dannyland",60]],
+"dcc-14":[["The Enchantress",30],["Doctor Fate",10],["The Upside-Down Man",60],["The Otherkind",60],["The Floronic Man",60],["The Parliament of Trees",30],["Black Orchid",30],["Nightmaster",60]],
+"dcc-15":[["Hawk",60],["Dove",60],["Gypsy",60],["Misfit",60],["Starling",60],["Manhunter",30],["Onyx",60],["Big Barda",30]],
+"dcc-16":[["Multiplex",60],["The Tattooed Man",60],["Kamo",85],["Killer Frost",30],["Black Manta",30],["The Enchantress",30],["The Persuader",60],["The Thinker",60]],
+"dcc-17":[["The Forever People",10],["Serifan",60],["Mark Moonrider",60],["Big Bear",60],["Vykin the Black",30],["Lonar",60],["The Deep Six",60],["Beautiful Dreamer",30]],
+"dcc-18":[["The Turtle",60],["Abra Kadabra",30],["Rainbow Raider",60],["The Fiddler",30],["The Shade",30],["The Thinker",30],["The Top",30],["The Folded Man",60]],
+"dcc-19":[["The Circle",60],["Themysciran Amazons",10],["Bana-Mighdall",30],["Queen Clea",60],["Astarte",85],["Alcippe",60],["Euboea",60],["The Esquecida",60]],
+"dcc-20":[["Mia Dearden",30],["Emiko Queen",30],["Connor Hawke",30],["Cissie King-Jones",60],["Shado",30],["Merlyn",10],["Cupid",60],["Onomatopoeia",60]]
 };
 const identityAliases:Record<string,string[]>={"Iron Man":["Tony Stark"],"Captain America":["Steve Rogers"],"Spider-Man":["Peter Parker"],"Black Panther":["T'Challa"],"Falcon":["Sam Wilson"],"Winter Soldier":["Bucky Barnes","James Buchanan Barnes"],"Doctor Doom":["Victor von Doom","Victor Von Doom","Doom"],"The Flash":["Barry Allen"],"Green Lantern":["Hal Jordan"],"Batman":["Bruce Wayne"],"Superman":["Clark Kent","Kal-El"],"Wonder Woman":["Diana Prince"],"The Joker":["Joker"],"Mister Fantastic":["Reed Richards"],"Invisible Woman":["Sue Storm","Susan Storm"],"Human Torch":["Johnny Storm"],"The Thing":["Ben Grimm"],"Wolverine":["Logan","James Howlett"],"Professor X":["Charles Xavier"],"Phoenix":["Jean Grey"],"Magneto":["Erik Lehnsherr","Max Eisenhardt"],"The Punisher":["Frank Castle"],"Daredevil":["Matt Murdock"],"Star-Lord":["Peter Quill"],"The Wasp":["Hope van Dyne","Janet van Dyne"],"Ant-Man":["Scott Lang","Hank Pym"],"Green Goblin":["Norman Osborn"],"Red Skull":["Johann Schmidt"],"War Machine":["James Rhodes","Rhodey"],"Hulk":["Bruce Banner"],"She-Hulk":["Jennifer Walters"],"Black Widow":["Natasha Romanoff"],"Hawkeye":["Clint Barton"],"Vision":["The Vision"],"Quicksilver":["Pietro Maximoff"],"The Lizard":["Curt Connors"],"Mister Negative":["Martin Li"],"Kingpin":["Wilson Fisk"],"Hobgoblin":["Roderick Kingsley"],"The Penguin":["Oswald Cobblepot"],"Two-Face":["Harvey Dent"],"The Riddler":["Edward Nygma","Edward Nashton"],"Scarecrow":["Jonathan Crane"],"Poison Ivy":["Pamela Isley"],"Batwoman":["Kate Kane"],"Nightwing":["Dick Grayson"],"Red Hood":["Jason Todd"],"Robin":["Dick Grayson","Jason Todd","Tim Drake","Damian Wayne"],"Batgirl":["Barbara Gordon","Cassandra Cain","Stephanie Brown"],"Cyborg Superman":["Hank Henshaw"],"Reverse-Flash":["Eobard Thawne"],"Zoom":["Hunter Zolomon"],"The Spectre":["Jim Corrigan"],"Mister Terrific":["Michael Holt"],"Doctor Fate":["Kent Nelson"],"Black Bolt":["Blackagar Boltagon"],"Cyclops":["Scott Summers"],"Beast":["Hank McCoy"],"Iceman":["Bobby Drake"],"Nightcrawler":["Kurt Wagner"],"Storm":["Ororo Munroe"],"Colossus":["Piotr Rasputin"],"Magik":["Illyana Rasputin"],"Psylocke":["Betsy Braddock","Kwannon"],"The Phoenix":["Jean Grey"]};
+Object.assign(identityAliases,{
+"Iron Man":["Tony Stark","Anthony Edward Stark","Shellhead"],"Captain America":["Steve Rogers","Steven Rogers","Cap","The Star-Spangled Avenger"],
+"Spider-Man":["Peter Parker","Spidey","Your Friendly Neighborhood Spider-Man"],"Black Panther":["T'Challa","Tchalla","King T'Challa"],
+"Falcon":["Sam Wilson","Samuel Wilson"],"Winter Soldier":["Bucky Barnes","James Buchanan Barnes","James B. Barnes"],
+"Doctor Doom":["Victor von Doom","Victor Von Doom","Victor Doom","Doom"],"War Machine":["James Rhodes","Rhodey","Jim Rhodes"],
+"Scarlet Witch":["Wanda Maximoff","The Scarlet Witch"],"Quicksilver":["Pietro Maximoff","Peter Maximoff"],"Ant-Man":["Scott Lang","Hank Pym","Eric O'Grady"],
+"The Wasp":["Janet van Dyne","Janet Van Dyne","Hope van Dyne","Hope Van Dyne"],"She-Hulk":["Jennifer Walters","Jen Walters"],
+"Black Widow":["Natasha Romanoff","Natalia Romanova","Nat"],"Hawkeye":["Clint Barton","Clinton Barton"],"Captain Marvel":["Carol Danvers"],
+"Star-Lord":["Peter Quill","Peter Jason Quill"],"Rocket Raccoon":["Rocket","89P13"],"Doctor Strange":["Stephen Strange","Stephen Vincent Strange","Sorcerer Supreme"],
+"Black Bolt":["Blackagar Boltagon","Blackagar"],"Mister Fantastic":["Reed Richards"],"Mr. Fantastic":["Reed Richards"],
+"Invisible Woman":["Sue Storm","Susan Storm","Susan Richards"],"Human Torch":["Johnny Storm"],"The Thing":["Ben Grimm","Benjamin Grimm"],
+"Wolverine":["Logan","James Howlett","Patch","Weapon X"],"Professor X":["Charles Xavier","Charles Francis Xavier"],"Phoenix":["Jean Grey"],
+"The Phoenix":["Jean Grey"],"Magneto":["Erik Lehnsherr","Max Eisenhardt","Magnus"],"Storm":["Ororo Munroe"],"Cyclops":["Scott Summers"],
+"Beast":["Hank McCoy","Henry McCoy"],"Iceman":["Bobby Drake","Robert Drake"],"Nightcrawler":["Kurt Wagner"],"Colossus":["Piotr Rasputin","Peter Rasputin"],
+"Rogue":["Anna Marie","Anna-Marie"],"Jubilee":["Jubilation Lee"],"Nightwing":["Dick Grayson","Richard Grayson"],
+"Batman":["Bruce Wayne","The Dark Knight","The Caped Crusader"],"Superman":["Clark Kent","Kal-El","Kal El","The Man of Steel"],
+"Wonder Woman":["Diana Prince","Diana of Themyscira","Princess Diana"],"The Flash":["Barry Allen","Bartholomew Henry Allen"],
+"Green Lantern":["Hal Jordan","Harold Jordan"],"Green Arrow":["Oliver Queen"],"Aquaman":["Arthur Curry","Orin"],"Shazam":["Billy Batson","Captain Marvel"],
+"Black Adam":["Teth-Adam","Teth Adam"],"The Joker":["Joker","Jack Napier"],"Two-Face":["Harvey Dent"],"The Riddler":["Edward Nygma","Edward Nashton"],
+"The Penguin":["Oswald Cobblepot"],"Scarecrow":["Jonathan Crane"],"Poison Ivy":["Pamela Isley"],"Catwoman":["Selina Kyle"],
+"Ra's al Ghul":["Ra's Al Ghul","Ra's"],"Batwoman":["Kate Kane"],"Red Hood":["Jason Todd"],"Robin":["Dick Grayson","Jason Todd","Tim Drake","Damian Wayne"],
+"Batgirl":["Barbara Gordon","Cassandra Cain","Stephanie Brown"],"Cyborg Superman":["Hank Henshaw"],"Reverse-Flash":["Eobard Thawne","Professor Zoom"],
+"Zoom":["Hunter Zolomon"],"Kid Flash":["Wally West","Bart Allen","Wallace West"],"Doctor Fate":["Kent Nelson","Khalid Nassour"],
+"Martian Manhunter":["J'onn J'onzz","John Jones","Jonn Jonzz"],"Constantine":["John Constantine","Hellblazer"],"Zatanna":["Zatanna Zatara"],
+"Black Canary":["Dinah Lance","Dinah Laurel Lance"],"Oracle":["Barbara Gordon"],"Elasti-Woman":["Rita Farr"],"Negative Man":["Larry Trainor"],
+"Robotman":["Cliff Steele"],"Crazy Jane":["Kay Challis"],"Swamp Thing":["Alec Holland"],"Deadman":["Boston Brand"],
+"Blue Devil":["Dan Cassidy"],"Ragman":["Rory Regan"],"Detective Chimp":["Bobo T. Chimp"],"Highfather":["Izaya"],
+"Mister Miracle":["Scott Free"],"Big Barda":["Barda Free"],"Metron":["Mobius"],"Captain Atom":["Nathaniel Adam"],
+"Atom Smasher":["Al Rothstein","Albert Rothstein"],"Power Girl":["Kara Zor-L","Karen Starr"],"Hourman":["Rex Tyler","Rick Tyler"],
+"Wildcat":["Ted Grant","Yolanda Montez"],"Jade":["Jennifer-Lynn Hayden"],"Obsidian":["Todd Rice"],"Black Hand":["William Hand"],
+"Saint Walker":["Bro'Dee Walker"],"Atrocitus":["Atros"],"Larfleeze":["Agent Orange"],"Star Sapphire":["Carol Ferris"],
+"Indigo-1":["Iroque"],"Rot Lop Fan":["F-Sharp Bell"],"Jo Mullein":["Sojourner Mullein"],"Appa Ali Apsa":["Old Timer"],
+"Deadpool":["Wade Wilson","The Merc with a Mouth"],"Venom":["Eddie Brock","Flash Thompson","Mac Gargan"],"Carnage":["Cletus Kasady"],
+"Green Goblin":["Norman Osborn","Harry Osborn"],"Kingpin":["Wilson Fisk"],"Doctor Octopus":["Otto Octavius"],
+"Mysterio":["Quentin Beck"],"Vulture":["Adrian Toomes"],"Electro":["Max Dillon","Francine Frye"],"Sandman":["Flint Marko","William Baker"],
+"The Lizard":["Curt Connors","Dr. Curtis Connors"],"Kraven the Hunter":["Sergei Kravinoff"],"Black Manta":["David Hyde","David Kane"],
+"Ocean Master":["Orm","Orm Marius"],"Moon Knight":["Marc Spector","Steven Grant","Jake Lockley"],"Ghost Rider":["Johnny Blaze","Danny Ketch","Robbie Reyes"],
+"Silver Surfer":["Norrin Radd"],"Galactus":["Galan"],"Firelord":["Pyreus Kril"],"Terrax":["Tyros"],"Air-Walker":["Gabriel Lan"],
+"Nova":["Frankie Raye"],"Captain Boomerang":["Digger Harkness","George Harkness"],"Mirror Master":["Sam Scudder","Evan McCulloch"],
+"Weather Wizard":["Mark Mardon"],"Trickster":["James Jesse","Axel Walker"],"Golden Glider":["Lisa Snart"],"Ganthet":["Ganthet"],"Sayd":["Sayd"]
+});
 const clean=(s:string)=>Array.from(s.toLowerCase().normalize("NFKD")).filter(c=>{const n=c.charCodeAt(0);return n<768||n>879;}).join("").replace(/[^a-z0-9]/g,"");
 function spellings(o:AnswerOption){return Array.from(new Set([o.value,...o.aliases,...(identityAliases[o.value]||[])]));}
 export function answerIdentityKeys(o:AnswerOption){return Array.from(new Set(spellings(o).map(clean).filter(Boolean)));}
 export function resolveAnswer(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(!k)return null;const exact=q.answers.filter(o=>clean(o.value)===k);if(exact.length===1)return exact[0];if(exact.length>1)return null;const hits=q.answers.filter(o=>spellings(o).some(s=>clean(s)===k));return hits.length===1?hits[0]:null;}
-function distance(a:string,b:string){if(Math.abs(a.length-b.length)>3)return 99;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[b.length];}
-export function findAnswerSuggestion(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(k.length<4)return null;const max=k.length<=6?1:k.length<=10?2:3;let best:AnswerOption|null=null,dist=99,tie=false;for(const o of q.answers)for(const s of spellings(o)){const v=clean(s),d=distance(k,v);if(!v||v===k||d>max)continue;if(d<dist){best=o;dist=d;tie=false;}else if(d===dist&&best?.value!==o.value)tie=true;}return best&&!tie?best:null;}
+function distance(a:string,b:string){
+ if(Math.abs(a.length-b.length)>3)return 99;
+ const dp:number[][]=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=0;i<=a.length;i++)dp[i][0]=i;
+ for(let j=0;j<=b.length;j++)dp[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  const cost=a[i-1]===b[j-1]?0:1;
+  dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+cost);
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])dp[i][j]=Math.min(dp[i][j],dp[i-2][j-2]+1);
+ }
+ return dp[a.length][b.length];
+}
+export function findAnswerSuggestion(q:Question,raw:string):AnswerOption|null{const k=clean(raw);if(k.length<4)return null;const max=k.length<=5?1:k.length<=9?2:3;let best:AnswerOption|null=null,dist=99,tie=false;for(const o of q.answers)for(const s of spellings(o)){const v=clean(s),d=distance(k,v);if(!v||v===k||d>max)continue;if(d<dist){best=o;dist=d;tie=false;}else if(d===dist&&best?.value!==o.value)tie=true;}return best&&!tie?best:null;}
 for(const [id,rows] of Object.entries(banks)){const q=Object.values(questionSets).flat().find(x=>x.id===id);if(!q)continue;const seen=new Set(q.answers.flatMap(o=>[o.value,...o.aliases]).map(clean));for(const [value,points,aliases=[]] of rows){const keys=[value,...aliases].map(clean);if(keys.some(k=>seen.has(k)))continue;keys.forEach(k=>seen.add(k));q.answers.push({value,aliases,points,explanation:value+" is included in the curated answer atlas for this question."});}}

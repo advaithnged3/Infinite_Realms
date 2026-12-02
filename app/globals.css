@@ -94,3 +94,47 @@
 @keyframes warp-entry{0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(-18deg);filter:blur(9px)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(5deg);filter:blur(0)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
 @media(max-width:760px){.full-dive{padding:9px 8px 14px}.multiverse-scene{height:68vh;min-height:480px;border-radius:16px}.compact-question{width:calc(100% - 14px);margin:-118px auto 0;transform:none;padding:13px 14px}.compact-question h2{font-size:18px}.full-dive .answer-result{width:calc(100% - 14px);margin:8px auto 0;transform:none}.scene-location{left:10px;top:10px;padding:8px}.scene-depth{right:10px;bottom:10px;padding:8px}.scene-cosmic-vortex{width:70vw}.planet-one{left:-3%;top:18%}.planet-three{right:-5%;bottom:17%}.traveller-flight .hero-emblem-wrap{transform:scale(.82)}.flight-aura{width:190px;height:190px}.dive-bottom{font-size:7px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.scene-galaxy-plane,.scene-starfield,.scene-cosmic-vortex,.traveller-flight,.planet-one,.planet-two,.planet-three,.planet-five,.warp-gate{animation:none!important;transition:none!important}}
+
+/* Krillion-inspired answer interaction and scored-dive motion */
+.compact-question{width:min(430px,calc(100% - 24px));padding:18px 20px 16px;border-radius:21px;background:linear-gradient(155deg,rgba(5,13,32,.92),rgba(8,21,49,.91));border:1px solid rgba(193,218,255,.36);box-shadow:0 20px 70px rgba(0,0,0,.48),0 0 34px rgba(73,142,255,.18);backdrop-filter:blur(18px)}
+.compact-question h2{font-size:clamp(19px,1.75vw,24px);line-height:1.19;margin:8px 0 7px}
+.compact-question>p{font-size:11px;line-height:1.45;color:#d2def3;margin:0 0 12px}
+.answer-bar{height:54px;display:flex;align-items:center;gap:5px;padding:5px 6px 5px 15px;border:1px solid rgba(188,215,255,.55);border-radius:999px;background:linear-gradient(180deg,rgba(19,38,75,.96),rgba(6,16,38,.98));box-shadow:inset 0 2px 8px rgba(0,0,0,.32),0 6px 22px rgba(0,0,0,.25),0 0 0 3px rgba(110,166,255,.06);transition:border-color .2s,box-shadow .2s,transform .2s}
+.answer-bar:focus-within{border-color:#a9d5ff;box-shadow:inset 0 2px 8px rgba(0,0,0,.25),0 0 0 4px rgba(95,169,255,.15),0 8px 28px rgba(0,0,0,.28);transform:translateY(-1px)}
+.answer-bar input{flex:1;min-width:0;height:100%;padding:0 4px;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:#fff;font:600 14px "Nunito Sans",sans-serif;letter-spacing:.01em}
+.answer-bar input::placeholder{color:#9fb4d5;opacity:1}
+.answer-bar button{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff08b,#ffbd4a 65%,#f38b35);color:#111a31;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 4px 12px rgba(255,177,64,.28);transition:transform .18s,filter .18s}
+.answer-bar button span{font-size:22px;font-weight:900;line-height:1}
+.answer-bar button:not(:disabled):hover{transform:scale(1.07) rotate(8deg);filter:brightness(1.08)}
+.answer-bar button:disabled{opacity:.48;filter:saturate(.5)}
+.compact-question .suggestion{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 2px 2px;font-size:11px;color:#e6efff}
+.compact-question .suggestion>span{font-weight:800;color:#ffd978}
+.compact-question .suggestion button{border:1px solid rgba(122,211,255,.75);border-radius:999px;background:rgba(48,132,212,.24);color:#fff;padding:7px 12px;font-weight:800}
+.compact-question .suggestion .keep-spelling{border-color:rgba(197,213,239,.25);background:rgba(255,255,255,.04);color:#b8c7df;font-weight:600}
+.compact-question .clue-link{margin-top:10px;font-size:10px}
+.multiverse-scene.is-revealing{animation:scene-answer-flash .78s ease-out both}
+.multiverse-scene.score-correct .traveller-flight{animation:answer-deep-dive 1.35s cubic-bezier(.16,.72,.18,1) both,flight-float 3.5s ease-in-out 1.35s infinite;filter:drop-shadow(0 0 32px rgba(255,221,105,.88))}
+.multiverse-scene.score-missed .traveller-flight{animation:answer-miss-drift .85s ease-out both;filter:grayscale(.35) drop-shadow(0 0 16px rgba(160,183,219,.42))}
+.answer-impact{position:absolute;z-index:4;left:50%;top:50%;width:20px;height:20px;pointer-events:none;opacity:0}
+.answer-impact i{position:absolute;left:50%;top:50%;width:12px;height:12px;border:2px solid #ffe78d;border-radius:50%;transform:translate(-50%,-50%) scale(.2)}
+.score-correct .answer-impact{opacity:1;animation:impact-fade 1.15s ease-out both}
+.score-correct .answer-impact i:nth-child(1){animation:impact-ring 1.05s ease-out both}.score-correct .answer-impact i:nth-child(2){animation:impact-ring 1.05s .08s ease-out both}.score-correct .answer-impact i:nth-child(3){animation:impact-ring 1.05s .16s ease-out both}.score-correct .answer-impact i:nth-child(4){animation:impact-ring 1.05s .24s ease-out both}.score-correct .answer-impact i:nth-child(5){animation:impact-ring 1.05s .32s ease-out both}.score-correct .answer-impact i:nth-child(6){animation:impact-ring 1.05s .4s ease-out both}
+.answer-result{animation:result-arrive .55s cubic-bezier(.16,.8,.25,1) both;border-radius:16px;background:linear-gradient(120deg,rgba(4,15,36,.96),rgba(15,35,70,.94));box-shadow:0 16px 44px rgba(0,0,0,.42),0 0 28px rgba(92,165,255,.12)}
+.answer-result.accepted{border-color:rgba(111,240,183,.72);box-shadow:0 16px 44px rgba(0,0,0,.42),0 0 30px rgba(111,240,183,.17)}
+.answer-result.missed{border-color:rgba(255,133,142,.5)}
+.result-stamp{width:40px;height:40px;font-size:22px;box-shadow:0 0 0 5px rgba(100,225,179,.08),0 0 24px rgba(100,225,179,.18)}
+.result-points{font-size:25px;text-shadow:0 0 18px rgba(255,225,106,.4)}
+.hero-emblem{filter:drop-shadow(0 8px 9px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(255,255,255,.12));transform:translateZ(0)}
+.hero-emblem-wrap{filter:drop-shadow(0 8px 10px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(255,255,255,.14));transform:perspective(700px) rotateX(5deg)}
+.hero-emblem-wrap img{filter:drop-shadow(0 2px 0 rgba(255,255,255,.45)) drop-shadow(0 8px 7px rgba(0,0,0,.62));transform:translateZ(14px)}
+.emblem-ring{fill:rgba(7,18,42,.94);stroke:rgba(226,239,255,.68);stroke-width:3}
+.emblem-inner{stroke:rgba(255,255,255,.35);stroke-width:2}
+.emblem-symbol{paint-order:stroke fill;filter:drop-shadow(0 3px 1px rgba(0,0,0,.6))}
+@keyframes scene-answer-flash{0%{filter:brightness(1)}18%{filter:brightness(1.28) saturate(1.25)}100%{filter:brightness(1)}}
+@keyframes answer-deep-dive{0%{transform:translate(-50%,-50%) scale(1)}28%{transform:translate(-50%,-50%) scale(1.22) rotate(10deg)}62%{transform:translate(-50%,-50%) scale(.94) rotate(-7deg)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes answer-miss-drift{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(.84) rotate(-7deg);opacity:.65}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes impact-ring{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(14);opacity:0}}
+@keyframes impact-fade{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes result-arrive{0%{opacity:0;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.compact-question{width:calc(100% - 16px);margin:-116px auto 0;padding:14px}.answer-bar{height:50px}.answer-bar button{width:40px;height:40px;flex-basis:40px}.compact-question h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.multiverse-scene.is-revealing,.multiverse-scene.score-correct .traveller-flight,.multiverse-scene.score-missed .traveller-flight,.answer-result,.answer-impact{animation:none!important}}
