@@ -3,28 +3,28 @@ export type AnswerOption = { value:string; aliases:string[]; points:10|30|60|85|
 export type Question = { id:string; universe:Exclude<Universe,"mixed">; prompt:string; hint:string; answers:AnswerOption[]; visual:string; visualAlt:string };
 export const universeLabels:Record<Universe,string>={mixed:"Daily Convergence",mcu:"Marvel Cinematic Universe","dc-movies":"DC Films","marvel-comics":"Marvel Comics","dc-comics":"DC Comics"};
 export const rarity:Record<number,{name:string;description:string;color:string}>={
- 10:{name:"STREET-LEVEL",description:"A familiar face from the front lines",color:"#a8c8ff"},
- 30:{name:"DEEP CUT",description:"A detail true fans remember",color:"#65d6c2"},
- 60:{name:"SUPERHUMAN",description:"A serious fan's pull",color:"#a98cff"},
- 85:{name:"COSMIC",description:"Knowledge from the far reaches",color:"#ffad70"},
- 100:{name:"OMNIVERSAL",description:"An extraordinary deep-lore discovery",color:"#ffe078"}
+ 10:{name:"STREET LEVEL",description:"Street Level",color:"#8ec5ff"},
+ 30:{name:"CITY LEVEL",description:"City Level",color:"#53e4bf"},
+ 60:{name:"PLANETARY",description:"Planetary",color:"#c39aff"},
+ 85:{name:"GALACTIC MENACE",description:"Galactic Menace",color:"#ff9c56"},
+ 100:{name:"UNIVERSAL THREAT",description:"Universal Threat",color:"#fff071"}
 };
 const A=(rows:[string,10|30|60|85|100,string,string[]?][]):AnswerOption[]=>rows.map(([value,points,explanation,aliases=[]])=>({value,points,explanation,aliases}));
 const Q=(id:string,universe:Question["universe"],prompt:string,hint:string,visual:string,visualAlt:string,rows:[string,10|30|60|85|100,string,string[]?][]):Question=>({id,universe,prompt,hint,visual,visualAlt,answers:A(rows)});
 export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  mcu:[
- Q("mcu-01","mcu","Name a character involved in the Battle of New York.","Earth's Mightiest Heroes assembled against the Chitauri.","avengers","The Battle of New York",[
+ Q("mcu-01","mcu","Name a hero, villain or supporting character from the Marvel Cinematic Universe.","Earth's Mightiest Heroes assembled against the Chitauri.","avengers","The Battle of New York",[
  ["Iron Man",10,"Tony Stark leads the aerial assault and carries the nuclear missile through the portal."],["Captain America",10,"Steve Rogers coordinates the team on the ground."],["Thor",10,"Thor battles the Chitauri and confronts Loki."],["Black Widow",30,"Natasha Romanoff closes the portal using the Tesseract device."],["Hawkeye",30,"Clint Barton fights from the rooftops with his bow."],["Hulk",30,"Bruce Banner transforms and defeats the Chitauri leviathan."],
  ["Maria Hill",60,"S.H.I.E.L.D. Deputy Director Maria Hill coordinates the response during the New York invasion."],
  ["Nick Fury",60,"Nick Fury directs the Avengers Initiative and oversees the response."],
  ["Erik Selvig",85,"Selvig is manipulated by Loki into operating the portal device."],
  ["Agent Phil Coulson",100,"Coulson is a S.H.I.E.L.D. agent whose actions directly shape the Avengers' response."]
  ]),
- Q("mcu-02","mcu","Name an Infinity Stone or a character who has held, guarded or sought one in the MCU.","There are six, each with a distinct colour and power.","stones","The six Infinity Stones",[
+ Q("mcu-02","mcu","Name an Infinity Stone, an artefact containing one, or a character connected to the Stones in the MCU.","There are six, each with a distinct colour and power.","stones","The six Infinity Stones",[
  ["Space Stone",10,"The blue Space Stone is housed in the Tesseract."],["Mind Stone",10,"The yellow Mind Stone is first seen in Loki's sceptre."],["Time Stone",10,"The green Time Stone is protected in the Eye of Agamotto."],["Power Stone",10,"The purple Power Stone is hidden inside the Orb."],["Reality Stone",30,"The red Reality Stone takes the form of the Aether."],["Soul Stone",100,"The orange Soul Stone is hidden on Vormir."],
  ["Thanos",85,"Thanos is the central figure seeking to collect all six Stones."],
  ["The Collector",85,"Taneleer Tivan keeps the Reality Stone and studies cosmic artefacts."],["Red Skull",60,"Red Skull guards the Soul Stone on Vormir."],["Ronan the Accuser",30,"Ronan obtains the Orb containing the Power Stone."],["Loki",30,"Loki wields the sceptre containing the Mind Stone."],["Tony Stark",60,"Tony Stark uses the completed Infinity Gauntlet in Endgame."],["Bruce Banner",60,"Bruce Banner uses the Gauntlet to reverse the Blip."],["Star-Lord",30,"Peter Quill briefly touches the Power Stone on Morag."],["Gamora",30,"Gamora seeks the Soul Stone and discovers its location."],["Jane Foster",85,"Jane Foster is briefly entrusted with the Reality Stone as the Aether."]]),
- Q("mcu-03","mcu","Name an organisation or team that operates in the MCU.","Think agencies, secret groups, alien crews and superhero teams.","factions","The many factions of the MCU",[
+ Q("mcu-03","mcu","Name an organisation, team, faction or agency in the MCU.","Think agencies, secret groups, alien crews and superhero teams.","factions","The many factions of the MCU",[
  ["S.H.I.E.L.D.",10,"S.H.I.E.L.D. is the intelligence agency led by Nick Fury.",["SHIELD"]],["HYDRA",10,"HYDRA is the clandestine organisation that infiltrates S.H.I.E.L.D."],["The Avengers",10,"The Avengers are Earth's principal superhero team."],["The Guardians of the Galaxy",30,"The Guardians are a band of cosmic misfits who protect the galaxy.",["Guardians"]],["The TVA",30,"The Time Variance Authority monitors branching timelines."],["The Ravagers",60,"The Ravagers are spacefaring crews led by figures such as Yondu."],["Nova Corps",85,"The Nova Corps is the interstellar peacekeeping force based on Xandar."],["The Dora Milaje",60,"The Dora Milaje are Wakanda's elite royal guard."],
  ["Damage Control",30,"The Department of Damage Control handles superhuman-related incidents."],
  ["The Ten Rings",30,"The Ten Rings is an ancient organisation led in the modern era by Wenwu."],
@@ -34,7 +34,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["The Red Room",85,"The Red Room trains Black Widow operatives."],
  ["S.W.O.R.D.",100,"Sentient Weapon Observation and Response Division is an organisation introduced in WandaVision."]
  ]),
- Q("mcu-04","mcu","Name a character who has lifted or wielded Mjolnir in the MCU.","The enchanted hammer has judged more than one hero worthy.","mjolnir","The enchanted hammer Mjolnir",[
+ Q("mcu-04","mcu","Name an Asgardian, a Thor ally or someone who has wielded Mjolnir in the MCU.","The enchanted hammer has judged more than one hero worthy.","mjolnir","The enchanted hammer Mjolnir",[
  ["Thor",10,"Thor is Mjolnir's traditional wielder."],["Steve Rogers",30,"Steve Rogers proves worthy and lifts Mjolnir in Endgame.",["Captain America"]],["Vision",60,"Vision lifts Mjolnir shortly after being created in Age of Ultron."],["Jane Foster",30,"Jane Foster becomes the Mighty Thor and wields Mjolnir in Love and Thunder.",["Mighty Thor"]],
  ["Odin",100,"Odin wielded Mjolnir in the past and later enchants the hammer."],
  ["Hela",85,"Hela is shown wielding Mjolnir in a flashback before destroying it."],
@@ -52,7 +52,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["The Citadel at the End of Time",85,"The Citadel is where He Who Remains resides beyond the Sacred Timeline."],
  ["The Dark Dimension",100,"The Dark Dimension is ruled by Dormammu and appears in Doctor Strange."]
  ]),
- Q("mcu-06","mcu","Name a character from the Guardians of the Galaxy or their extended Ravager circle.","The roster has changed across the films.","guardians","The Guardians' changing roster",[
+ Q("mcu-06","mcu","Name a character from the Guardians of the Galaxy films, including allies, enemies and Ravager connections.","The roster has changed across the films.","guardians","The Guardians' changing roster",[
  ["Star-Lord",10,"Peter Quill is the team's founding leader.",["Peter Quill"]],["Gamora",10,"Gamora is a key member of the original team."],["Drax",10,"Drax joins the Guardians after seeking revenge on Ronan."],["Rocket",10,"Rocket is the team's sharp-tongued marksman and engineer."],["Groot",10,"Groot is the tree-like Guardian whose sacrifice saves the team."],["Nebula",30,"Nebula eventually joins the Guardians after reconciling with Gamora."],["Mantis",30,"Mantis joins the team after leaving Ego."],["Kraglin",60,"Kraglin becomes part of the expanded team after Yondu's death."],["Cosmo",85,"Cosmo the Spacedog joins the Guardians' later roster."],["Adam Warlock",85,"Adam Warlock joins the new Guardians team at the end of Vol. 3."],
  ["Phyla",60,"Phyla joins the new Guardians roster shown at the end of Vol. 3."],
  ["Kraglin Obfonteri",60,"Kraglin becomes part of the expanded Guardians team."],
@@ -78,7 +78,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Ryan Choi",85,"Ryan Choi appears in the Snyder Cut epilogue as a S.T.A.R. Labs scientist."],
  ["Steppenwolf",100,"Steppenwolf appears as the invading antagonist in Justice League; the prompt now includes characters, not only heroes."]
  ]),
- Q("dcm-02","dc-movies","Name a city or place featured in a DC superhero film.","Think of the heroes' home cities and key story locations.","dcplaces","Cities of the DC film worlds",[
+ Q("dcm-02","dc-movies","Name a city, island, planet or hidden base featured in a DC film.","Think of the heroes' home cities and key story locations.","dcplaces","Cities of the DC film worlds",[
  ["Gotham City",10,"Gotham is Batman's home and the setting of multiple DC films.",["Gotham"]],["Metropolis",10,"Metropolis is Superman's adopted home city."],["Themyscira",30,"Themyscira is Diana's Amazon homeland."],["Central City",30,"Central City is associated with Barry Allen in The Flash."],["Atlantis",10,"Atlantis is the underwater kingdom ruled by Arthur Curry."],["Apokolips",60,"Apokolips is Darkseid's homeworld."],["Kahndaq",60,"Kahndaq is the country at the centre of Black Adam."],["Belle Reve",85,"Belle Reve is the prison facility associated with the Suicide Squad."],
  ["Smallville",30,"Smallville is Clark Kent's hometown."],
  ["Corto Maltese",30,"Corto Maltese is the island nation targeted in The Suicide Squad."],
@@ -86,7 +86,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Belle Reve Penitentiary",85,"Belle Reve is the prison facility associated with Task Force X."],
  ["The Rock of Eternity",100,"The Rock of Eternity is the Wizard’s mystical lair in Shazam!."]
  ]),
- Q("dcm-03","dc-movies","Name a member, ally or adversary of Batman shown in DC films.","Gotham's protector rarely works entirely alone.","batfamily","The Bat-family",[
+ Q("dcm-03","dc-movies","Name a member, ally or adversary of Batman from DC films, including animated films.","Gotham's protector rarely works entirely alone.","batfamily","The Bat-family",[
  ["Alfred Pennyworth",10,"Alfred is Bruce Wayne's trusted confidant and caretaker."],["Commissioner Gordon",10,"James Gordon is one of Batman's most important allies."],["Robin",30,"Robin is Batman's young partner; a Robin suit appears in Batman v Superman."],["Catwoman",30,"Selina Kyle is a complex ally and adversary of Batman."],["Batgirl",60,"Barbara Gordon is a major Bat-family hero in DC film adaptations."],["Lucius Fox",60,"Lucius Fox supports Bruce with technology and resources."],["The Riddler",30,"The Riddler is an antagonist whose clues challenge Batman."],
  ["Harvey Dent",30,"Harvey Dent is Gotham's district attorney and a major figure in Batman films."],
  ["John Blake",60,"John Blake is a Gotham police officer and key ally in The Dark Knight Rises."],
@@ -103,7 +103,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["The Enchantress",30,"June Moone becomes the Enchantress in Suicide Squad."],
  ["Maxwell Lord",100,"Maxwell Lord is the antagonist of Wonder Woman 1984."]
  ]),
- Q("dcm-05","dc-movies","Name a member or key operator of Task Force X in the films.","The roster is deliberately unpredictable.","squad","Task Force X",[
+ Q("dcm-05","dc-movies","Name a character from a Suicide Squad or Task Force X film, including team members, handlers and opponents.","The roster is deliberately unpredictable.","squad","Task Force X",[
  ["Harley Quinn",10,"Harley Quinn is a central member of the cinematic squad."],["Deadshot",10,"Floyd Lawton is a skilled marksman in Suicide Squad."],["Bloodsport",30,"Bloodsport leads the team in The Suicide Squad."],["Peacemaker",30,"Peacemaker is part of the Corto Maltese mission."],["King Shark",10,"King Shark is the team's powerful, surprisingly gentle member."],["Ratcatcher 2",60,"Cleo Cazo is able to control rats."],["Polka-Dot Man",60,"Abner Krill weaponises multicoloured polka-dot energy."],["Rick Flag",10,"Rick Flag commands Task Force X."],["Captain Boomerang",30,"George Harkness is a returning squad member."],
  ["Savant",60,"Savant is part of the team sent to Corto Maltese."],
  ["Javelin",60,"Javelin is a member of the opening squad in The Suicide Squad."],
@@ -113,7 +113,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["T.D.K.",85,"The Detachable Kid is part of the opening team."],
  ["Amanda Waller",100,"Amanda Waller creates and oversees Task Force X in the Suicide Squad films."]
  ]),
- Q("dcm-06","dc-movies","Name a character who has appeared in more than one DC film continuity or era.","Consider heroes, villains and recurring supporting characters.","crossovers","DC film legacies",[
+ Q("dcm-06","dc-movies","Name a DC character who has appeared in live-action or animated films.","Consider heroes, villains and recurring supporting characters.","crossovers","DC film legacies",[
  ["Batman",10,"Batman has appeared across multiple cinematic eras."],["Superman",10,"Superman has been portrayed across multiple film continuities."],["Joker",10,"The Joker has appeared in several distinct film interpretations."],["Wonder Woman",30,"Diana appears across multiple films in the DCEU."],["Aquaman",30,"Arthur Curry appears in Justice League and solo films."],["Lex Luthor",60,"Lex Luthor has been reimagined in multiple film eras."],["Alfred Pennyworth",30,"Alfred appears across several Batman film series."],
  ["Commissioner Gordon",30,"Gordon appears across several Batman film continuities."],
  ["Harvey Dent",30,"Harvey Dent appears in multiple Batman film interpretations."],
@@ -125,14 +125,14 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["The Scarecrow",85,"Jonathan Crane appears in Christopher Nolan's Batman trilogy."],
  ["Ra's al Ghul",100,"Ra's al Ghul is a recurring Batman adversary across major film adaptations."]
  ]),
- Q("dcm-07","dc-movies","Name a magical or supernatural character from a DC film.","Not every DC hero relies on gadgets or super-strength.","magic","The supernatural side of DC films",[
+ Q("dcm-07","dc-movies","Name a magic user, supernatural being or mythic character from a DC film, including animated films.","Not every DC hero relies on gadgets or super-strength.","magic","The supernatural side of DC films",[
  ["Shazam",10,"Billy Batson transforms through a magical word."],["Black Adam",10,"Teth-Adam's powers originate from ancient magic."],["Doctor Fate",30,"Kent Nelson wields the power of the Lords of Order."],["Enchantress",30,"June Moone becomes the supernatural Enchantress."],["Zatanna",60,"Zatanna is a powerful stage magician and sorceress in DC stories."],["Constantine",60,"John Constantine is an occult detective in DC adaptations."],["The Wizard",100,"The Wizard is the ancient sorcerer who grants Billy Batson his powers in Shazam!."],
  
  ["Sabbac",30,"Sabbac is a demonic supernatural antagonist in Black Adam."]
  ])
  ],
  "marvel-comics":[
- Q("mar-01","marvel-comics","Name a member of the X-Men.","The mutant team has had dozens of rosters over the decades.","xmen","The X-Men",[
+ Q("mar-01","marvel-comics","Name a mutant who has been an X-Men member or ally in Marvel Comics.","The mutant team has had dozens of rosters over the decades.","xmen","The X-Men",[
  ["Wolverine",10,"Logan is one of the X-Men's most recognisable members."],["Cyclops",10,"Scott Summers is a longtime field leader."],["Storm",10,"Ororo Munroe is a powerful weather manipulator and leader."],["Jean Grey",10,"Jean Grey is a founding X-Man and Phoenix host."],["Beast",30,"Hank McCoy is a brilliant scientist and longtime X-Man."],["Nightcrawler",30,"Kurt Wagner is a teleporting mutant."],["Rogue",30,"Rogue can absorb memories and powers through touch."],["Kitty Pryde",30,"Kitty Pryde phases through solid matter."],["Bishop",60,"Bishop is a time-displaced mutant from a dystopian future."],["Magik",60,"Illyana Rasputin is a sorceress and mutant teleporter."],["Forge",85,"Forge is a mutant inventor with an intuitive gift for technology."],["Jubilee",60,"Jubilation Lee generates explosive energy plasmoids."],
  ["Iceman",10,"Bobby Drake is a founding X-Man."],
  ["Angel",10,"Warren Worthington III is one of the original X-Men."],
@@ -150,7 +150,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Hope Summers",85,"Hope is a mutant central to the post-Decimation era."],
  ["Namor",100,"Namor has been a member of the X-Men and brings his Atlantean powers to the team."]
  ]),
- Q("mar-02","marvel-comics","Name a villain who has fought Spider-Man.","New York's web-slinger has one of comics' deepest rogues galleries.","spidey","Spider-Man's rogues gallery",[
+ Q("mar-02","marvel-comics","Name a villain or recurring adversary who has fought Spider-Man.","New York's web-slinger has one of comics' deepest rogues galleries.","spidey","Spider-Man's rogues gallery",[
  ["Green Goblin",10,"Norman Osborn is one of Spider-Man's defining enemies."],["Doctor Octopus",10,"Otto Octavius is a brilliant scientist with mechanical arms."],["Venom",10,"Venom is an alien symbiote bonded to hosts including Eddie Brock."],["Sandman",30,"Flint Marko can transform his body into sand."],["Mysterio",30,"Quentin Beck uses illusion and technology."],["Kraven the Hunter",30,"Kraven sees Spider-Man as the ultimate prey."],["The Vulture",30,"Adrian Toomes uses a flight harness."],["Tombstone",60,"Tombstone is a formidable crime boss with enhanced durability."],["The Jackal",85,"Miles Warren is the geneticist known as the Jackal."],["Morbius",60,"Michael Morbius is a living vampire who has clashed with Spider-Man."],
  ["Electro",10,"Max Dillon manipulates electricity and is a classic Spider-Man foe."],
  ["Rhino",10,"Aleksei Sytsevich uses a powerful armoured suit."],
@@ -164,7 +164,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Overdrive",85,"Overdrive is a technology-enhanced criminal who clashes with Spider-Man."],
  ["The Sin-Eater",100,"Stanley Carter is the Sin-Eater, a major Spider-Man-related antagonist."]
  ]),
- Q("mar-03","marvel-comics","Name a character who has wielded an Infinity Gem or Stone in Marvel Comics.","The Gems have passed through many hands and storylines.","infinity","The Infinity Gems",[
+ Q("mar-03","marvel-comics","Name a character, artefact or cosmic being connected to the Infinity Gems in Marvel Comics.","The Gems have passed through many hands and storylines.","infinity","The Infinity Gems",[
  ["Thanos",10,"Thanos famously assembles the Infinity Gauntlet."],["Adam Warlock",10,"Adam Warlock is closely tied to the Soul Gem."],["Nebula",30,"Nebula briefly takes control of the completed Gauntlet."],["Magus",60,"The Magus uses the Infinity Gems in his cosmic schemes."],["Reed Richards",60,"Reed Richards has been entrusted with the Infinity Gems."],["Pip the Troll",85,"Pip has been part of the Infinity Watch and its Gem storylines."],["Gamora",30,"Gamora has served as a member of the Infinity Watch."],["Doctor Strange",30,"Doctor Strange has used and guarded powerful cosmic artefacts."],
  ["The Collector",30,"The Collector has possessed and sought cosmic artefacts including Gems."],
  ["The Grandmaster",60,"The Grandmaster has been involved in cosmic contests around the Gems."],
@@ -183,7 +183,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["The First Firmament",85,"The First Firmament is the first cosmos in Marvel cosmology."],
  ["The Fulcrum",100,"The Fulcrum is a mysterious cosmic being linked to the Celestials and Watchers."]
  ]),
- Q("mar-05","marvel-comics","Name a member of the Fantastic Four or a close ally.","The First Family's circle reaches well beyond its original four.","fantastic4","The Fantastic Four",[
+ Q("mar-05","marvel-comics","Name a member, ally, associate or recurring opponent of the Fantastic Four.","The First Family's circle reaches well beyond its original four.","fantastic4","The Fantastic Four",[
  ["Mister Fantastic",10,"Reed Richards is the team's elastic genius.",["Reed Richards"]],["Invisible Woman",10,"Sue Storm can turn invisible and create force fields.",["Sue Storm"]],["Human Torch",10,"Johnny Storm controls flame.",["Johnny Storm"]],["The Thing",10,"Ben Grimm is the team's rocky powerhouse.",["Ben Grimm"]],["She-Hulk",30,"Jennifer Walters has joined the team in several stories."],["Crystal",60,"Crystal of the Inhumans has been closely associated with the team."],["Valeria Richards",60,"Valeria is Reed and Sue's exceptionally gifted daughter."],["H.E.R.B.I.E.",85,"H.E.R.B.I.E. is the team's robotic companion."],
  ["Ant-Man",30,"Scott Lang has worked with the Fantastic Four."],
  ["Medusa",30,"Medusa of the Inhumans has allied with the Fantastic Four."],
@@ -195,7 +195,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Dragon Man",60,"Dragon Man has been an adversary and later ally of the Fantastic Four."],
  ["Franklin Richards",100,"Franklin is Reed and Sue’s son and an essential member of the extended Fantastic Four family."]
  ]),
- Q("mar-06","marvel-comics","Name a street-level Marvel hero.","Not every hero saves the universe; some protect a neighbourhood.","street","Marvel's street-level defenders",[
+ Q("mar-06","marvel-comics","Name a street-level hero or vigilante from Marvel Comics.","Not every hero saves the universe; some protect a neighbourhood.","street","Marvel's street-level defenders",[
  ["Daredevil",10,"Matt Murdock protects Hell's Kitchen."],["Luke Cage",10,"Luke Cage is a super-strong hero from Harlem."],["Jessica Jones",30,"Jessica Jones is a private investigator with superhuman strength."],["Iron Fist",30,"Danny Rand channels the power of the Iron Fist."],["Moon Knight",30,"Marc Spector is the vigilante avatar of Khonshu."],["Misty Knight",60,"Misty Knight is a detective and martial artist with a bionic arm."],["Cloak",60,"Cloak can access the Darkforce Dimension."],["Dagger",60,"Dagger generates light daggers."],["Punisher",30,"Frank Castle is a lethal vigilante who wages a one-man war on crime.",["Frank Castle"]],
  ["Echo",30,"Maya Lopez is a skilled fighter and street-level hero."],
  ["White Tiger",30,"Several heroes have carried the White Tiger mantle."],
@@ -207,7 +207,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Silver Sable",85,"Silver Sable is a mercenary and occasional ally of Spider-Man."],
  ["Night Thrasher",100,"Dwayne Taylor is a street-level hero and founder of the New Warriors."]
  ]),
- Q("mar-07","marvel-comics","Name a mutant nation, island or major mutant community.","Mutant history has been shaped by places of refuge and conflict.","mutantlands","Mutant homelands and communities",[
+ Q("mar-07","marvel-comics","Name a mutant homeland, refuge, school, island or major mutant community.","Mutant history has been shaped by places of refuge and conflict.","mutantlands","Mutant homelands and communities",[
  ["Krakoa",10,"Krakoa becomes a sovereign mutant homeland in the modern X-Men era."],["Genosha",10,"Genosha is a nation whose history is tied to mutant oppression."],["Utopia",30,"Utopia is an island base for mutants off the coast of San Francisco."],["Muir Island",30,"Muir Island has hosted important mutant research and refuge."],["Arakko",60,"Arakko is an ancient mutant land connected to Amenth."],["Asteroid M",60,"Asteroid M has served as a mutant base under Magneto."],["The Savage Land",85,"The Savage Land has been a refuge and battleground for mutants."],["Limbo",85,"Limbo is a mystical dimension ruled by beings including Magik."],
  ["Akkaba",60,"Akkaba is a community associated with Apocalypse."],
  ["Island M",60,"Island M has served as a base for Magneto."],
@@ -216,7 +216,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ])
  ],
  "dc-comics":[
- Q("dcc-01","dc-comics","Name a member of the Justice League.","The League's roster spans Earth, space and the supernatural.","justiceleague","The Justice League",[
+ Q("dcc-01","dc-comics","Name a hero who has served in the Justice League across DC Comics eras.","The League's roster spans Earth, space and the supernatural.","justiceleague","The Justice League",[
  ["Batman",10,"Bruce Wayne is one of the League's founding members."],["Superman",10,"Clark Kent is a central member of the League."],["Wonder Woman",10,"Diana is a founding member and one of its strongest leaders."],["The Flash",10,"Several speedsters have served as the League's Flash.",["Flash"]],["Green Lantern",10,"Multiple Green Lanterns have served the League."],["Aquaman",10,"Arthur Curry is a founding League member in many continuities."],["Martian Manhunter",30,"J'onn J'onzz is a classic founding member."],["Zatanna",60,"Zatanna has served with the Justice League."],["Hawkgirl",30,"Hawkgirl is a longtime League member."],["Mister Miracle",85,"Scott Free has been associated with the League."],
  ["Green Arrow",30,"Oliver Queen has served on multiple Justice League rosters."],
  ["Black Canary",30,"Dinah Lance is a longtime League member."],
@@ -230,7 +230,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["The Question",85,"Vic Sage and Renee Montoya have worked with League-related teams."],
  ["Animal Man",100,"Animal Man has been part of Justice League lineups in comics."]
  ]),
- Q("dcc-02","dc-comics","Name a Green Lantern from any sector or era.","The Corps is much larger than one ring-bearer.","lanterns","The Green Lantern Corps",[
+ Q("dcc-02","dc-comics","Name a Lantern from any DC Corps, sector or era.","The Corps is much larger than one ring-bearer.","lanterns","The Green Lantern Corps",[
  ["Hal Jordan",10,"Hal Jordan is one of Earth's best-known Green Lanterns."],["John Stewart",10,"John Stewart is an architect and prominent Lantern."],["Guy Gardner",30,"Guy Gardner is a brash and powerful Lantern."],["Kyle Rayner",30,"Kyle Rayner becomes a major Green Lantern after Hal Jordan."],["Jessica Cruz",30,"Jessica Cruz overcomes fear to become a Green Lantern."],["Simon Baz",60,"Simon Baz is a Green Lantern of Lebanese-American heritage."],["Kilowog",30,"Kilowog is a veteran Lantern and drill instructor."],["Tomar-Re",60,"Tomar-Re is a respected alien Green Lantern."],["Soranik Natu",85,"Soranik Natu is a doctor and Green Lantern from Korugar."],["Mogo",100,"Mogo is a sentient planet and a member of the Corps."],
  ["Arisia Rrab",30,"Arisia is a Green Lantern from Sector 2815."],
  ["Chaselon",60,"Chaselon is an alien Green Lantern from Sector 1416."],
@@ -352,7 +352,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Lok Neboora",85,"Lok Neboora is recorded as a member of the Green Lantern Corps in DCU Guide's membership index."],
  ["Lysandra",85,"Lysandra is recorded as a member of the Green Lantern Corps in DCU Guide's membership index."],
  ]),
- Q("dcc-03","dc-comics","Name a member of the Bat-family.","Gotham's network includes partners, protégés and allies.","batfamily","The Bat-family",[
+ Q("dcc-03","dc-comics","Name a Bat-Family member, ally or extended associate from DC Comics.","Gotham's network includes partners, protégés and allies.","batfamily","The Bat-family",[
  ["Nightwing",10,"Dick Grayson becomes Nightwing after leaving the Robin identity."],["Robin",10,"Several heroes have carried the Robin mantle."],["Batgirl",10,"Barbara Gordon is one of the best-known Batgirls."],["Alfred Pennyworth",10,"Alfred is Bruce Wayne's loyal confidant."],["Red Hood",30,"Jason Todd returns as the antihero Red Hood."],["Red Robin",30,"Tim Drake takes on the Red Robin identity."],["Batwoman",30,"Kate Kane is a Gotham vigilante and Bat-family ally."],["Spoiler",60,"Stephanie Brown operates as Spoiler and has also been Robin."],["Orphan",60,"Cassandra Cain becomes the vigilante Orphan."],["The Signal",85,"Duke Thomas protects Gotham as the Signal."],
  ["Huntress",30,"Helena Bertinelli has worked alongside Batman and the Bat-family."],
  ["Azrael",30,"Jean-Paul Valley has served as Batman and an ally."],
@@ -362,7 +362,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Clownhunter",85,"Bao Pham becomes the Gotham vigilante Clownhunter."],
  ["Julia Pennyworth",100,"Julia Pennyworth is Alfred's daughter and an intelligence operative allied with Batman."]
  ]),
- Q("dcc-04","dc-comics","Name a speedster from the DC Universe.","The Speed Force has empowered heroes and villains alike.","speedsters","The Speed Force",[
+ Q("dcc-04","dc-comics","Name a speedster or Speed Force-connected character from DC Comics.","The Speed Force has empowered heroes and villains alike.","speedsters","The Speed Force",[
  ["Barry Allen",10,"Barry Allen is the best-known modern Flash."],["Wally West",10,"Wally West succeeds Barry and becomes one of the fastest heroes."],["Jay Garrick",30,"Jay Garrick is the Golden Age Flash."],["Bart Allen",30,"Bart Allen has served as Impulse, Kid Flash and the Flash."],["Jesse Quick",60,"Jesse Chambers is a speedster who has used the Jesse Quick identity."],["Max Mercury",60,"Max Mercury is a veteran speedster and Speed Force mentor."],["Eobard Thawne",30,"Eobard Thawne is the Reverse-Flash."],["Godspeed",60,"August Heart becomes the speedster villain Godspeed."],["Johnny Quick",85,"Johnny Quick is a speedster from the Crime Syndicate's world."],
  ["XS",30,"Jenni Ognats is a speedster from the Legion of Super-Heroes."],
  ["Inertia",60,"Thaddeus Thawne is a speedster antagonist."],
@@ -374,7 +374,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Avery Ho",85,"Avery Ho is the Flash of China and a member of the Flash family."],
  ["Jai West",100,"Jai West is one of Wally West's children and has super-speed powers."]
  ]),
- Q("dcc-05","dc-comics","Name an enemy of Superman.","The Man of Steel has faced threats from Earth and beyond.","supermanvillains","Superman's rogues gallery",[
+ Q("dcc-05","dc-comics","Name an enemy, rival or recurring adversary of Superman in DC Comics.","The Man of Steel has faced threats from Earth and beyond.","supermanvillains","Superman's rogues gallery",[
  ["Lex Luthor",10,"Lex Luthor is Superman's defining human adversary."],["General Zod",10,"Zod is a Kryptonian military leader and recurring foe."],["Brainiac",10,"Brainiac collects cities and knowledge across the universe."],["Doomsday",10,"Doomsday is the monster who famously kills Superman."],["Darkseid",30,"Darkseid is a cosmic tyrant and enemy of the Justice League."],["Bizarro",30,"Bizarro is a distorted counterpart of Superman."],["Metallo",60,"Metallo uses a kryptonite-powered heart."],["Mongul",60,"Mongul rules the Warworld."],["Parasite",30,"Parasite drains energy and powers from others."],["Manchester Black",85,"Manchester Black leads the Elite and challenges Superman's ideals."],
  ["Livewire",30,"Leslie Willis becomes the electricity-powered villain Livewire."],
  ["Toyman",30,"Winslow Schott is a recurring Superman enemy."],
@@ -387,7 +387,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Ultra-Humanite",85,"Ultra-Humanite is an early supervillain who has battled Superman."],
  ["Mister Mxyzptlk",100,"Mister Mxyzptlk is an imp from the Fifth Dimension who repeatedly challenges Superman."]
  ]),
- Q("dcc-06","dc-comics","Name a cosmic character, force or New Gods figure from DC Comics.","The Fourth World and DC's cosmic realms are full of powerful figures.","newgods","The New Gods and cosmic DC",[
+ Q("dcc-06","dc-comics","Name a cosmic character, force, group or realm from DC Comics.","The Fourth World and DC's cosmic realms are full of powerful figures.","newgods","The New Gods and cosmic DC",[
  ["Darkseid",10,"Darkseid rules Apokolips and seeks the Anti-Life Equation."],["Highfather",30,"Highfather leads New Genesis."],["Orion",30,"Orion is the warrior son of Darkseid raised on New Genesis."],["Mister Miracle",30,"Scott Free is the master escape artist of the New Gods."],["Big Barda",30,"Big Barda is a powerful New God and former Female Fury."],["Metron",60,"Metron travels the cosmos in the Mobius Chair."],["Lightray",60,"Lightray is a heroic New God of New Genesis."],["The Anti-Monitor",30,"The Anti-Monitor threatens the multiverse in Crisis on Infinite Earths."],["Perpetua",85,"Perpetua is a creator figure tied to the multiverse's origin."],["The Great Darkness",100,"The Great Darkness is an ancient primordial force in DC cosmology."],
  ["Granny Goodness",30,"Granny Goodness trains the forces of Apokolips."],
  ["Kalibak",30,"Kalibak is Darkseid's brutal son."],
@@ -400,7 +400,7 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ["Vykin",85,"Vykin the Black is a member of the Forever People."],
  ["Takion",100,"Takion is a powerful New God connected to the Source."]
  ]),
- Q("dcc-07","dc-comics","Name a member of the Teen Titans.","The Titans have been a home for young heroes across generations.","titans","The Teen Titans",[
+ Q("dcc-07","dc-comics","Name a member or close ally of the Teen Titans across DC Comics eras.","The Titans have been a home for young heroes across generations.","titans","The Teen Titans",[
  ["Nightwing",10,"Dick Grayson led the original generation as Robin."],["Starfire",10,"Koriand'r is an alien princess with energy powers."],["Raven",10,"Raven is an empath with demonic heritage."],["Beast Boy",10,"Garfield Logan can transform into animals."],["Cyborg",10,"Victor Stone is a founding Titan in many continuities."],["Donna Troy",30,"Donna Troy is a longtime Titan and Wonder Woman ally."],["Blue Beetle",30,"Jaime Reyes has joined the Titans in modern stories."],["Superboy",30,"Conner Kent has served with the Titans."],["Kid Flash",30,"Wally West and other speedsters have been Kid Flash."],["Terra",60,"Tara Markov is a complicated and famous member of the Titans' history."],
  ["Aqualad",30,"Garth and Jackson Hyde have both used the Aqualad identity."],
  ["Wonder Girl",30,"Donna Troy and Cassie Sandsmark have served with the Titans."],
@@ -416,4 +416,662 @@ export const questionSets:Record<Exclude<Universe,"mixed">,Question[]>={
  ])
  ]
 };
+
+questionSets.mcu.push(
+ Q("mcu-08","mcu","Name a named Wakandan character from the MCU.","The royal family, Dora Milaje and Wakandan allies all count.","factions","Wakanda's people",[
+ ["T'Chaka",30,"T'Chaka is the former king of Wakanda."],["Zuri",30,"Zuri is a trusted Wakandan elder."],["W'Kabi",30,"W'Kabi leads Wakanda's Border Tribe."],["Ayo",30,"Ayo is a Dora Milaje warrior."],["Aneka",60,"Aneka is a Dora Milaje warrior who becomes a Midnight Angel."],["N'Jobu",60,"N'Jobu is T'Challa's uncle."],["N'Jadaka",30,"N'Jadaka is Erik Killmonger's Wakandan name."],["Toussaint",60,"Toussaint is the name given to T'Challa and Nakia's son."],["Queen Ramonda",10,"Ramonda is the queen mother of Wakanda."],["Bashenga",85,"Bashenga is the first Black Panther in Wakandan legend."],["M'Kathu",85,"M'Kathu is a Wakandan tribal elder."],["Jabari Tribe Elder",85,"The Jabari elder represents the mountain tribe."],["Yibambe Warrior",100,"Wakandan warriors defend their nation in battle."]
+ ]),
+ Q("mcu-09","mcu","Name a character from an MCU television series or special.","Think of the people who made the Disney+ and television stories matter.","script","Stories beyond the films",[
+ ["Darcy Lewis",10,"Darcy Lewis appears in the Thor films and WandaVision."],["Jimmy Woo",30,"Jimmy Woo is an FBI agent who investigates Westview."],["Monica Rambeau",10,"Monica Rambeau becomes a super-powered hero."],["Agatha Harkness",10,"Agatha Harkness is the witch at the centre of WandaVision."],["Billy Maximoff",30,"Billy is one of Wanda's magically created twins."],["Tommy Maximoff",30,"Tommy is Wanda's other magically created twin."],["Ravonna Renslayer",30,"Ravonna is a TVA judge."],["Miss Minutes",30,"Miss Minutes is the TVA's animated mascot."],["Hunter B-15",30,"B-15 is a TVA hunter who questions the organisation."],["Casey",60,"Casey is a TVA employee."],["Layla El-Faouly",30,"Layla becomes the Scarlet Scarab."],["Arthur Harrow",30,"Arthur Harrow is the antagonist of Moon Knight."],["Kamran",60,"Kamran is a character in Ms. Marvel."],["Nakia Bahadir",60,"Nakia is Kamala Khan's friend."],["Bruno Carrelli",30,"Bruno is Kamala's close friend and scientific confidant."],["Maya Lopez",10,"Maya Lopez is the lead of Echo."],["Alaqua Cox's character Echo",60,"Echo is the hearing-impaired Choctaw hero Maya Lopez."],["Jack Duquesne",30,"Jack Duquesne is known as the Swordsman."],["Eleanor Bishop",60,"Eleanor is Kate Bishop's mother."],["He Who Remains",30,"He Who Remains is a Kang variant who founded the TVA."],
+ ["Infinity Ultron",100,"Ultron becomes an existential threat after taking the Infinity Stones in What If...?."],
+ ["Uatu",100,"Uatu is the Watcher who narrates and observes the events of What If...?"]
+ ]),
+ Q("mcu-10","mcu","Name a villain or antagonist from the MCU.","The MCU's rogues gallery stretches from street crime to cosmic threats.","villains","The MCU's rogues gallery",[
+ ["Justin Hammer",30,"Justin Hammer is an arms manufacturer and rival of Tony Stark."],["Alexander Pierce",30,"Pierce is a senior HYDRA infiltrator."],["Yellowjacket",30,"Darren Cross becomes Yellowjacket."],["Kaecilius",60,"Kaecilius is a zealot serving Dormammu."],["Ego",30,"Ego is a Celestial and Peter Quill's father."],["Ayesha",60,"Ayesha leads the Sovereign."],["Taserface",60,"Taserface is a Ravager mutineer."],["Aldrich Killian",30,"Killian leads the Advanced Idea Mechanics plot in Iron Man 3."],["Malekith",30,"Malekith leads the Dark Elves."],["Kurse",60,"Algrim transforms into Kurse."],["Kaecilius",60,"Kaecilius is a former Master of the Mystic Arts."],["Dreykov",60,"Dreykov controls the Red Room."],["Taskmaster",30,"Antonia Dreykov is forced into the Taskmaster identity."],["Mysterio",10,"Quentin Beck uses illusions to deceive Spider-Man."],["The High Evolutionary",30,"The High Evolutionary conducts cruel genetic experiments."],["Dar-Benn",60,"Dar-Benn is a Kree revolutionary."],["Gravik",60,"Gravik leads a Skrull rebellion."],["Valentina Allegra de Fontaine",30,"Valentina recruits antiheroes for covert operations."],
+ ["Infinity Ultron",100,"Ultron becomes an existential threat after taking the Infinity Stones in What If...?"]
+ ])
+);
+questionSets["dc-movies"].push(
+ Q("dcm-08","dc-movies","Name a supporting character from a live-action DC film.","The heroes' worlds are filled with friends, family and allies.","dcplaces","The people behind the heroes",[
+ ["Martha Kent",10,"Martha Kent is Clark's adoptive mother."],["Jonathan Kent",10,"Jonathan Kent raises Clark in Smallville."],["Lois Lane",10,"Lois Lane is a Daily Planet reporter."],["Perry White",30,"Perry White is the Daily Planet editor."],["Jimmy Olsen",30,"Jimmy Olsen is a Daily Planet photographer."],["Lucius Fox",30,"Lucius Fox supports Bruce Wayne's operations."],["Jim Gordon",10,"Jim Gordon is Gotham's police commissioner."],["Harvey Dent",30,"Harvey Dent is Gotham's district attorney."],["Alfred Pennyworth",10,"Alfred is Bruce Wayne's loyal butler and confidant."],["Nuidis Vulko",60,"Vulko is an Atlantean adviser."],["Mera",10,"Mera is an Atlantean warrior and queen."],["Hippolyta",30,"Hippolyta is the queen of the Amazons."],["Antiope",30,"Antiope trains Diana."],["Steve Trevor",10,"Steve Trevor is a pilot and Diana's ally."],["Freddy Freeman",30,"Freddy is part of the Shazam family."],
+ ["Silas Stone",100,"Silas Stone is Victor Stone's father and a key supporting character in Justice League."]
+ ]),
+ Q("dcm-09","dc-movies","Name a character from an animated DC film.","Animated DC films explore heroes and villains across many continuities.","planet","Animated worlds of DC",[
+ ["Terry McGinnis",30,"Terry McGinnis becomes Batman Beyond."],["Barbara Gordon",10,"Barbara Gordon is Batgirl and later Oracle."],["Damian Wayne",10,"Damian is Bruce Wayne's son and a Robin."],["Jason Todd",10,"Jason Todd is the second Robin and later Red Hood."],["Tim Drake",30,"Tim Drake becomes the third major Robin."],["Cassandra Cain",30,"Cassandra Cain is a highly trained Bat-family member."],["Jonah Hex",60,"Jonah Hex appears in animated DC stories."],["Vandal Savage",30,"Vandal Savage is an immortal adversary."],["The Question",30,"The Question is a conspiracy-minded detective."],["Ragman",60,"Ragman is a supernatural hero."],["Etrigan",30,"Etrigan is a demon bound to Jason Blood."],["John Constantine",10,"Constantine is a cynical occult detective."],["Zatanna",10,"Zatanna is a stage magician and real sorceress."],["Deadman",30,"Deadman is the spirit of Boston Brand."],["The Phantom Stranger",60,"The Phantom Stranger is a mysterious supernatural figure."],
+ ["Talon",100,"Talon is a Court of Owls assassin featured in animated Batman stories."]
+ ]),
+ Q("dcm-10","dc-movies","Name a character from a DC film centred on Wonder Woman, Aquaman or Shazam.","Think Themyscira, Atlantis and the Shazam family.","underwater","Mythic kingdoms and hidden worlds",[
+ ["Diana Prince",10,"Diana is Wonder Woman."],["Queen Atlanna",30,"Atlanna is Arthur Curry's mother."],["King Orm",30,"Orm is Aquaman's half-brother and rival."],["Black Manta",10,"Black Manta is Aquaman's nemesis."],["King Nereus",60,"Nereus rules Xebel."],["Murk",60,"Murk is an Atlantean commander."],["Dr. Sivana",10,"Sivana is a Shazam adversary."],["Mary Bromfield",30,"Mary is part of the Shazam family."],["Eugene Choi",60,"Eugene gains powers as part of the Shazam family."],["Darla Dudley",60,"Darla is one of Billy's foster siblings."],["Pedro Peña",60,"Pedro becomes one of the Shazam champions."],["Eugene",60,"Eugene is one of Billy's foster siblings."],["Hespera",60,"Hespera is one of the Daughters of Atlas."],["Kalypso",60,"Kalypso is one of the Daughters of Atlas."],["Anthea",60,"Anthea is one of the Daughters of Atlas."],["Ladón",85,"Ladon is the dragon guardian in Shazam! Fury of the Gods."],
+ ["The Wizard Shazam",100,"The ancient wizard grants Billy Batson the power of Shazam."]
+ ])
+);
+questionSets["marvel-comics"].push(
+ Q("mar-08","marvel-comics","Name an Asgardian or a character from the Nine Realms in Marvel Comics.","Thor's mythology reaches far beyond the royal family.","asgard","The Nine Realms",[
+ ["Thor Odinson",10,"Thor is the God of Thunder."],["Loki Laufeyson",10,"Loki is the God of Mischief."],["Odin Borson",10,"Odin is the All-Father of Asgard."],["Frigga",30,"Frigga is queen of Asgard."],["Heimdall",10,"Heimdall guards the Bifrost."],["Sif",30,"Sif is an Asgardian warrior."],["Balder the Brave",30,"Balder is Thor's half-brother in many stories."],["Hela",10,"Hela is the Goddess of Death."],["Enchantress",30,"Amora is a powerful Asgardian sorceress."],["Executioner",30,"Skurge is known as the Executioner."],["Volstagg",30,"Volstagg is one of the Warriors Three."],["Fandral",30,"Fandral is one of the Warriors Three."],["Hogun",30,"Hogun is one of the Warriors Three."],["Beta Ray Bill",10,"Beta Ray Bill is a Korbinite worthy of wielding Stormbreaker."],["Angela",60,"Angela is an Asgardian warrior and Thor's sister in Marvel continuity."],
+ ["Cul Borson",100,"Cul Borson, the Serpent, is an Asgardian fear god and Odin's brother."]
+ ]),
+ Q("mar-09","marvel-comics","Name a member or ally of the Avengers from Marvel Comics.","The roster has changed dramatically since the team's first assembly.","avengers","Earth's Mightiest Heroes",[
+ ["Captain America",10,"Steve Rogers is a central Avenger."],["Iron Man",10,"Tony Stark is a founding Avenger."],["Thor",10,"Thor is a founding Avenger."],["Hulk",10,"Hulk is a founding Avenger."],["Ant-Man",10,"Hank Pym is a founding Avenger."],["Wasp",10,"Janet van Dyne is a founding Avenger."],["Black Panther",10,"T'Challa has served as an Avenger."],["Hawkeye",10,"Clint Barton is a longtime Avenger."],["Scarlet Witch",10,"Wanda Maximoff has served on several Avengers rosters."],["Quicksilver",30,"Pietro Maximoff has been an Avenger."],["Wonder Man",30,"Simon Williams is a longtime Avenger."],["Beast",30,"Hank McCoy has served with the Avengers."],["Sersi",60,"Sersi is an Eternal and an Avenger."],["Firestar",60,"Angelica Jones joins the Avengers."],["Justice",60,"Vance Astrovik has served with the Avengers."],["Triathlon",85,"Delroy Garrett has served as an Avenger."],["Stingray",85,"Walter Newell has been an Avenger reserve member."],
+ ["Starfox",100,"Eros of Titan is an Eternal and has served with the Avengers."]
+ ]),
+ Q("mar-10","marvel-comics","Name a Marvel Comics supervillain who is not primarily a Spider-Man foe.","Look across the Avengers, X-Men, Fantastic Four and cosmic stories.","villains","Marvel's wider rogues gallery",[
+ ["Doctor Doom",10,"Victor von Doom is the Fantastic Four's iconic adversary."],["Magneto",10,"Magneto is a major X-Men antagonist and sometimes ally."],["Red Skull",10,"Johann Schmidt is a longtime Captain America foe."],["Ultron",10,"Ultron is an artificial intelligence enemy of the Avengers."],["Kang the Conqueror",10,"Kang is a time-travelling conqueror."],["Apocalypse",10,"En Sabah Nur is an ancient mutant villain."],["Mister Sinister",30,"Nathaniel Essex is a geneticist obsessed with mutants."],["Annihilus",30,"Annihilus rules the Negative Zone."],["Super-Skrull",30,"Kl'rt is a Skrull warrior with Fantastic Four powers."],["The Leader",30,"Samuel Sterns is a gamma-powered intellectual enemy of Hulk."],["Baron Zemo",10,"Helmut Zemo has led the Masters of Evil and Thunderbolts."],["The Mandarin",10,"The Mandarin is a major Iron Man adversary."],["Mephisto",30,"Mephisto is a demonic entity who bargains for souls."],["Surtur",30,"Surtur is a fire demon prophesied to destroy Asgard."],["The Beyonder",60,"The Beyonder is an immensely powerful cosmic being."],
+ ["The Marquis of Death",100,"The Marquis of Death is an immensely powerful multiversal villain."]
+ ])
+);
+questionSets["dc-comics"].push(
+ Q("dcc-08","dc-comics","Name a Guardian of the Universe, Zamaron or Controller from DC Comics.","Look to the ancient cosmic overseers behind the emotional spectrum, not the ring-bearers themselves.","guardians","Guardians, Zamarons and Controllers",[
+ ["Ganthet",10,"Ganthet is one of the Guardians of the Universe."],["Sayd",30,"Sayd is a Guardian who becomes an ally of the Green Lanterns."],["Appa Ali Apsa",30,"Appa Ali Apsa is one of the Guardians."],["Scar",30,"Scar is a Guardian corrupted by Black Lantern influence."],["Krona",10,"Krona is an ancient Maltusian scientist tied to the Guardians' origin."],["The Guardians of the Universe",10,"The Guardians are immortal overseers of the Green Lantern Corps."],["The Zamarons",30,"The Zamarons are a powerful group connected to the violet light."],["Queen Aga'po",60,"Queen Aga'po leads the Zamarons."],["The Controllers",30,"The Controllers are a related race of cosmic beings."],["The Maltusians",30,"The Maltusians are the ancient species from which the Guardians arose."],["Natos",60,"Natos is a Guardian of the Universe."],["Zardor",60,"Zardor is a Guardian associated with the Corps."],["The Illustres",85,"The Illustres are an ancient Guardian council."],["The Pale Bishop",100,"The Pale Bishop is a rare cosmic figure associated with the Controllers."]]),
+Q("dcc-09","dc-comics","Name a Batman villain or recurring criminal from Gotham City.","Gotham's rogues gallery is far bigger than the Joker.","batfamily","The rogues of Gotham",[
+ ["Joker",10,"The Joker is Batman's most notorious enemy."],["Penguin",10,"Oswald Cobblepot is a crime lord."],["Riddler",10,"Edward Nygma leaves elaborate puzzles."],["Catwoman",10,"Selina Kyle is thief, rival and ally."],["Two-Face",10,"Harvey Dent becomes Two-Face."],["Scarecrow",10,"Jonathan Crane uses fear toxin."],["Poison Ivy",10,"Pamela Isley controls plant life."],["Bane",10,"Bane famously breaks Batman."],["Mr. Freeze",10,"Victor Fries seeks to save Nora."],["Mad Hatter",30,"Jervis Tetch uses mind-control technology."],["Calendar Man",30,"Julian Day commits themed crimes."],["Killer Moth",30,"Killer Moth is an insect-themed criminal."],["Firefly",30,"Garfield Lynns uses a flamethrower and flight suit."],["Black Mask",30,"Roman Sionis is a Gotham crime boss."],["Hush",30,"Thomas Elliot is a childhood friend turned enemy."],["Clayface",10,"Several characters have used the Clayface identity."],["Victor Zsasz",30,"Zsasz is a serial killer who marks his victims."],["Professor Pyg",60,"Lazlo Valentin is the grotesque Professor Pyg."],
+ ["Cornelius Stirk",100,"Cornelius Stirk is a hallucination-inducing serial killer from Gotham."]
+ ]),
+ Q("dcc-10","dc-comics","Name a major Justice League enemy or threat from DC Comics.","The League has defended Earth from threats beyond ordinary villains.","newgods","Threats to the Justice League",[
+ ["Darkseid",10,"Darkseid seeks the Anti-Life Equation."],["Lex Luthor",10,"Lex Luthor has repeatedly opposed the League."],["Brainiac",10,"Brainiac threatens entire worlds."],["The Anti-Monitor",10,"The Anti-Monitor threatens the multiverse."],["Starro",10,"Starro is a conqueror with mind-controlling spores."],["Despero",30,"Despero is a powerful alien tyrant."],["Vandal Savage",30,"Vandal Savage is an immortal strategist."],["The Crime Syndicate",30,"The Crime Syndicate are evil counterparts of the League."],["Amazo",30,"Amazo can copy the powers of metahumans."],["Doctor Light",30,"Arthur Light has fought the Justice League."],["Felix Faust",30,"Felix Faust is a powerful sorcerer."],["Mongul",30,"Mongul rules Warworld."],["Grail",60,"Grail is the daughter of Darkseid."],["Perpetua",60,"Perpetua is a multiversal creator."],["The Legion of Doom",10,"The Legion of Doom is an alliance of supervillains."],
+ ["Infinity Ultron",100,"Infinity Ultron is a multiversal threat in What If...?."],
+ ["The Empty Hand",100,"The Empty Hand is a multiversal threat connected to the Gentry."]
+ ])
+);
+
+
+questionSets.mcu.push(
+ Q("mcu-11","mcu","Name a named character from the MCU's alternate timelines or animated multiverse.","What If...? introduced many alternate versions and unexpected allies.","multiverse","Alternate realities",[
+ ["Captain Carter",30,"Peggy Carter becomes Captain Carter in an alternate timeline."],["T'Challa Star-Lord",60,"In one universe T'Challa becomes Star-Lord."],["Doctor Strange Supreme",30,"An alternate Stephen Strange becomes obsessed with saving Christine."],["Party Thor",60,"An alternate Thor lives a more carefree life."],["Zombie Captain America",60,"A zombie version of Steve Rogers appears in What If...?"],["Zombie Wanda",60,"Wanda becomes a powerful zombie in an alternate universe."],["Infinity Ultron",30,"Ultron obtains the Infinity Stones in an alternate timeline."],["Kahhori",30,"Kahhori is an original hero introduced in What If...?"],["The Watcher",10,"Uatu observes the multiverse."],["Evil Strange",60,"An alternate Strange destroys realities in pursuit of power."],["Supreme Strange",60,"Supreme Strange is another title for the powerful alternate Strange."],["Gamora the Destroyer",85,"An alternate Gamora is raised by Thanos."],["King Killmonger",85,"An alternate Killmonger takes control of Wakanda."],["Hydra Stomper Steve",60,"Steve Rogers pilots the Hydra Stomper in an alternate timeline."],["The Marvel Zombies",30,"The Marvel Zombies are undead heroes and villains."],
+ ["King Killmonger",100,"An alternate Killmonger becomes ruler of Wakanda in What If...?."]
+ ]),
+ Q("mcu-12","mcu","Name a named character from the wider MCU television and streaming stories.","Look across the connected series, from S.H.I.E.L.D. to Daredevil and beyond.","script","The wider television universe",[
+ ["Melinda May",30,"Melinda May is a senior S.H.I.E.L.D. agent."],["Daisy Johnson",10,"Daisy Johnson becomes the powered hero Quake."],["Leo Fitz",30,"Leo Fitz is a S.H.I.E.L.D. scientist."],["Jemma Simmons",30,"Jemma Simmons is a S.H.I.E.L.D. biochemist."],["Alphonso Mackenzie",30,"Mack becomes director of S.H.I.E.L.D."],["Grant Ward",30,"Grant Ward is a S.H.I.E.L.D. agent and HYDRA infiltrator."],["Bobbi Morse",30,"Bobbi Morse is Mockingbird."],["Lance Hunter",60,"Lance Hunter is a mercenary and S.H.I.E.L.D. ally."],["Deke Shaw",60,"Deke Shaw is a time-displaced ally."],["Peggy Carter",10,"Peggy Carter is a founding S.H.I.E.L.D. figure."],["Edwin Jarvis",30,"Edwin Jarvis is Howard Stark's butler."],["Karen Page",10,"Karen Page is a close ally of Matt Murdock."],["Foggy Nelson",10,"Foggy Nelson is Matt Murdock's friend and law partner."],["Elektra Natchios",30,"Elektra is an assassin and Matt Murdock's complicated ally."],["Bullseye",10,"Bullseye is a deadly adversary of Daredevil."],["Colleen Wing",30,"Colleen Wing is a martial artist and Iron Fist ally."],["Misty Knight",30,"Misty Knight is a detective in the New York series."],["Tandy Bowen",30,"Tandy Bowen is Dagger."],["Tyrone Johnson",30,"Tyrone Johnson is Cloak."],["The Hand",30,"The Hand is a secretive criminal and mystical organisation."],
+ ["The Other",100,"The Other is a mysterious alien emissary who serves Thanos."]
+ ])
+);
+questionSets["dc-movies"].push(
+ Q("dcm-11","dc-movies","Name a character from a DC television or streaming story adapted for screen.","Think beyond the theatrical films: Gotham, Krypton, Titans and more.","script","DC on television",[
+ ["John Diggle",30,"John Diggle is a close ally of Oliver Queen."],["Felicity Smoak",10,"Felicity Smoak is a technology expert and ally of Green Arrow."],["Laurel Lance",10,"Laurel Lance becomes the Black Canary."],["Thea Queen",30,"Thea Queen becomes Speedy."],["Roy Harper",10,"Roy Harper becomes Arsenal."],["Slade Wilson",10,"Slade Wilson is Deathstroke."],["Sara Lance",10,"Sara Lance becomes the White Canary."],["Ray Palmer",30,"Ray Palmer becomes the Atom."],["Nora Fries",60,"Nora Fries appears in Gotham."],["Jerome Valeska",30,"Jerome is one of Gotham's Joker-like villains."],["Oswald Cobblepot",10,"Oswald Cobblepot becomes the Penguin."],["Edward Nygma",10,"Edward Nygma becomes the Riddler."],["Barbara Kean",30,"Barbara Kean is a major Gotham character."],["Kara Danvers",10,"Kara Danvers is Supergirl."],["J'onn J'onzz",30,"J'onn J'onzz is the Martian Manhunter."],["Lena Luthor",30,"Lena Luthor is Lex Luthor's sister."],["Brainiac 5",30,"Brainiac 5 is a Legion of Super-Heroes member."],["Kory Anders",30,"Kory Anders is Starfire in Titans."],
+ ["Nyssa al Ghul",100,"Nyssa al Ghul is a recurring character in the Arrowverse."]
+ ]),
+ Q("dcm-12","dc-movies","Name a character from a DC animated series or animated universe.","The animated catalogue includes heroes, villains and alternate versions.","planet","DC animated worlds",[
+ ["Static",10,"Virgil Hawkins becomes the electric hero Static."],["Gear",60,"Richie Foley becomes Gear."],["Talia al Ghul",10,"Talia is the daughter of Ra's al Ghul."],["Ra's al Ghul",10,"Ra's al Ghul leads the League of Assassins."],["Amanda Waller",10,"Amanda Waller directs Task Force X."],["Peacemaker",10,"Christopher Smith is the antihero Peacemaker."],["The Question",30,"Vic Sage is the faceless investigative hero."],["Huntress",30,"Helena Bertinelli is a Gotham vigilante."],["Black Lightning",10,"Jefferson Pierce is Black Lightning."],["Katana",30,"Tatsu Yamashiro wields the Soultaker sword."],["Sportsmaster",60,"Sportsmaster is a recurring adversary."],["Cheshire",30,"Jade Nguyen is the assassin Cheshire."],["Artemis Crock",30,"Artemis Crock becomes a Young Justice hero."],["Miss Martian",30,"M'gann M'orzz is the Martian heroine Miss Martian."],["Aqualad",10,"Kaldur'ahm is a leader of the Team."],["Blue Beetle",10,"Jaime Reyes is bonded to a Reach scarab."],["Impulse",10,"Bart Allen is the time-travelling speedster Impulse."],["Rocket",30,"Raquel Ervin is the hero Rocket."],
+ ["Vandal Savage",100,"Vandal Savage is an immortal villain featured in DC animated series."]
+ ]),
+ Q("mar-11","marvel-comics","Name a member or ally of the Inhumans from Marvel Comics.","The Inhuman royal family has a large circle of allies and rivals.","city","Attilan and the Inhumans",[
+ ["Black Bolt",10,"Blackagar Boltagon is the silent king."],["Medusa",10,"Medusa is queen of the Inhumans."],["Crystal",10,"Crystal commands the elements."],["Karnak",30,"Karnak can perceive the flaw in anything."],["Gorgon",30,"Gorgon is a powerful Inhuman warrior."],["Triton",30,"Triton is adapted to underwater life."],["Maximus",10,"Maximus is Black Bolt's ambitious brother."],["Lockjaw",10,"Lockjaw is the teleporting canine companion."],["Auran",60,"Auran is an Inhuman royal guard."],["Lash",30,"Lash is an Inhuman antagonist."],["Iso",60,"Iso is an Inhuman with density powers."],["Reader",60,"Reader is a powerful Inhuman whose book controls his abilities."],["Dante Pertuz",60,"Dante Pertuz becomes Inferno."],["Naja",85,"Naja is an Inhuman hero."],["The Unspoken",60,"The Unspoken is a former Inhuman king."],
+ ["The Unspoken",100,"The Unspoken is a former king of the Inhumans with powerful abilities."]
+ ]),
+ Q("mar-12","marvel-comics","Name a member of the Guardians of the Galaxy from Marvel Comics.","The roster includes cosmic adventurers from many species and worlds.","guardians","Guardians of the Galaxy",[
+ ["Star-Lord",10,"Peter Quill leads many Guardians teams."],["Gamora",10,"Gamora is known as the deadliest woman in the galaxy."],["Drax",10,"Drax seeks vengeance against Thanos."],["Rocket Raccoon",10,"Rocket is a brilliant engineer and marksman."],["Groot",10,"Groot is a Flora colossus."],["Mantis",30,"Mantis has empathic abilities."],["Phyla-Vell",30,"Phyla-Vell has served as Quasar and a Guardian."],["Moondragon",30,"Heather Douglas is a powerful telepath."],["Adam Warlock",10,"Adam Warlock is a genetically engineered cosmic hero."],["Cosmo",30,"Cosmo is a telepathic space dog."],["Bug",60,"Bug is an insectoid adventurer."],["Major Victory",60,"Vance Astro is also known as Major Victory."],["Charlie-27",60,"Charlie-27 is a member of the original Guardians."],["Martinex",60,"Martinex is a crystalline hero from the original team."],["Yondu",30,"Yondu Udonta leads a Ravager crew."],
+ ["Jack Flag",100,"Jack Flag is a superhero who has served with the Guardians of the Galaxy."]
+ ]),
+ Q("dcc-11","dc-comics","Name a member of the Justice Society of America.","The JSA helped define the Golden Age of superheroes.","justiceleague","The Justice Society",[
+ ["Doctor Mid-Nite",30,"Several heroes have used the Doctor Mid-Nite identity."],["Starman",10,"Several heroes have carried the Starman legacy."],["Hourman",30,"Rex Tyler is the original Hourman."],["Sandman",10,"Wesley Dodds is the Golden Age Sandman."],["Wildcat",10,"Ted Grant is the original Wildcat."],["Hawkman",10,"Carter Hall is a longtime JSA member."],["Hawkgirl",30,"Shiera Hall is a classic JSA heroine."],["The Spectre",30,"Jim Corrigan becomes the Spectre."],["Johnny Thunder",30,"Johnny Thunder commands the Thunderbolt."],["Jakeem Thunder",60,"Jakeem Williams becomes the new Thunderbolt wielder."],["Cyclone",30,"Maxine Hunkel is Cyclone."],["Damage",30,"Grant Emerson is the hero Damage."],["Obsidian",30,"Todd Rice is the son of Alan Scott."],["Jade",30,"Jennifer-Lynn Hayden is the daughter of Alan Scott."],["Atom Smasher",10,"Al Rothstein is a powerful JSA member."],
+ ["The Red Bee",100,"The Red Bee is a Golden Age hero associated with the Justice Society."]
+ ]),
+ Q("dcc-12","dc-comics","Name a member of the Legion of Super-Heroes.","The Legion protects the future across the 30th and 31st centuries.","space","The Legion of Super-Heroes",[
+ ["Cosmic Boy",10,"Rokk Krinn is a founding Legion member."],["Saturn Girl",10,"Imra Ardeen is a founding Legion member."],["Lightning Lad",10,"Garth Ranzz is a founding Legion member."],["Brainiac 5",10,"Querl Dox is the Legion's scientific genius."],["Phantom Girl",30,"Tinya Wazzo can phase through matter."],["Chameleon Boy",30,"Reep Daggle can shapeshift."],["Colossal Boy",30,"Gim Allon can grow to enormous size."],["Invisible Kid",30,"Several Legionnaires have used the identity."],["Triplicate Girl",30,"Luornu Durgo can split into multiple bodies."],["Shrinking Violet",30,"Salu Digby can shrink."],["Dream Girl",30,"Nura Nal has prophetic dreams."],["Star Boy",30,"Thom Kallor manipulates mass."],["Wildfire",30,"Drake Burroughs is an energy being."],["Timber Wolf",30,"Brin Londo has enhanced strength and senses."],["Dawnstar",30,"Dawnstar is a tracker with wings."],["Mon-El",10,"Lar Gand is a powerful Daxamite hero."],["Ultra Boy",30,"Jo Nah can use one superpower at a time."],["Bouncing Boy",30,"Chuck Taine can inflate and bounce."],
+ ["Dragonmage",100,"Dragonmage is a magical Legionnaire from the future."]
+ ])
+);
+
+// Expanded category-specific prompt rotations (new distinct prompts, not reworded duplicates)
+questionSets.mcu.push(
+ Q("mcu-13","mcu","Name a character from the Iron Man films in the MCU.","Think of Tony Stark's allies, rivals, inventors and enemies.","ironman","Name a character from the Iron Man films in the MCU.",[
+  ["Tony Stark",10,"Tony Stark is Iron Man."],
+  ["Pepper Potts",10,"Pepper is Tony's partner and CEO of Stark Industries."],
+  ["James Rhodes",10,"James Rhodes becomes War Machine."],
+  ["Happy Hogan",10,"Happy is Tony's trusted friend and driver."],
+  ["Obadiah Stane",30,"Stane becomes the Iron Monger."],
+  ["J.A.R.V.I.S.",30,"J.A.R.V.I.S. is Tony's AI assistant."],
+  ["Ho Yinsen",30,"Yinsen helps Tony escape captivity."],
+  ["Justin Hammer",30,"Hammer is a rival weapons manufacturer."],
+  ["Ivan Vanko",30,"Vanko becomes Whiplash."],
+  ["Aldrich Killian",30,"Killian leads A.I.M. in Iron Man 3."],
+  ["Maya Hansen",30,"Hansen develops Extremis."],
+  ["Harley Keener",60,"Harley helps Tony in Tennessee."],
+  ["Raza",60,"Raza leads a Ten Rings cell."],
+  ["Ellen Brandt",60,"Brandt is an Extremis-enhanced antagonist."],
+  ["Eric Savin",60,"Savin is an Extremis-enhanced operative."],
+  ["Trevor Slattery",30,"Slattery is hired to impersonate the Mandarin."],
+  ["The Mandarin",10,"The Mandarin identity is central to Iron Man 3."],
+  ["Arno Stark",100,"Arno Stark is a rare Stark-family figure in Marvel comics."]
+ ]),
+ Q("mcu-14","mcu","Name a character from the Captain America films in the MCU.","Look across Steve Rogers' story, the Winter Soldier and the Falcon's legacy.","captainamerica","Name a character from the Captain America films in the MCU.",[
+  ["Steve Rogers",10,"Steve Rogers is the original Captain America."],
+  ["Bucky Barnes",10,"Bucky becomes the Winter Soldier."],
+  ["Sam Wilson",10,"Sam Wilson succeeds Steve as Captain America."],
+  ["Peggy Carter",10,"Peggy is Steve's wartime ally."],
+  ["Red Skull",10,"Johann Schmidt is the Red Skull."],
+  ["Howard Stark",30,"Howard Stark helps develop advanced technology."],
+  ["Abraham Erskine",30,"Dr Erskine creates the super-soldier serum."],
+  ["Arnim Zola",30,"Zola is a HYDRA scientist."],
+  ["Sharon Carter",30,"Sharon is an agent and Peggy's relative."],
+  ["Alexander Pierce",30,"Pierce secretly serves HYDRA."],
+  ["Brock Rumlow",30,"Rumlow becomes Crossbones."],
+  ["Joaquin Torres",30,"Torres is Sam's ally and later Falcon."],
+  ["Isaiah Bradley",30,"Bradley is a hidden super-soldier."],
+  ["John Walker",30,"Walker is appointed as a government-backed Captain America."],
+  ["Lemar Hoskins",60,"Hoskins serves as Battlestar."],
+  ["Wilfred Nagel",60,"Nagel recreates the super-soldier serum."],
+  ["Dum Dum Dugan",60,"Dugan serves with the Howling Commandos."],
+  ["Jacques Dernier",85,"Dernier is a member of the Howling Commandos."]
+ ]),
+ Q("mcu-15","mcu","Name a character from Thor's MCU films.","Asgard, the Nine Realms and the people who cross Thor's path all count.","asgard","Name a character from Thor's MCU films.",[
+  ["Thor",10,"Thor is the Asgardian God of Thunder."],
+  ["Loki",10,"Loki is Thor's adopted brother."],
+  ["Odin",10,"Odin is the All-Father of Asgard."],
+  ["Frigga",10,"Frigga is Thor's mother."],
+  ["Jane Foster",10,"Jane is an astrophysicist and later Mighty Thor."],
+  ["Heimdall",10,"Heimdall guards the Bifrost."],
+  ["Sif",30,"Sif is an Asgardian warrior."],
+  ["Darcy Lewis",30,"Darcy is Jane's friend and colleague."],
+  ["Erik Selvig",30,"Selvig is an astrophysicist."],
+  ["Malekith",30,"Malekith leads the Dark Elves."],
+  ["Kurse",60,"Algrim transforms into Kurse."],
+  ["Hela",10,"Hela is the Goddess of Death."],
+  ["Valkyrie",10,"Valkyrie is a former Asgardian warrior."],
+  ["Skurge",30,"Skurge becomes the executioner of Asgard."],
+  ["Korg",10,"Korg is a Kronan gladiator and ally."],
+  ["Grandmaster",30,"The Grandmaster rules Sakaar."],
+  ["Eitri",60,"Eitri forges Stormbreaker."],
+  ["Kurse",100,"Throg is the frog version of Thor glimpsed in Loki."]
+ ]),
+ Q("mcu-16","mcu","Name a character from Doctor Strange's MCU stories.","Think of the Masters of the Mystic Arts, their enemies and visitors from other realities.","mystic","Name a character from Doctor Strange's MCU stories.",[
+  ["Stephen Strange",10,"Stephen becomes Doctor Strange."],
+  ["Wong",10,"Wong is the Sorcerer Supreme."],
+  ["The Ancient One",10,"The Ancient One trains Strange."],
+  ["Karl Mordo",10,"Mordo is a former ally who turns against sorcerers."],
+  ["Christine Palmer",10,"Christine is a surgeon and Strange's former partner."],
+  ["Kaecilius",30,"Kaecilius serves Dormammu."],
+  ["Dormammu",10,"Dormammu rules the Dark Dimension."],
+  ["Clea",30,"Clea is a sorceress from the Dark Dimension."],
+  ["America Chavez",10,"America can travel between universes."],
+  ["Rintrah",60,"Rintrah is a mystical being from R'Vaal."],
+  ["Hamir",60,"Hamir is a Master of the Mystic Arts."],
+  ["Tina Minoru",60,"Tina is a sorceress seen at Kamar-Taj."],
+  ["Sara",60,"Sara is a Master of the Mystic Arts."],
+  ["Defender Strange",60,"Defender Strange is an alternate Stephen Strange."],
+  ["Sinister Strange",30,"Sinister Strange is corrupted by the Darkhold."],
+  ["Umar",85,"Umar is a powerful ruler of the Dark Dimension."],
+  ["The Living Tribunal",100,"The Living Tribunal is glimpsed as a cosmic entity."]
+ ]),
+ Q("mcu-17","mcu","Name a character from the Ant-Man films in the MCU.","Think of the Pym family, the Quantum Realm and their allies and adversaries.","quantum","Name a character from the Ant-Man films in the MCU.",[
+  ["Scott Lang",10,"Scott Lang is Ant-Man."],
+  ["Hope van Dyne",10,"Hope becomes the Wasp."],
+  ["Hank Pym",10,"Hank develops the Pym Particles."],
+  ["Janet van Dyne",10,"Janet is the original Wasp."],
+  ["Cassie Lang",10,"Cassie follows her father's heroic path."],
+  ["Luis",10,"Luis is Scott's enthusiastic friend."],
+  ["Dave",30,"Dave is part of Scott's crew."],
+  ["Kurt",30,"Kurt is a member of Scott's crew."],
+  ["Darren Cross",30,"Cross becomes Yellowjacket and later MODOK."],
+  ["Sonny Burch",60,"Burch tries to steal Pym technology."],
+  ["Ava Starr",30,"Ava becomes Ghost."],
+  ["Bill Foster",30,"Foster is Hank's former colleague."],
+  ["Jimmy Woo",30,"Woo is the FBI agent assigned to Scott."],
+  ["Kang the Conqueror",10,"Kang is a multiversal conqueror."],
+  ["MODOK",30,"MODOK is a weaponised antagonist."],
+  ["Jentorra",60,"Jentorra leads freedom fighters in the Quantum Realm."],
+  ["Veb",60,"Veb is a resident of the Quantum Realm."],
+  ["Auntie",100,"Krylar is Janet's former associate in the Quantum Realm."]
+ ]),
+ Q("mcu-18","mcu","Name a character from Spider-Man's MCU films.","Include Peter's friends, mentors, villains and visitors from other universes.","spider","Name a character from Spider-Man's MCU films.",[
+  ["Peter Parker",10,"Peter is the MCU's Spider-Man."],
+  ["Ned Leeds",10,"Ned is Peter's best friend."],
+  ["MJ",10,"Michelle Jones-Watson is Peter's classmate and partner."],
+  ["Aunt May",10,"May Parker raises Peter."],
+  ["Happy Hogan",10,"Happy helps Peter and the Stark family."],
+  ["Tony Stark",10,"Tony mentors Peter."],
+  ["Flash Thompson",30,"Flash is Peter's classmate and rival."],
+  ["Betty Brant",30,"Betty is a student reporter."],
+  ["Liz Toomes",30,"Liz is Peter's classmate and the Vulture's daughter."],
+  ["Adrian Toomes",10,"Toomes becomes the Vulture."],
+  ["Quentin Beck",10,"Beck becomes Mysterio."],
+  ["Dmitri Smerdyakov",60,"Dmitri appears as a member of Fury's team."],
+  ["Mac Gargan",30,"Gargan is a criminal who later becomes Scorpion in comics."],
+  ["Eddie Brock",30,"Eddie crosses into the MCU from another universe."],
+  ["Norman Osborn",10,"Osborn crosses over from another universe."],
+  ["Otto Octavius",10,"Otto is Doctor Octopus."],
+  ["Flint Marko",30,"Marko is Sandman."],
+  ["Aleksei Sytsevich",60,"Aleksei appears as Rhino in the multiverse."]
+ ])
+);
+questionSets["dc-movies"].push(
+ Q("dcm-13","dc-movies","Name a character from The Dark Knight trilogy.","Gotham's protectors, police, criminals and masterminds all count.","gotham","Name a character from The Dark Knight trilogy.",[
+  ["Bruce Wayne",10,"Bruce Wayne is Batman."],
+  ["Alfred Pennyworth",10,"Alfred is Bruce's loyal butler."],
+  ["James Gordon",10,"Gordon is Gotham's honest police commissioner."],
+  ["Rachel Dawes",30,"Rachel is Bruce's childhood friend and an assistant district attorney."],
+  ["Harvey Dent",10,"Dent becomes Two-Face."],
+  ["Lucius Fox",10,"Fox runs Wayne Enterprises."],
+  ["John Blake",30,"Blake is a Gotham police officer who discovers Bruce's secret."],
+  ["Selina Kyle",10,"Selina is Catwoman."],
+  ["Bane",10,"Bane leads the assault on Gotham."],
+  ["Talia al Ghul",30,"Talia is the daughter of Ra's al Ghul."],
+  ["Ra's al Ghul",10,"Ra's leads the League of Shadows."],
+  ["Jonathan Crane",30,"Crane becomes the Scarecrow."],
+  ["Carmine Falcone",30,"Falcone is a Gotham crime boss."],
+  ["Sal Maroni",60,"Maroni is a rival mob boss."],
+  ["The Joker",10,"The Joker is the central antagonist of The Dark Knight."],
+  ["Coleman Reese",60,"Reese discovers Batman's secret."],
+  ["Mr. Zsasz",100,"Victor Zsasz has a brief cameo in Batman Begins."]
+ ]),
+ Q("dcm-14","dc-movies","Name a character from a Superman film.","Think of Krypton, Metropolis, the Daily Planet and Superman's enemies.","metropolis","Name a character from a Superman film.",[
+  ["Clark Kent",10,"Clark Kent is Superman."],
+  ["Lois Lane",10,"Lois is a reporter at the Daily Planet."],
+  ["Lex Luthor",10,"Lex is Superman's archenemy."],
+  ["Jimmy Olsen",10,"Jimmy is a Daily Planet photographer."],
+  ["Perry White",10,"Perry is the Daily Planet editor."],
+  ["General Zod",10,"Zod is a Kryptonian military leader."],
+  ["Faora-Ul",30,"Faora is a Kryptonian warrior."],
+  ["Jor-El",10,"Jor-El is Superman's biological father."],
+  ["Lara Lor-Van",30,"Lara is Superman's biological mother."],
+  ["Jonathan Kent",10,"Jonathan raises Clark in Smallville."],
+  ["Martha Kent",10,"Martha is Clark's adoptive mother."],
+  ["General Swanwick",30,"Swanwick later becomes Martian Manhunter."],
+  ["Mercy Graves",30,"Mercy is Lex Luthor's assistant."],
+  ["Non",60,"Non is a Kryptonian antagonist in Superman II."],
+  ["Ursa",30,"Ursa is one of Zod's followers."],
+  ["Otis",60,"Otis is Lex Luthor's henchman."],
+  ["Lenny Luthor",85,"Lenny is Lex's nephew in Superman IV."],
+  ["Non",100,"Brainiac is a major Superman foe across animated screen stories."]
+ ]),
+ Q("dcm-15","dc-movies","Name a character from a Wonder Woman film.","Themyscira, the First World War and the modern world provide a wide cast.","themyscira","Name a character from a Wonder Woman film.",[
+  ["Diana Prince",10,"Diana is Wonder Woman."],
+  ["Steve Trevor",10,"Steve is a pilot and Diana's ally."],
+  ["Hippolyta",10,"Hippolyta is Queen of the Amazons."],
+  ["Antiope",30,"Antiope trains Diana."],
+  ["Ares",10,"Ares is the God of War."],
+  ["Doctor Poison",30,"Isabel Maru develops chemical weapons."],
+  ["Ludendorff",30,"Erich Ludendorff is a German general."],
+  ["Etta Candy",30,"Etta is Steve's secretary and ally."],
+  ["Sameer",60,"Sameer is a member of Steve's team."],
+  ["Charlie",60,"Charlie is a sharpshooter and veteran."],
+  ["Chief",60,"Chief is a smuggler who joins Diana."],
+  ["Menalippe",60,"Menalippe is an Amazon warrior."],
+  ["Barbara Minerva",10,"Barbara becomes Cheetah."],
+  ["Maxwell Lord",10,"Max Lord is the antagonist of Wonder Woman 1984."],
+  ["Alistair Lord",60,"Alistair is Maxwell Lord's son."],
+  ["Sir Patrick Morgan",30,"Sir Patrick Morgan is Ares in disguise."],
+  ["Asteria",85,"Asteria is a legendary Amazon warrior."],
+  ["Asteria",100,"The Duke is a mythic Wonder Woman adversary in DC lore."]
+ ]),
+ Q("dcm-16","dc-movies","Name a character from an Aquaman film.","Atlantis and the surface world both have a place in Aquaman's story.","atlantis","Name a character from an Aquaman film.",[
+  ["Arthur Curry",10,"Arthur Curry is Aquaman."],
+  ["Mera",10,"Mera is a warrior from Xebel."],
+  ["Orm",10,"Orm is Ocean Master."],
+  ["Black Manta",10,"David Kane becomes Black Manta."],
+  ["Atlanna",10,"Atlanna is Queen of Atlantis."],
+  ["Tom Curry",30,"Tom is Arthur's human father."],
+  ["Nuidis Vulko",30,"Vulko is an Atlantean advisor."],
+  ["King Nereus",30,"Nereus rules Xebel."],
+  ["Murk",60,"Murk commands the Atlantean army."],
+  ["King Atlan",30,"Atlan is the ancient king of Atlantis."],
+  ["The Fisherman King",60,"The Fisherman King rules an underwater kingdom."],
+  ["The Brine King",60,"The Brine King rules the Brine kingdom."],
+  ["Karshon",85,"Karshon is a shark-like adversary in Aquaman lore."],
+  ["Jesse Kane",60,"Jesse is David Kane's father."],
+  ["Stingray",60,"Stingray is a member of the underwater resistance."],
+  ["The Trench",85,"The Trench are terrifying creatures from the deep."],
+  ["The Deserter",100,"The Deserter is an ancient Atlantean figure in the film's lore."]
+ ]),
+ Q("dcm-17","dc-movies","Name a character from a Shazam! film.","Billy Batson's foster family and the magical champions are all valid.","shazam","Name a character from a Shazam! film.",[
+  ["Billy Batson",10,"Billy is the young hero Shazam."],
+  ["Freddy Freeman",10,"Freddy is Billy's foster brother and ally."],
+  ["Mary Bromfield",10,"Mary is one of Billy's foster siblings."],
+  ["Darla Dudley",30,"Darla is the youngest foster sibling."],
+  ["Eugene Choi",30,"Eugene is one of Billy's foster siblings."],
+  ["Pedro Peña",30,"Pedro is one of Billy's foster siblings."],
+  ["Victor Vasquez",30,"Victor is the children's foster father."],
+  ["Rosa Vasquez",30,"Rosa is the children's foster mother."],
+  ["Dr. Sivana",10,"Sivana is the first film's main villain."],
+  ["Mister Mind",30,"Mister Mind is a telepathic worm."],
+  ["The Wizard Shazam",10,"The Wizard grants Billy his powers."],
+  ["Hespera",30,"Hespera is one of the Daughters of Atlas."],
+  ["Kalypso",30,"Kalypso is one of the Daughters of Atlas."],
+  ["Anthea",30,"Anthea is one of the Daughters of Atlas."],
+  ["Atlas",60,"Atlas is a Titan whose power is involved in the sequel."],
+  ["The Seven Deadly Sins",30,"The Seven Deadly Sins are ancient entities."],
+  ["The Crocodile Men",85,"The Crocodile Men appear in the Shazam family scenes."],
+  ["The Minotaur",100,"The Minotaur is one of the magical creatures in the sequel."]
+ ]),
+ Q("dcm-18","dc-movies","Name a character from the Joker films.","Include Arthur Fleck's family, acquaintances and the people around him in Gotham.","joker","Name a character from the Joker films.",[
+  ["Arthur Fleck",10,"Arthur Fleck becomes the Joker."],
+  ["Penny Fleck",30,"Penny is Arthur's mother."],
+  ["Sophie Dumond",30,"Sophie is Arthur's neighbour."],
+  ["Murray Franklin",10,"Murray is a talk-show host."],
+  ["Randall",30,"Randall is Arthur's co-worker."],
+  ["Gary",60,"Gary is Arthur's co-worker and friend."],
+  ["Hoyt Vaughn",60,"Hoyt is Arthur's social worker."],
+  ["Detective Burke",60,"Burke investigates the Fleck case."],
+  ["Detective Garrity",60,"Garrity is Burke's partner."],
+  ["Young Bruce Wayne",30,"Bruce appears as a child in the first film."],
+  ["Thomas Wayne",10,"Thomas Wayne is a wealthy Gotham businessman."],
+  ["Martha Wayne",30,"Martha is Bruce's mother."],
+  ["Lee Quinzel",30,"Lee becomes Arthur's partner in the sequel."],
+  ["Jackie Sullivan",60,"Jackie is a prison guard in the sequel."],
+  ["Dr. Victor Liu",85,"Dr. Liu is a court psychiatrist in Joker: Folie à Deux."],
+  ["Alfred Pennyworth",100,"Alfred appears in the Wayne family sequence."]
+ ])
+);
+questionSets["marvel-comics"].push(
+ Q("mar-13","marvel-comics","Name a member or ally of the Brotherhood of Evil Mutants in Marvel Comics.","Magneto's factions have changed names and rosters across comic eras.","mutants","Name a member or ally of the Brotherhood of Evil Mutants in Marvel Comics.",[
+  ["Magneto",10,"Magneto founded the Brotherhood."],
+  ["Mystique",10,"Mystique has led multiple Brotherhood teams."],
+  ["Toad",30,"Toad is a longtime Brotherhood member."],
+  ["Blob",30,"Blob has served with Magneto."],
+  ["Pyro",10,"Pyro has been a Brotherhood member."],
+  ["Avalanche",30,"Avalanche manipulates seismic energy."],
+  ["Destiny",30,"Destiny is a precognitive mutant."],
+  ["Exodus",30,"Exodus is a powerful mutant zealot."],
+  ["Fabian Cortez",60,"Cortez amplifies mutant powers."],
+  ["Mastermind",30,"Jason Wyngarde is the original Mastermind."],
+  ["Unus the Untouchable",60,"Unus generates a protective force field."],
+  ["Vanisher",60,"Vanisher is a teleporting mutant."],
+  ["Black Tom Cassidy",30,"Black Tom manipulates plant matter and energy."],
+  ["Sauron",30,"Karl Lykos becomes Sauron."],
+  ["Astra",60,"Astra is associated with Magneto's Brotherhood."],
+  ["Joseph",60,"Joseph is a clone of Magneto."],
+  ["Amelia Voght",85,"Voght is a mutant with teleportation powers."],
+  ["The Acolytes",100,"The Acolytes are a mutant faction allied with Magneto."]
+ ]),
+ Q("mar-14","marvel-comics","Name a member of the Runaways from Marvel Comics.","The young heroes discover that their parents belong to a secret criminal group.","runaways","Name a member of the Runaways from Marvel Comics.",[
+  ["Nico Minoru",10,"Nico wields the Staff of One."],
+  ["Karolina Dean",10,"Karolina is a Majesdanian with light powers."],
+  ["Molly Hayes",10,"Molly has superhuman strength."],
+  ["Chase Stein",10,"Chase is an inventive member of the team."],
+  ["Gertrude Yorkes",30,"Gert is linked to the dinosaur Old Lace."],
+  ["Alex Wilder",30,"Alex is an original Runaway."],
+  ["Old Lace",30,"Old Lace is Gert's genetically engineered dinosaur."],
+  ["Victor Mancha",30,"Victor is an android created by Ultron."],
+  ["Xavin",30,"Xavin is a Skrull with shape-shifting abilities."],
+  ["Klara Prast",60,"Klara is a young mutant with plant powers."],
+  ["Catherine Wilder",60,"Catherine is one of the Pride's leaders."],
+  ["Geoffrey Wilder",60,"Geoffrey is Alex's father."],
+  ["Leslie Dean",60,"Leslie is Karolina's mother."],
+  ["Jonah",60,"Jonah is an alien associated with the Pride."],
+  ["Topher",85,"Topher is a vampire-like character who joins the Runaways."],
+  ["Gibborim",100,"The Gibborim are ancient beings worshipped by the Pride."]
+ ]),
+ Q("mar-15","marvel-comics","Name a member of X-Force from Marvel Comics.","X-Force has been a black-ops mutant team with many changing rosters.","xforce","Name a member of X-Force from Marvel Comics.",[
+  ["Cable",10,"Cable has led several X-Force teams."],
+  ["Domino",10,"Domino is a longtime X-Force member."],
+  ["Deadpool",10,"Deadpool has served on X-Force."],
+  ["Warpath",30,"Warpath is a powerful mutant warrior."],
+  ["Cannonball",30,"Cannonball has led X-Force."],
+  ["Boom-Boom",30,"Tabitha Smith is Boom-Boom."],
+  ["Shatterstar",30,"Shatterstar is a warrior from Mojoworld."],
+  ["Rictor",30,"Rictor manipulates seismic energy."],
+  ["Feral",60,"Feral is a feline mutant."],
+  ["Wolfsbane",30,"Rahne Sinclair can transform into a wolf."],
+  ["Siryn",30,"Theresa Cassidy is Siryn."],
+  ["Archangel",10,"Warren Worthington has served with X-Force."],
+  ["Psylocke",10,"Psylocke has led X-Force."],
+  ["Fantomex",60,"Fantomex is an experimental mutant operative."],
+  ["Vanisher",60,"Vanisher has served with X-Force."],
+  ["Deathlok",60,"Deathlok has joined later X-Force missions."],
+  ["Bedlam",85,"Jesse Aaronson is Bedlam."],
+  ["Bedlam",100,"The Orphan is a rare X-Force-associated mutant."]
+ ]),
+ Q("mar-16","marvel-comics","Name a member or ally of the Midnight Sons from Marvel Comics.","Marvel's supernatural heroes have assembled to fight occult threats.","midnightsuns","Name a member or ally of the Midnight Sons from Marvel Comics.",[
+  ["Blade",10,"Blade is a vampire hunter."],
+  ["Ghost Rider",10,"Johnny Blaze is a well-known Ghost Rider."],
+  ["Moon Knight",10,"Moon Knight has joined supernatural teams."],
+  ["Doctor Strange",10,"Strange protects Earth from mystical threats."],
+  ["Morbius",30,"Morbius is the Living Vampire."],
+  ["Werewolf by Night",30,"Jack Russell is Werewolf by Night."],
+  ["Elsa Bloodstone",30,"Elsa hunts monsters."],
+  ["Man-Thing",30,"Man-Thing guards the Nexus of All Realities."],
+  ["Jennifer Kale",60,"Jennifer is a powerful witch."],
+  ["Daimon Hellstrom",30,"Daimon is the Son of Satan."],
+  ["Satana",60,"Satana is a demonic sorceress."],
+  ["Hannibal King",60,"King is a vampire detective."],
+  ["Frank Drake",60,"Drake is a descendant of Dracula."],
+  ["Danny Ketch",30,"Danny is another Ghost Rider."],
+  ["Robbie Reyes",30,"Robbie is a modern Ghost Rider."],
+  ["The Caretaker",60,"The Caretaker guides the Ghost Riders."],
+  ["Topaz",85,"Topaz is a mystical ally."],
+  ["Lilith",100,"Vengeance is a supernatural antihero."]
+ ]),
+ Q("mar-17","marvel-comics","Name a member of the Thunderbolts from Marvel Comics.","The Thunderbolts began as villains posing as heroes and evolved through many rosters.","thunderbolts","Name a member of the Thunderbolts from Marvel Comics.",[
+  ["Baron Zemo",10,"Zemo forms the original Thunderbolts."],
+  ["Songbird",10,"Songbird becomes one of the team's committed heroes."],
+  ["Moonstone",10,"Moonstone is a founding member."],
+  ["Atlas",30,"Erik Josten uses the Atlas identity."],
+  ["Mach-V",30,"Abner Jenkins becomes Mach-V."],
+  ["Fixer",30,"Fixer is a master inventor."],
+  ["Jolt",30,"Jolt is a young energy-powered hero."],
+  ["Citizen V",30,"Citizen V is a heroic identity used by Zemo."],
+  ["Techno",60,"Techno is an alias used by Fixer."],
+  ["Ghost",10,"Ghost joins the Thunderbolts."],
+  ["Yelena Belova",30,"Yelena leads a later Thunderbolts roster."],
+  ["Red Guardian",30,"Alexei Shostakov serves on a later team."],
+  ["U.S. Agent",10,"John Walker has led the Thunderbolts."],
+  ["Taskmaster",10,"Taskmaster serves on the team."],
+  ["Bucky Barnes",10,"Bucky leads a modern Thunderbolts team."],
+  ["Charcoal",60,"Charcoal is a superpowered member of an early roster."],
+  ["Paladin",60,"Paladin has served on Thunderbolts missions."],
+  ["The Beetle",100,"Leila Davis uses the Beetle identity and joins the team."]
+ ]),
+ Q("mar-18","marvel-comics","Name a member of the Eternals from Marvel Comics.","The Eternals are an ancient engineered people with many generations and factions.","eternals","Name a member of the Eternals from Marvel Comics.",[
+  ["Ikaris",10,"Ikaris is a powerful Eternal."],
+  ["Sersi",10,"Sersi can manipulate matter."],
+  ["Thena",10,"Thena is a warrior Eternal."],
+  ["Makkari",10,"Makkari is an Eternal with super-speed."],
+  ["Phastos",30,"Phastos is an Eternal inventor."],
+  ["Kingo",30,"Kingo is an Eternal who becomes a film star."],
+  ["Sprite",30,"Sprite appears as a child."],
+  ["Gilgamesh",30,"Gilgamesh is one of the strongest Eternals."],
+  ["Ajak",10,"Ajak communicates with the Celestials."],
+  ["Zuras",30,"Zuras is a leader of the Eternals."],
+  ["Druig",10,"Druig can control minds."],
+  ["Eros",30,"Eros is also known as Starfox."],
+  ["Kro",30,"Kro leads the Deviants."],
+  ["A'lars",60,"A'lars is also known as Mentor."],
+  ["Zarin",60,"Zarin is an Eternal associated with Titan."],
+  ["The Forgotten One",60,"The Forgotten One is an Eternal hero."],
+  ["Kronos",30,"Kronos is an ancient Eternal and cosmic being."],
+  ["Zarin",100,"The Uni-Mind is a collective consciousness formed by Eternals."]
+ ]),
+ Q("mar-19","marvel-comics","Name a member or ally of the Defenders from Marvel Comics.","The Defenders have had street-level, cosmic and mystical rosters.","defenders","Name a member or ally of the Defenders from Marvel Comics.",[
+  ["Doctor Strange",10,"Doctor Strange is a founding Defender."],
+  ["Hulk",10,"Hulk has served with the Defenders."],
+  ["Namor",10,"Namor is a founding Defender."],
+  ["Silver Surfer",10,"Silver Surfer has served on the team."],
+  ["Valkyrie",30,"Valkyrie has been a central Defender."],
+  ["Nighthawk",30,"Kyle Richmond is Nighthawk."],
+  ["Hellcat",30,"Patsy Walker is Hellcat."],
+  ["Daredevil",10,"Daredevil has joined street-level Defender teams."],
+  ["Luke Cage",10,"Luke Cage is a key member of modern Defenders."],
+  ["Jessica Jones",10,"Jessica joins the street-level team."],
+  ["Iron Fist",10,"Danny Rand is a Defender."],
+  ["Misty Knight",30,"Misty Knight is an ally of the Defenders."],
+  ["Colleen Wing",30,"Colleen joins the New York heroes."],
+  ["Gargoyle",60,"Isaac Christians is Gargoyle."],
+  ["Cloud",60,"Cloud is a cosmic member of the team."],
+  ["Beast",30,"Hank McCoy has served with the Defenders."],
+  ["The Interloper",85,"The Interloper is an ancient cosmic being allied with the Defenders."],
+  ["Andromeda",100,"Andromeda is an Atlantean hero who joins the Defenders."]
+ ]),
+ Q("mar-20","marvel-comics","Name a former or current herald of Galactus from Marvel Comics.","Galactus has empowered many beings to scout worlds for him.","heralds","Name a former or current herald of Galactus from Marvel Comics.",[
+  ["Silver Surfer",10,"Norrin Radd is the best-known herald."],
+  ["Firelord",30,"Pyreus Kril becomes Firelord."],
+  ["Terrax",30,"Tyros becomes Terrax."],
+  ["Air-Walker",30,"Gabriel Lan becomes Air-Walker."],
+  ["Nova",30,"Frankie Raye becomes a herald."],
+  ["Morg",60,"Morg is a ruthless herald."],
+  ["Stardust",30,"Stardust is a powerful herald."],
+  ["Red Shift",60,"Red Shift wields cosmic weapons."],
+  ["The Fallen One",60,"The Fallen One is an early herald."],
+  ["Praeter",85,"Praeter serves Galactus in a later story."],
+  ["Johnny Storm",60,"The Human Torch briefly becomes a herald."],
+  ["Dazzler",60,"Dazzler is temporarily empowered as a herald."],
+  ["Thor",30,"Thor serves as a herald in a later storyline."],
+  ["Beta Ray Bill",30,"Beta Ray Bill has been a herald."],
+  ["The Destroyer",60,"The Asgardian Destroyer is used as a herald."],
+  ["Air-Walker android",85,"An android duplicate of Air-Walker serves Galactus."],
+  ["The Keeper",85,"The Keeper is an alternate herald."],
+  ["The Praeter",100,"Praeter is an obscure herald of Galactus."]
+ ])
+);
+questionSets["dc-comics"].push(
+ Q("dcc-13","dc-comics","Name a member of the Doom Patrol from DC Comics.","The world's strangest heroes have included misfits, outcasts and living experiments.","doompatrol","Name a member of the Doom Patrol from DC Comics.",[
+  ["Robotman",10,"Cliff Steele's brain is housed in a robotic body."],
+  ["Negative Man",10,"Larry Trainor is bonded with a negative spirit."],
+  ["Elasti-Woman",10,"Rita Farr can alter her size and shape."],
+  ["The Chief",10,"Niles Caulder founded the Doom Patrol."],
+  ["Crazy Jane",10,"Jane has many distinct superpowered personalities."],
+  ["Mento",30,"Steve Dayton is Mento."],
+  ["Flex Mentallo",30,"Flex can alter reality through muscle poses."],
+  ["Dorothy Spinner",30,"Dorothy can bring imaginary beings to life."],
+  ["Danny the Street",30,"Danny is a sentient teleporting street."],
+  ["Celsius",60,"Arani Desai is Celsius."],
+  ["Tempest",60,"Joshua Clay is Tempest."],
+  ["Lodestone",60,"Rhea Jones is Lodestone."],
+  ["Beast Boy",10,"Garfield Logan began as a Doom Patrol member."],
+  ["Animal-Vegetable-Mineral Man",60,"The villain can transform parts of his body."],
+  ["Mr. Nobody",30,"Mr. Nobody is a surreal adversary."],
+  ["The Beard Hunter",85,"The Beard Hunter is an unusual Doom Patrol foe."],
+  ["Fever",60,"Shyleen Lao is Fever."],
+  ["Fever",100,"Kid Slick is a rare Doom Patrol member."]
+ ]),
+ Q("dcc-14","dc-comics","Name a member or ally of Justice League Dark from DC Comics.","This team confronts supernatural threats ordinary heroes cannot handle.","jld","Name a member or ally of Justice League Dark from DC Comics.",[
+  ["John Constantine",10,"Constantine is a central occult investigator."],
+  ["Zatanna",10,"Zatanna is a powerful backwards-speaking magician."],
+  ["Deadman",30,"Boston Brand can possess the living."],
+  ["Swamp Thing",10,"Swamp Thing is the avatar of the Green."],
+  ["Madame Xanadu",30,"Nimue Inwudu is a clairvoyant sorceress."],
+  ["Detective Chimp",30,"Bobo T. Chimp is a brilliant occult detective."],
+  ["Black Orchid",60,"Black Orchid is a plant-based hero."],
+  ["Shade the Changing Man",60,"Rac Shade wields the M-Vest."],
+  ["Andrew Bennett",60,"Andrew Bennett is the vampire I, Vampire."],
+  ["Ragman",30,"Rory Regan is wrapped in mystical rags."],
+  ["Frankenstein",30,"Frankenstein is an undead monster hunter."],
+  ["Etrigan",10,"Etrigan is a demon bound to Jason Blood."],
+  ["Blue Devil",30,"Dan Cassidy is Blue Devil."],
+  ["Doctor Mist",60,"Doctor Mist is a sorcerer and immortal."],
+  ["Nightmaster",60,"Jim Rook is Nightmaster."],
+  ["The Phantom Stranger",30,"The Phantom Stranger is a mysterious supernatural ally."],
+  ["Nightmare Nurse",85,"Asa is the mystical healer Nightmare Nurse."],
+  ["Black Alice",100,"Black Alice can steal magical abilities."]
+ ]),
+ Q("dcc-15","dc-comics","Name a member or ally of the Birds of Prey from DC Comics.","Oracle, Black Canary and Huntress have led many different team line-ups.","birdsofprey","Name a member or ally of the Birds of Prey from DC Comics.",[
+  ["Oracle",10,"Barbara Gordon coordinates the team as Oracle."],
+  ["Black Canary",10,"Dinah Lance is a founding member."],
+  ["Huntress",10,"Helena Bertinelli is a core member."],
+  ["Lady Blackhawk",30,"Zinda Blake is a pilot and fighter."],
+  ["Katana",30,"Tatsu Yamashiro wields the Soultaker."],
+  ["Big Barda",30,"Big Barda has served with the Birds of Prey."],
+  ["Vixen",30,"Mari McCabe channels animal abilities."],
+  ["Misfit",60,"Charlie Gage is Misfit."],
+  ["Dove",60,"Dawn Granger is Dove."],
+  ["Hawk",60,"Holly Granger has used the Hawk identity."],
+  ["Gypsy",60,"Cindy Reynolds is Gypsy."],
+  ["Onyx",60,"Onyx Adams is a martial artist and ally."],
+  ["Cheshire",30,"Jade Nguyen is the assassin Cheshire."],
+  ["Starling",60,"Evelyn Crawford is Starling."],
+  ["Poison Ivy",30,"Pamela Isley has worked with the team."],
+  ["Black Alice",60,"Black Alice is a magic-wielding antihero."],
+  ["Bluebird",85,"Harper Row is a Gotham ally."],
+  ["Bluebird",100,"Judomaster is a rare Birds of Prey associate."]
+ ]),
+ Q("dcc-16","dc-comics","Name a member of the Suicide Squad from DC Comics.","Amanda Waller has recruited criminals, antiheroes and expendable specialists.","suicidesquad","Name a member of the Suicide Squad from DC Comics.",[
+  ["Amanda Waller",10,"Waller directs Task Force X."],
+  ["Rick Flag",10,"Flag is a military leader of the Squad."],
+  ["Deadshot",10,"Floyd Lawton is a master marksman."],
+  ["Captain Boomerang",10,"Digger Harkness is a boomerang specialist."],
+  ["Bronze Tiger",30,"Ben Turner is a martial artist."],
+  ["Enchantress",30,"June Moone is possessed by an ancient entity."],
+  ["Plastique",60,"Bette Sans Souci is an explosive metahuman."],
+  ["Count Vertigo",60,"Werner Zytle can disrupt balance."],
+  ["Nightshade",30,"Eve Eden can travel through shadows."],
+  ["Nemesis",60,"Tom Tresser is a master of disguise."],
+  ["King Shark",10,"Nanaue is a humanoid shark."],
+  ["Killer Frost",30,"Several villains have used the Killer Frost identity."],
+  ["Harley Quinn",10,"Harley is a frequent Squad recruit."],
+  ["Peacemaker",10,"Christopher Smith is a lethal antihero."],
+  ["Killer Croc",30,"Waylon Jones is a frequent recruit."],
+  ["Black Manta",30,"David Hyde has served on the Squad."],
+  ["The Thinker",60,"Clifford DeVoe has appeared in Task Force X stories."],
+  ["Bolt",100,"Larry Bolatinsky is a lesser-known Squad member."]
+ ]),
+ Q("dcc-17","dc-comics","Name a New God from DC's Fourth World.","The New Gods of New Genesis and Apokolips are central to Jack Kirby's cosmic mythology.","fourthworld","Name a New God from DC's Fourth World.",[
+  ["Orion",10,"Orion is the son of Darkseid raised on New Genesis."],
+  ["Highfather",10,"Izaya is the ruler of New Genesis."],
+  ["Mister Miracle",10,"Scott Free is the master escape artist."],
+  ["Big Barda",10,"Barda is a powerful warrior from Apokolips."],
+  ["Metron",30,"Metron travels in the Mobius Chair."],
+  ["Lightray",30,"Lightray is a swift New God."],
+  ["Forager",30,"Forager is an insectoid ally of New Genesis."],
+  ["Granny Goodness",10,"Granny trains soldiers for Darkseid."],
+  ["Desaad",30,"Desaad is Darkseid's torturer."],
+  ["Kalibak",30,"Kalibak is Darkseid's son."],
+  ["Steppenwolf",10,"Steppenwolf is a general of Apokolips."],
+  ["Himon",60,"Himon is an inventor and rebel."],
+  ["Bekka",60,"Bekka is a warrior from New Genesis."],
+  ["Takion",60,"Takion is a powerful New God."],
+  ["Darkseid",10,"Darkseid rules Apokolips."],
+  ["Esak",60,"Esak is an associate of Metron."],
+  ["Vykin the Black",60,"Vykin is a member of the Forever People."],
+  ["Beautiful Dreamer",100,"Beautiful Dreamer is a member of the Forever People."]
+ ]),
+ Q("dcc-18","dc-comics","Name a member of the Flash's Rogues Gallery from DC Comics.","The Rogues are known for themed weapons, strict codes and elaborate heists.","flashrogues","Name a member of the Flash's Rogues Gallery from DC Comics.",[
+  ["Captain Cold",10,"Leonard Snart leads the Rogues."],
+  ["Heat Wave",10,"Mick Rory uses heat weapons."],
+  ["Mirror Master",10,"Several villains have used the Mirror Master identity."],
+  ["Weather Wizard",10,"Mark Mardon controls the weather."],
+  ["The Trickster",30,"James Jesse is the original Trickster."],
+  ["Captain Boomerang",10,"Digger Harkness is a recurring Flash foe."],
+  ["Golden Glider",30,"Lisa Snart is Captain Cold's sister."],
+  ["Pied Piper",30,"Hartley Rathaway uses sonic technology."],
+  ["Abra Kadabra",30,"Abra Kadabra is a time-travelling magician."],
+  ["The Top",60,"Roscoe Dillon uses spinning attacks."],
+  ["Girder",60,"Tony Woodward has a metal body."],
+  ["Magenta",60,"Frances Kane manipulates magnetism."],
+  ["Peek-a-Boo",60,"Shawna Baez can teleport."],
+  ["Tar Pit",60,"Joey Monteleone can transform into asphalt."],
+  ["The Folded Man",85,"Sam Scudder uses a pocket dimension."],
+  ["Rainbow Raider",60,"Roy G. Bivolo manipulates emotions through colour."],
+  ["Plunder",85,"Plunder is a mercenary from an alternate world."],
+  ["The Turtle",100,"The Turtle is an obscure speedster adversary."]
+ ]),
+ Q("dcc-19","dc-comics","Name an Amazon from Themyscira or the wider Wonder Woman comics.","The Amazons include queens, champions, warriors and diplomats.","amazons","Name an Amazon from Themyscira or the wider Wonder Woman comics.",[
+  ["Diana",10,"Diana is Wonder Woman."],
+  ["Hippolyta",10,"Hippolyta is Queen of the Amazons."],
+  ["Antiope",30,"Antiope is a legendary Amazon warrior."],
+  ["Artemis",10,"Artemis of Bana-Mighdall has been Wonder Woman."],
+  ["Nubia",30,"Nubia is a queen and champion of the Amazons."],
+  ["Philippus",30,"Philippus is a trusted Amazon general."],
+  ["Donna Troy",10,"Donna Troy is a Wonder Girl."],
+  ["Cassie Sandsmark",10,"Cassie is a modern Wonder Girl."],
+  ["Yara Flor",30,"Yara is a Brazilian Amazon and Wonder Girl."],
+  ["Mala",60,"Mala is one of Diana's Amazon sisters."],
+  ["Io",60,"Io is an Amazon blacksmith."],
+  ["Menalippe",60,"Menalippe is a high-ranking Amazon."],
+  ["Alkyone",60,"Alkyone is a member of the Circle."],
+  ["Aella",85,"Aella is an Amazon warrior."],
+  ["Penthesilea",60,"Penthesilea is a legendary Amazon queen."],
+  ["The Bana-Mighdall",30,"The Bana-Mighdall are a separate Amazon tribe."],
+  ["Faruka",85,"Faruka is an Amazon warrior."],
+  ["Aella",100,"Desira is a lesser-known Amazon queen from DC stories."]
+ ]),
+ Q("dcc-20","dc-comics","Name a member of Green Arrow's extended family or circle from DC Comics.","Oliver Queen's allies include sidekicks, protégés, partners and rivals.","greenarrow","Name a member of Green Arrow's extended family or circle from DC Comics.",[
+  ["Oliver Queen",10,"Oliver Queen is Green Arrow."],
+  ["Roy Harper",10,"Roy Harper is Speedy and Arsenal."],
+  ["Connor Hawke",30,"Connor is Oliver's son and a skilled archer."],
+  ["Mia Dearden",30,"Mia becomes the modern Speedy."],
+  ["Emiko Queen",30,"Emiko is Oliver's half-sister and an archer."],
+  ["Cissie King-Jones",60,"Cissie becomes the archer Arrowette."],
+  ["Dinah Lance",10,"Dinah is Black Canary and Oliver's partner."],
+  ["Shado",30,"Shado is an archer and sometimes ally."],
+  ["Eddie Fyers",60,"Fyers is a mercenary who becomes an ally."],
+  ["John Diggle",30,"Diggle is a trusted ally in screen adaptations and comics."],
+  ["Onyx Adams",60,"Onyx is a former League of Assassins member and ally."],
+  ["Red Arrow",30,"Roy Harper has also used the Red Arrow identity."],
+  ["Arsenal",10,"Arsenal is Roy Harper's later identity."],
+  ["Speedy",10,"Speedy is a legacy identity used by several archers."],
+  ["Komodo",30,"Komodo is a deadly archer and enemy."],
+  ["Merlyn",10,"Merlyn is a master archer and recurring foe."],
+  ["Cupid",60,"Carrie Cutter is the villain Cupid."],
+  ["Dante",100,"Dante is a leader of the Ninth Circle, an enemy of Green Arrow."]
+ ])
+);
+
 export const mixedQuestions:Question[]=[questionSets.mcu[0],questionSets["dc-movies"][1],questionSets["marvel-comics"][1],questionSets["dc-comics"][3],questionSets.mcu[5],questionSets["dc-movies"][4],questionSets["marvel-comics"][3]];
